@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>unbarrier, no rules</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800;900&amp;family=Lexend:wght@400;500;600&amp;family=Comfortaa:wght@700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0d0414}
+a{color:#210a33}a:hover{color:#0d0414}
+@keyframes ub-slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes ub-fall{from{transform:translateY(-40px) rotate(0deg);opacity:1}to{transform:translateY(900px) rotate(540deg);opacity:0}}
+@keyframes ub-rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+.ub-track{animation:ub-slide 18s linear infinite}
+.ub-bit{animation:ub-fall 2s ease-in forwards}
+.ub-rise{animation:ub-rise .7s ease-out both}
+@media (prefers-reduced-motion: reduce){.ub-track,.ub-bit,.ub-rise{animation:none}}
+button{font-family:inherit}
+</style>
+</helmet>
+<div style="width:390px;font-family:Lexend,sans-serif;color:#210a33;background:#fceddb;position:relative;overflow:hidden">
+
+<sc-if value="{{showConfetti}}" hint-placeholder-val="{{false}}">
+<div aria-hidden="true" style="position:fixed;inset:0;pointer-events:none;z-index:50">
+<sc-for list="{{bits}}" as="b" hint-placeholder-count="30">
+<span class="ub-bit" style="position:absolute;top:0;left:{{b.left}};width:{{b.w}};height:14px;background:{{b.color}};border-radius:2px;animation-delay:{{b.delay}}"></span>
+</sc-for>
+</div>
+</sc-if>
+
+<!-- hero -->
+<section style="background:#210a33;color:#fceddb;padding:112px 24px 128px;position:relative;background-image:linear-gradient(rgba(252,237,219,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(252,237,219,.07) 1px,transparent 1px);background-size:48px 48px">
+<div style="position:absolute;top:20px;left:16px;right:16px;display:flex;justify-content:space-between;align-items:center;background:rgba(13,4,20,.8);border:1px solid rgba(252,237,219,.15);border-radius:999px;padding:8px 8px 8px 20px">
+<span style="font-family:Comfortaa,sans-serif;font-weight:700;font-size:18px">unbarrier<span style="color:#38ff99">.</span></span>
+<a href="#start" style="background:#ffc203;color:#210a33;font-weight:600;font-size:14px;text-decoration:none;border-radius:999px;padding:12px 16px;min-height:44px;box-sizing:border-box;display:flex;align-items:center">Free Check ↗</a>
+</div>
+<p class="ub-rise" style="margin:0 0 16px;font-size:14px;letter-spacing:.18em;text-transform:uppercase;color:#ffc203;font-weight:600;text-align:center">Notice. Design. Try. Embed.</p>
+<h1 class="ub-rise" style="margin:0;font-family:Outfit,sans-serif;font-weight:900;font-size:50px;line-height:1.1;text-align:center">Designed For Difference.<br><span style="background:#ffc203;color:#210a33;padding:0 8px;border-radius:8px;box-decoration-break:clone;-webkit-box-decoration-break:clone">Did It Reach</span><br>The Child?</h1>
+<p style="margin:24px auto 0;max-width:320px;text-align:center;font-size:18px;line-height:1.6;color:#fceddb">The devices are in. The training happened. We check whether any of it reached the learner who needed it most.</p>
+<div style="display:flex;justify-content:center;margin-top:32px">
+<a href="#start" style="display:flex;align-items:center;gap:12px;background:#ffc203;color:#210a33;text-decoration:none;font-weight:600;font-size:16px;letter-spacing:.02em;text-transform:uppercase;border-radius:999px;padding:16px 16px 16px 28px">Take The Readiness Check <span style="width:32px;height:32px;border-radius:50%;background:#210a33;color:#ffc203;display:flex;align-items:center;justify-content:center">↗</span></a>
+</div>
+<div style="position:relative;height:280px;margin-top:176px">
+<img src="/_blob/ff647144177d9265ef38a2ca6b280521" alt="" aria-hidden="true" style="position:absolute;left:120px;top:-150px;width:150px;height:auto">
+<div style="position:absolute;left:24px;top:24px;width:170px;height:220px;background:#db7dcc;border-radius:20px;transform:rotate(-9deg);padding:20px;box-sizing:border-box;box-shadow:0 16px 32px rgba(13,4,20,.5)"><p style="margin:0;font-family:Outfit,sans-serif;font-weight:900;font-size:36px;line-height:1;color:#210a33">01</p><svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#210a33" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position:absolute;left:16px;bottom:20px"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12Z"></path>
+  <circle stroke="#38ff99" class="accent" cx="12" cy="12" r="2.75"></circle></svg></div>
+<div style="position:absolute;right:24px;top:8px;width:170px;height:220px;background:#69d9d1;border-radius:20px;transform:rotate(8deg);padding:20px;box-sizing:border-box;box-shadow:0 16px 32px rgba(13,4,20,.5)"><p style="margin:0;font-family:Outfit,sans-serif;font-weight:900;font-size:36px;line-height:1;color:#210a33;text-align:right">04</p><svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#210a33" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position:absolute;right:16px;bottom:20px"><path stroke="#38ff99" class="accent" d="M12 2.5 2.5 6.75 12 11l9.5-4.25Z"></path>
+  <path d="M2.5 11.6 12 15.85l9.5-4.25"></path>
+  <path d="M2.5 16.35 12 20.6l9.5-4.25"></path></svg></div>
+<div style="position:absolute;left:95px;top:40px;width:200px;height:240px;background:#fceddb;border-radius:20px;transform:rotate(-2deg);padding:24px;box-sizing:border-box;box-shadow:0 20px 40px rgba(13,4,20,.6)">
+<p style="margin:0;font-family:Comfortaa,sans-serif;font-weight:700;font-size:14px;color:#db7dcc">hard truth</p>
+<p style="margin:12px 0 0;font-family:Outfit,sans-serif;font-weight:800;font-size:28px;line-height:1.15;color:#210a33"><span style="background:#ffc203;padding:0 4px">Bought</span> is not the same as <span style="background:#e3a1b0;padding:0 4px">reached.</span></p>
+<span style="position:absolute;right:-16px;bottom:-16px;width:72px;height:72px;background:#38ff99;color:#210a33;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;text-align:center;line-height:1.2;transform:rotate(12deg)">made<br>by us</span>
+</div>
+</div>
+</section>
+
+<!-- ribbon -->
+<div style="background:#ffc203;transform:rotate(-3deg);margin:-28px -20px 0;padding:16px 0;position:relative;z-index:2;box-shadow:0 12px 24px rgba(33,10,51,.25);overflow:hidden">
+<div class="ub-track" style="display:flex;width:max-content;gap:24px;font-family:Outfit,sans-serif;font-weight:900;font-size:28px;text-transform:uppercase;white-space:nowrap">
+<span>Notice ✦</span><span>Design ✦</span><span>Try ✦</span><span>Embed ✦</span><span>Did It Reach The Child? ✦</span>
+<span>Notice ✦</span><span>Design ✦</span><span>Try ✦</span><span>Embed ✦</span><span>Did It Reach The Child? ✦</span>
+</div>
+</div>
+
+<!-- checklist -->
+<section id="start" style="padding:104px 24px 64px">
+<p style="margin:0;text-align:center;font-size:14px;letter-spacing:.18em;text-transform:uppercase;font-weight:600">The Readiness Question</p>
+<h2 style="margin:12px 0 0;text-align:center;font-family:Outfit,sans-serif;font-weight:900;font-size:44px;line-height:1.12">So… Where Is Your School Right Now?</h2>
+<p style="margin:16px 0 0;text-align:center;font-size:18px;line-height:1.6">Tick every one that's true. Be honest, nobody's watching.</p>
+<div style="margin-top:32px;background:#fff;border-radius:24px;transform:rotate(1.5deg);box-shadow:0 20px 40px rgba(33,10,51,.18);padding:20px 20px 16px;position:relative"><span style="position:absolute;left:-20px;top:-44px;width:72px;height:72px;border-radius:50%;background:#210a33;display:flex;align-items:center;justify-content:center;transform:rotate(-10deg);box-shadow:0 8px 16px rgba(33,10,51,.2)"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#fceddb" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style=""><path d="M6 2.8h7.4L19 8.4v12.8H6Z"></path>
+  <path d="M13.4 2.8v5.6H19"></path>
+  <path stroke="#38ff99" class="accent" d="M9.2 13.2h6.6"></path>
+  <path stroke="#38ff99" class="accent" d="M9.2 17h4.6"></path></svg></span>
+<div style="display:flex;justify-content:space-between;font-size:14px;color:#69507a"><span>‹ Notes</span><span>Done</span></div>
+<p style="margin:12px 0 4px;font-family:Outfit,sans-serif;font-weight:800;font-size:28px">Inclusion, honestly</p>
+<p style="margin:0 0 8px;font-size:14px;color:#69507a">Edited Sunday, 9:42 PM</p>
+<sc-for list="{{checks}}" as="c" hint-placeholder-count="5">
+<button onClick="{{c.toggle}}" aria-pressed="{{c.on}}" style="display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid #f0e2d0;padding:14px 0;cursor:pointer;color:#210a33;font-size:18px;line-height:1.5;min-height:44px">
+<span style="flex:none;width:22px;height:22px;border-radius:50%;border:2px solid {{c.ring}};background:{{c.fill}};color:#210a33;font-size:14px;display:flex;align-items:center;justify-content:center;margin-top:1px">{{c.mark}}</span>
+<span style="text-decoration:{{c.strike}};opacity:{{c.fade}}">{{c.label}}</span>
+</button>
+</sc-for>
+<div style="display:flex;justify-content:space-between;font-size:14px;color:#69507a;padding-top:12px"><span>{{tickCount}} of 5 ticked</span><span>{{tickNote}}</span></div>
+</div>
+<img src="/_blob/55553c0cdbc3c27e9a9ae422632da0a7" alt="" aria-hidden="true" style="display:block;width:280px;height:auto;margin:56px auto 0;transform:rotate(-3deg)">
+<p style="margin:24px 0 0;text-align:center;font-family:Outfit,sans-serif;font-weight:800;font-size:28px;line-height:1.25">You've done the buying.<br><span style="background:#ffc203;padding:0 6px">Now check the reaching.</span></p>
+</section>
+
+<!-- flip the switch -->
+<section style="background:#ffc203;padding:104px 24px">
+<p style="margin:0;text-align:center;font-size:14px;letter-spacing:.18em;text-transform:uppercase;font-weight:600">Flip The Switch</p>
+<h2 style="margin:12px 0 0;text-align:center;font-family:Outfit,sans-serif;font-weight:900;font-size:44px;line-height:1.12">Same Teacher. Very Different Term.</h2>
+<div style="margin-top:32px;background:#210a33;border-radius:28px;padding:12px;box-shadow:0 20px 40px rgba(33,10,51,.3)">
+<div role="group" aria-label="Teacher confidence" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;background:#14061f;border-radius:999px;padding:4px">
+<sc-for list="{{levels}}" as="l" hint-placeholder-count="4">
+<button onClick="{{l.pick}}" aria-pressed="{{l.on}}" style="border:0;border-radius:999px;min-height:48px;font-size:13px;font-weight:600;cursor:pointer;background:{{l.bg}};color:{{l.fg}}">{{l.name}}</button>
+</sc-for>
+</div>
+<div style="padding:32px 16px 24px;text-align:center;color:#fceddb">
+<p style="margin:0;font-family:Outfit,sans-serif;font-weight:900;font-size:56px;line-height:1;color:{{level.color}}">{{level.num}}</p>
+<p style="margin:16px 0 0;font-family:Outfit,sans-serif;font-weight:800;font-size:28px;line-height:1.2">“{{level.quote}}”</p>
+<p style="margin:16px 0 0;font-size:18px;line-height:1.6;color:#e8d6ef">{{level.note}}</p>
+</div>
+</div>
+<p style="margin:24px 0 0;text-align:center;font-size:16px">The teacher confidence model. Plot them at the start, plot them at the end.</p>
+</section>
+
+<!-- ndte -->
+<section style="padding:104px 24px;background:#fceddb">
+<p style="margin:0;text-align:center;font-size:14px;letter-spacing:.18em;text-transform:uppercase;font-weight:600">How The Work Runs</p>
+<h2 style="margin:12px 0 32px;text-align:center;font-family:Outfit,sans-serif;font-weight:900;font-size:44px;line-height:1.12">Every Step Earns Its Place.</h2>
+<div style="display:flex;flex-direction:column;gap:16px">
+<div style="background:#db7dcc;border-radius:24px;padding:24px;transform:rotate(-1deg);position:relative"><span style="position:absolute;right:16px;top:-16px;width:80px;height:80px;border-radius:50%;background:#fceddb;display:flex;align-items:center;justify-content:center;transform:rotate(8deg);box-shadow:0 8px 16px rgba(33,10,51,.2)"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#210a33" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style=""><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12Z"></path>
+  <circle stroke="#38ff99" class="accent" cx="12" cy="12" r="2.75"></circle></svg></span><p style="margin:0;font-family:Outfit,sans-serif;font-weight:900;font-size:56px;line-height:1;opacity:.45">01</p><p style="margin:8px 0 0;font-family:Outfit,sans-serif;font-weight:800;font-size:28px">Notice</p><p style="margin:8px 0 0;font-size:18px;line-height:1.5">Start at the child and look at what is actually happening in the room.</p></div>
+<div style="background:#69d9d1;border-radius:24px;padding:24px;transform:rotate(1deg);position:relative"><span style="position:absolute;right:16px;top:-16px;width:80px;height:80px;border-radius:50%;background:#fceddb;display:flex;align-items:center;justify-content:center;transform:rotate(-6deg);box-shadow:0 8px 16px rgba(33,10,51,.2)"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#210a33" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style=""><path d="M4 20.2 5 15.6 16.4 4.2a2.9 2.9 0 0 1 4.1 4.1L9.1 19.7Z"></path>
+  <path stroke="#38ff99" class="accent" d="M15 5.6 19 9.6"></path></svg></span><p style="margin:0;font-family:Outfit,sans-serif;font-weight:900;font-size:56px;line-height:1;opacity:.45">02</p><p style="margin:8px 0 0;font-family:Outfit,sans-serif;font-weight:800;font-size:28px">Design</p><p style="margin:8px 0 0;font-size:18px;line-height:1.5">Build the change around the learner, with the staff who will carry it.</p></div>
+<div style="background:#ff8a1c;border-radius:24px;padding:24px;transform:rotate(-1deg);position:relative"><span style="position:absolute;right:16px;top:-16px;width:80px;height:80px;border-radius:50%;background:#fceddb;display:flex;align-items:center;justify-content:center;transform:rotate(6deg);box-shadow:0 8px 16px rgba(33,10,51,.2)"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#210a33" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style=""><path d="M9.5 2.8v6.4L4.4 18a2.4 2.4 0 0 0 2.1 3.6h11a2.4 2.4 0 0 0 2.1-3.6l-5.1-8.8V2.8"></path>
+  <path d="M8 2.8h8"></path>
+  <path stroke="#38ff99" class="accent" d="M7.3 14.6h9.4"></path></svg></span><p style="margin:0;font-family:Outfit,sans-serif;font-weight:900;font-size:56px;line-height:1;opacity:.45">03</p><p style="margin:8px 0 0;font-family:Outfit,sans-serif;font-weight:800;font-size:28px">Try</p><p style="margin:8px 0 0;font-size:18px;line-height:1.5">Model it in a real lesson. Watch what breaks. Adjust.</p></div>
+<div style="background:#210a33;color:#fceddb;border-radius:24px;padding:24px;transform:rotate(1deg);position:relative"><span style="position:absolute;right:16px;top:-16px;width:80px;height:80px;border-radius:50%;background:#38ff99;display:flex;align-items:center;justify-content:center;transform:rotate(-8deg);box-shadow:0 8px 16px rgba(33,10,51,.2)"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#210a33" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style=""><path stroke="#38ff99" class="accent" d="M12 2.5 2.5 6.75 12 11l9.5-4.25Z"></path>
+  <path d="M2.5 11.6 12 15.85l9.5-4.25"></path>
+  <path d="M2.5 16.35 12 20.6l9.5-4.25"></path></svg></span><p style="margin:0;font-family:Outfit,sans-serif;font-weight:900;font-size:56px;line-height:1;color:#38ff99">04</p><p style="margin:8px 0 0;font-family:Outfit,sans-serif;font-weight:800;font-size:28px">Embed</p><p style="margin:8px 0 0;font-size:18px;line-height:1.5">Make it the way the school works, so it lasts after we leave.</p></div>
+</div>
+</section>
+
+<!-- unwrap -->
+<section style="padding:104px 0;background:#210a33;color:#fceddb;background-image:linear-gradient(rgba(252,237,219,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(252,237,219,.06) 1px,transparent 1px);background-size:48px 48px">
+<div style="padding:0 24px">
+<p style="margin:0;text-align:center;font-size:14px;letter-spacing:.18em;text-transform:uppercase;font-weight:600;color:#ffc203">Small Moves</p>
+<h2 style="margin:12px 0 0;text-align:center;font-family:Outfit,sans-serif;font-weight:900;font-size:44px;line-height:1.12">Tap To Unwrap.</h2>
+<p style="margin:16px 0 0;text-align:center;font-size:18px;line-height:1.6">Something a teacher notices. One simple move for it.</p>
+</div>
+<div style="display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:40px 24px 24px;-webkit-overflow-scrolling:touch">
+<sc-for list="{{ideas}}" as="d" hint-placeholder-count="3">
+<button onClick="{{d.flip}}" aria-pressed="{{d.on}}" style="position:relative;flex:0 0 272px;min-height:380px;scroll-snap-align:center;border:0;border-radius:24px;padding:24px;text-align:left;cursor:pointer;background:{{d.bg}};color:{{d.fg}};transform:rotate({{d.tilt}});display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 16px 32px rgba(13,4,20,.35);font-family:Lexend,sans-serif">
+<sc-if value="{{d.off}}" hint-placeholder-val="{{true}}">
+<span aria-hidden="true" style="position:absolute;right:-10px;top:-22px;width:64px;height:64px;border-radius:50%;background:#fceddb;border:3px solid #210a33;box-sizing:border-box;display:flex;align-items:center;justify-content:center;transform:rotate(10deg);box-shadow:0 8px 16px rgba(13,4,20,.3)"><img src="{{d.stk}}" alt="" style="max-width:38px;max-height:38px"></span>
+<span style="display:block"><span style="display:block;font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;opacity:.75">You notice</span><span style="display:block;margin-top:12px;font-family:Outfit,sans-serif;font-weight:800;font-size:28px;line-height:1.15">{{d.notice}}</span></span>
+<span style="display:flex;justify-content:space-between;align-items:flex-end;width:100%"><span style="font-family:Outfit,sans-serif;font-weight:900;font-size:18px;line-height:1.1;text-transform:uppercase">Tap To<br>Unwrap</span><span aria-hidden="true" style="width:64px;height:64px;border-radius:50%;background:#fceddb;display:flex;align-items:center;justify-content:center"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#210a33" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12Z"></path><circle stroke="#38ff99" class="accent" cx="12" cy="12" r="2.75"></circle></svg></span></span>
+</sc-if>
+<sc-if value="{{d.on}}" hint-placeholder-val="{{false}}">
+<span style="display:block"><span style="display:inline-block;background:#38ff99;color:#210a33;font-size:13px;font-weight:600;border-radius:999px;padding:4px 12px">{{d.tag}}</span><span style="display:block;margin-top:12px;font-family:Outfit,sans-serif;font-weight:800;font-size:24px;line-height:1.15">{{d.tool}}</span></span>
+<span style="display:flex;flex-direction:column;gap:12px;margin-top:16px;font-size:16px;line-height:1.45"><span><span style="display:block;font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;opacity:.75">Everyone</span>{{d.all}}</span><span><span style="display:block;font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;opacity:.75">For some</span>{{d.some}}</span><span><span style="display:block;font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;opacity:.75">Check</span>{{d.check}}</span></span>
+</sc-if>
+</button>
+</sc-for>
+</div>
+<p style="margin:0;text-align:center;font-size:14px;color:#e8d6ef">Swipe the row sideways. {{flipCount}} of 12 unwrapped.</p>
+<div style="display:flex;justify-content:center;margin-top:24px">
+<button onClick="{{openAll}}" style="border:0;background:#ffc203;color:#210a33;border-radius:999px;padding:16px 28px;min-height:52px;font-weight:600;font-size:16px;letter-spacing:.02em;text-transform:uppercase;cursor:pointer">Unwrap Them All ✦</button>
+</div>
+<div style="padding:80px 24px 0">
+<p style="margin:0;text-align:center;font-size:14px;letter-spacing:.18em;text-transform:uppercase;font-weight:600;color:#ffc203">Ways In</p>
+<h2 style="margin:12px 0 32px;text-align:center;font-family:Outfit,sans-serif;font-weight:900;font-size:36px;line-height:1.12">Quick, Or A Little More.</h2>
+<div style="display:flex;flex-direction:column;gap:16px">
+<sc-for list="{{gifts}}" as="g" hint-placeholder-count="3">
+<div style="border-radius:20px;padding:24px;background:{{g.bg}};color:{{g.fg}};transform:rotate({{g.tilt}})"><span style="display:inline-block;background:#210a33;color:#fceddb;font-size:13px;font-weight:600;border-radius:999px;padding:4px 12px">{{g.tag}}</span><p style="margin:12px 0 0;font-family:Outfit,sans-serif;font-weight:800;font-size:24px;line-height:1.15">{{g.name}}</p><p style="margin:8px 0 0;font-size:16px;line-height:1.5">{{g.text}}</p></div>
+</sc-for>
+</div>
+</div>
+</section>
+
+<!-- human -->
+<section style="padding:104px 24px;background:#fceddb">
+<p style="margin:0;text-align:center;font-size:14px;letter-spacing:.18em;text-transform:uppercase;font-weight:600">The Humans Behind It</p>
+<h2 style="margin:12px 0 32px;text-align:center;font-family:Outfit,sans-serif;font-weight:900;font-size:44px;line-height:1.12">Hi, We're Nici And Baobao.</h2>
+<div style="position:relative;height:360px">
+<img src="/_blob/ec9d519d56e3b9056e371178a212dcf3" alt="Nici Foote holding her Highly Commended Accessibility Champion certificate" style="position:absolute;left:8px;top:0;width:220px;height:275px;object-fit:cover;border-radius:24px;transform:rotate(-4deg);box-shadow:0 16px 32px rgba(33,10,51,.25)">
+<img src="/_blob/6a0e1e5dd9d483de4813418315c44824" alt="Baobao, a small brindle dog, sitting on a gravel path" style="position:absolute;right:0;top:140px;width:160px;height:200px;object-fit:cover;border-radius:24px;transform:rotate(6deg);border:6px solid #fceddb;box-sizing:border-box;box-shadow:0 16px 32px rgba(33,10,51,.25)">
+<div style="position:absolute;left:150px;top:250px;width:96px;height:96px;background:#ffc203;clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);display:flex;align-items:center;justify-content:center;font-family:Outfit,sans-serif;font-weight:900;font-size:14px;text-align:center;line-height:1.05">26<br>yrs</div>
+</div>
+<figure style="margin:32px 0 0;background:#210a33;color:#fceddb;border-radius:24px;padding:28px 24px;transform:rotate(-1.5deg);box-shadow:0 16px 32px rgba(33,10,51,.25)">
+<blockquote style="margin:0;font-family:Outfit,sans-serif;font-weight:900;font-size:36px;line-height:1.15">in our world, we bring the <span style="background:#ffc203;color:#210a33;padding:0 6px;border-radius:6px">joy.</span></blockquote>
+<figcaption style="margin:16px 0 0;font-size:16px;font-weight:600;color:#38ff99">Nici</figcaption>
+</figure>
+<p style="margin:32px 0 0;font-family:Outfit,sans-serif;font-weight:800;font-size:28px;line-height:1.3">Twenty-six years in classrooms. Dyslexic, dyscalculic and ADHD, with Auditory Processing Differences.</p>
+<p style="margin:16px 0 0;font-size:18px;line-height:1.6">I've taught in the UK, Singapore, Bangkok and Beijing, and my work sits where technology and inclusion meet. I started unbarrier to put one question in front of every tool: which barrier are we removing? One day assistive tech won't be called assistive. It will just be how everyone learns.</p>
+</section>
+
+<!-- bring the joy -->
+<section style="background:#200b33;line-height:0">
+<img src="/_blob/c2b252c835b81b30de70c5466481f2a0" alt="Illustration: a beam of light rises from a small stage and fills with the words bring the joy, a figure leaping, planets, a treble clef, a violin, a set square, a gear, a wrench and a basketball" style="display:block;width:100%;height:auto">
+</section>
+
+<!-- cta -->
+<section style="padding:96px 24px 112px;background:#ffc203;text-align:center;position:relative;z-index:1">
+<h2 style="margin:0;font-family:Outfit,sans-serif;font-weight:900;font-size:52px;line-height:1.05">Did It Reach The Child?</h2>
+<p style="margin:16px 0 0;font-size:18px;line-height:1.6">Find out where you are in ten minutes. Free.</p>
+<div style="display:flex;justify-content:center;margin-top:28px">
+<a href="#start" style="display:flex;align-items:center;gap:12px;background:#210a33;color:#fceddb;text-decoration:none;font-weight:600;font-size:16px;letter-spacing:.02em;text-transform:uppercase;border-radius:999px;padding:16px 16px 16px 28px">Start The Check <span style="width:32px;height:32px;border-radius:50%;background:#ffc203;color:#210a33;display:flex;align-items:center;justify-content:center">↗</span></a>
+</div>
+</section>
+
+
+<!-- footer -->
+<footer style="background:#0d0414;color:#fceddb;padding:40px 24px 40px;margin-top:-32px;border-radius:32px 32px 0 0;position:relative;z-index:2">
+<img src="/_blob/8be97230f1381437ca74f2408de84d8c" alt="Baobao out on a walk, on a bright green lead" style="position:absolute;right:24px;top:-56px;width:112px;height:140px;object-fit:cover;border-radius:20px;transform:rotate(8deg);border:5px solid #38ff99;box-sizing:border-box;box-shadow:0 12px 24px rgba(13,4,20,.5)">
+<p style="margin:56px 0 0;font-family:Lexend,sans-serif;font-weight:500;font-size:28px;line-height:1.4">designed for difference.<br><span style="background:#ffc203;color:#210a33;padding:0 6px;border-radius:6px;box-decoration-break:clone;-webkit-box-decoration-break:clone">did it reach the child?</span></p>
+<div style="margin-top:48px;background:#210a33;border-radius:24px;padding:24px;transform:rotate(-1deg)">
+<div style="display:flex;align-items:center;gap:12px"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#fceddb" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2.8h7.4L19 8.4v12.8H6Z"></path>
+  <path d="M13.4 2.8v5.6H19"></path>
+  <path stroke="#38ff99" class="accent" d="M9.2 13.2h6.6"></path>
+  <path stroke="#38ff99" class="accent" d="M9.2 17h4.6"></path></svg><p style="margin:0;font-family:Outfit,sans-serif;font-weight:800;font-size:22px">notice · Two minutes. Sunday morning.</p></div>
+<p style="margin:12px 0 0;font-size:16px;line-height:1.6;color:#e8d6ef">What's changing, what the research says, and one step you can take this week.</p>
+<label for="ub-email" style="display:block;margin-top:16px;font-size:14px;font-weight:600">Email address</label>
+<div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">
+<input id="ub-email" type="email" placeholder="you@school.org.uk" style="flex:1 1 180px;min-height:48px;border-radius:999px;border:2px solid #fceddb;background:#0d0414;color:#fceddb;padding:0 16px;font-family:Lexend,sans-serif;font-size:16px">
+<button style="min-height:48px;border:0;border-radius:999px;background:#ffc203;color:#210a33;font-weight:600;font-size:16px;padding:0 20px;cursor:pointer">Send me notice</button>
+</div>
+<p style="margin:12px 0 0;font-size:14px;line-height:1.6;color:#e8d6ef">Weekly is the aim. I'm ADHD, so it's a wild ride. I'd rather say that now than pretend to a schedule I can't hold.</p>
+</div>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 16px;margin-top:56px">
+<div style="display:flex;flex-direction:column;gap:0"><p style="margin:0 0 8px;font-size:14px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:#ffc203">Ways in</p><a href="#start" style="color:#fceddb;text-decoration:none;font-size:16px;line-height:1.5;display:flex;align-items:center;min-height:44px">The readiness check</a><a href="#start" style="color:#fceddb;text-decoration:none;font-size:16px;line-height:1.5;display:flex;align-items:center;min-height:44px">unbarrier.audit</a><a href="#start" style="color:#fceddb;text-decoration:none;font-size:16px;line-height:1.5;display:flex;align-items:center;min-height:44px">unbarrier.access</a><a href="#start" style="color:#fceddb;text-decoration:none;font-size:16px;line-height:1.5;display:flex;align-items:center;min-height:44px">Book a call</a></div>
+<div style="display:flex;flex-direction:column;gap:0"><p style="margin:0 0 8px;font-size:14px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:#ffc203">Read</p><a href="#start" style="color:#fceddb;text-decoration:none;font-size:16px;line-height:1.5;display:flex;align-items:center;min-height:44px">The blog</a><a href="#start" style="color:#fceddb;text-decoration:none;font-size:16px;line-height:1.5;display:flex;align-items:center;min-height:44px">notice</a><a href="#start" style="color:#fceddb;text-decoration:none;font-size:16px;line-height:1.5;display:flex;align-items:center;min-height:44px">About Nici</a><a href="#start" style="color:#fceddb;text-decoration:none;font-size:16px;line-height:1.5;display:flex;align-items:center;min-height:44px">Contact</a></div>
+</div>
+<div style="display:flex;gap:12px;margin-top:40px">
+<a href="#start" aria-label="LinkedIn" style="width:48px;height:48px;border-radius:50%;background:#210a33;display:flex;align-items:center;justify-content:center;color:#fceddb;font-weight:700;font-size:16px;text-decoration:none">in</a>
+<a href="#start" aria-label="Instagram" style="width:48px;height:48px;border-radius:50%;background:#210a33;display:flex;align-items:center;justify-content:center;text-decoration:none"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fceddb" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r=".5" stroke="#38ff99"></circle></svg></a>
+<a href="#start" aria-label="Substack" style="width:48px;height:48px;border-radius:50%;background:#210a33;display:flex;align-items:center;justify-content:center;text-decoration:none"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fceddb" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2.8h12a1 1 0 0 1 1 1v16.4a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V3.8a1 1 0 0 1 1-1Z"></path>
+  <path stroke="#38ff99" class="accent" d="M12 7.6v7.2"></path>
+  <path stroke="#38ff99" class="accent" d="m8.8 11.6 3.2 3.2 3.2-3.2"></path></svg></a>
+</div>
+<div style="margin-top:40px;padding-top:24px;border-top:1px solid rgba(252,237,219,.15);font-size:14px;line-height:1.6;color:#cbb8d6">
+<p style="margin:0">unbarrier education ltd · company no. 16603630</p>
+<p style="margin:8px 0 0">ICO registration [reference]</p>
+<div style="display:flex;flex-wrap:wrap;gap:0 16px;margin-top:8px"><a href="#start" style="color:#fceddb;min-height:44px;display:flex;align-items:center">Privacy</a><a href="#start" style="color:#fceddb;min-height:44px;display:flex;align-items:center">Accessibility</a><a href="#start" style="color:#fceddb;min-height:44px;display:flex;align-items:center">Terms</a></div>
+</div>
+</footer>
+<sc-if value="{{toast}}" hint-placeholder-val="{{false}}">
+<div role="status" style="position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#210a33;color:#fceddb;border:2px solid #ffc203;border-radius:999px;padding:12px 20px;font-size:16px;z-index:60;white-space:nowrap">{{toast}}</div>
+</sc-if>
+<p style="margin: 0">Sizing and spacing is pretty tricky here.</p></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":10320}}'>
+class Component extends DCLogic {
+  constructor(p){super(p);this.state={ticks:[false,false,false,false,false],level:0,open:[false,false,false],flips:[false,false,false,false,false,false,false,false,false,false,false,false],confetti:false,toast:''};}
+  reduced(){try{return window.matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){return false}}
+  pop(msg){
+    var self=this;
+    this.setState({toast:msg,confetti:!this.reduced()});
+    clearTimeout(this._t);
+    this._t=setTimeout(function(){self.setState({confetti:false,toast:''})},2400);
+  }
+  componentWillUnmount(){clearTimeout(this._t)}
+  renderVals(){
+    var self=this,s=this.state;
+    var labels=['The devices are in.','The training happened.','The accessibility settings are switched on.','Staff feel confident using them.','We know it reached the learner who needed it most.'];
+    var checks=labels.map(function(label,i){var on=s.ticks[i];return{label:label,on:on,mark:on?'✓':'',ring:on?'#38ff99':'#b9a7c4',fill:on?'#38ff99':'transparent',strike:on?'line-through':'none',fade:on?'.55':'1',toggle:function(){var t=s.ticks.slice();t[i]=!t[i];self.setState({ticks:t});if(t.every(Boolean))self.pop('All five. That last one is the rare one.');}}});
+    var n=s.ticks.filter(Boolean).length;
+    var L=[
+      {name:'Survival',num:'01',color:'#db7dcc',quote:'I\u2019m scared of breaking it.',note:'The kit is in the cupboard. Nobody wants to be the one who gets it wrong in front of the class.'},
+      {name:'Mastery',num:'02',color:'#69d9d1',quote:'I can make it work.',note:'The basics are steady. Lessons run. The settings are still mostly off.'},
+      {name:'Impact',num:'03',color:'#ffc203',quote:'I can see who it\u2019s helping.',note:'The tools are switched on for the learners who need them, and the teacher can name the difference.'},
+      {name:'Innovation',num:'04',color:'#38ff99',quote:'I innovate and share my practice.',note:'Staff teach each other. The change belongs to the school now.'}
+    ];
+    var levels=L.map(function(l,i){var on=s.level===i;return{name:l.name,on:on,bg:on?'#ffc203':'transparent',fg:on?'#210a33':'#fceddb',pick:function(){self.setState({level:i});if(i===3)self.pop('That\u2019s the one we\u2019re aiming for.');}}});
+    var G=[
+      {tag:'Free',name:'The readiness check',text:'Ten minutes. Bands, not scores. An \u201ci don\u2019t know\u201d is an answer too.',bg:'#fceddb',fg:'#210a33',dot:'#ffc203',tilt:'-2deg',span:'span 2'},
+      {tag:'Audit',name:'unbarrier.audit',text:'Where you are, and a roadmap for what comes next.',bg:'#db7dcc',fg:'#210a33',dot:'#210a33',tilt:'2deg',span:'auto'},
+      {tag:'Advisory',name:'unbarrier.access',text:'Ongoing advisory and classroom modelling.',bg:'#69d9d1',fg:'#210a33',dot:'#210a33',tilt:'-1deg',span:'auto'}
+    ];
+    var gifts=G.map(function(g,i){var on=s.open[i];return Object.assign({},g,{i0:i===0,i1:i===1,i2:i===2,on:on,off:!on,open:function(){var o=s.open.slice();o[i]=!o[i];self.setState({open:o});if(o.every(Boolean))self.pop('All three unwrapped.');}})});
+    var IDS=[
+      ['Reading the page uses up all the effort','Speak Screen, read aloud','Show the whole class how','Headphones and a slower voice','Can they talk about the ideas?','Built into iPad','#db7dcc'],
+      ['The web page is too crowded','Safari Reader','Model it before any research','Bigger text, calmer background','Do they stay on the text?','Built into iPad · then into Showbie','#69d9d1'],
+      ['Writing gets in the way of the idea','Dictation','Everyone drafts out loud first','Keep it on for longer pieces','Is more of their thinking on the page?','Built into iPad','#ffc203'],
+      ['The text swims on the page','Colour filters','Try a tint together','Save the one that helps','Can they read for longer?','Built into iPad','#ff8a1c'],
+      ['Instructions vanish','An audio prompt','Record the instructions once','Replay as often as they need','Do they get to step two?','In: Showbie','#e3a1b0'],
+      ['Too much on the page at once','Reveal it in stages','One step on screen at a time','A printed step list beside them','Do they finish the first step?','Any app','#fceddb'],
+      ['One demonstration isn\u2019t enough','Screen recording','Post the walk-through for all','Pause and replay one step','Did they use it again?','Built into iPad','#69d9d1'],
+      ['Everything else on the iPad pulls them away','Guided Access','Lock to one app for the task','A visual schedule beside it','Do they stay with the task?','Built into iPad','#db7dcc'],
+      ['They lose what was said in the lesson','Audio recorded in the note','Record the explanation once','Tap a word to hear that moment again','Can they find what they missed?','In: Goodnotes','#ffc203'],
+      ['A blank page stops them starting','A page with prompts already on it','One page pack for the class','Fewer prompts, bigger spaces','Do they start without asking?','In: Goodnotes','#ff8a1c'],
+      ['Writing is the only way they can show what they know','A book with voice, drawing and video','Everyone makes one page','Record instead of write','Can you see what they know?','In: Book Creator','#e3a1b0'],
+      ['They can\u2019t settle to learn','A mood check-in, then a short movement break','A whole-class check-in','A movement break when they need one','Are they ready to start?','In: Cosmo','#fceddb']
+    ];
+    var tilts=['-2deg','1.5deg','-1deg','2deg'];
+    var STK=['/_blob/bd5dcc74bf50561d72fb20ccb1e4677e','/_blob/bc283b0d4002790f4793a868081d121f','/_blob/619fad4f6a7fc39e1a738e7123f5d3b8','/_blob/5c1102e22b9b0170d239c34036c034ac','/_blob/cbfc39dab9998f83d65217528baca550','/_blob/f760efddb94718c6bf8ed33e14c36caf'];
+    var ideas=IDS.map(function(r,i){var on=s.flips[i];return{notice:r[0],tool:r[1],all:r[2],some:r[3],check:r[4],tag:r[5],stk:STK[i%6],bg:on?'#fceddb':r[6],fg:'#210a33',tilt:tilts[i%4],on:on,off:!on,flip:function(){var f=s.flips.slice();f[i]=!f[i];self.setState({flips:f});if(f.every(Boolean))self.pop('All twelve unwrapped.');}}});
+    var flipCount=s.flips.filter(Boolean).length;
+    var cols=['#ffc203','#38ff99','#db7dcc','#69d9d1','#ff8a1c','#fceddb'];
+    var bits=[];for(var k=0;k<36;k++){bits.push({left:((k*29)%100)+'%',w:(6+(k%3)*3)+'px',color:cols[k%6],delay:((k%9)*0.08).toFixed(2)+'s'})}
+    return{
+      checks:checks,tickCount:n,tickNote:n===0?'Still thinking':(s.ticks[4]?'That last one matters most':'Keep going'),
+      levels:levels,level:L[s.level],gifts:gifts,ideas:ideas,flipCount:flipCount,
+      openAll:function(){self.setState({flips:s.flips.map(function(){return true})});self.pop('All twelve unwrapped.');},
+      bits:bits,showConfetti:s.confetti,toast:s.toast
+    };
+  }
+}
+</script>
+</body>
+</html>

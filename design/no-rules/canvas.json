@@ -1,0 +1,48 @@
+{
+  "v": 3,
+  "attachments": {},
+  "boards": {
+    "Desktop.dc.html": {
+      "h": 7900,
+      "is_interactive": true,
+      "radius": 16,
+      "title": "desktop · no rules",
+      "w": 1440,
+      "x": 900,
+      "y": 0
+    },
+    "Main.dc.html": {
+      "h": 10320,
+      "is_interactive": true,
+      "radius": 32,
+      "title": "phone · no rules",
+      "w": 390,
+      "x": 0,
+      "y": 0
+    }
+  },
+  "createdOnFiles": {
+    "at": "2026-12-18T08:50:00Z",
+    "v": 1
+  },
+  "designSystems": [],
+  "launch": {
+    "file": "Main.dc.html",
+    "view": "focused"
+  },
+  "notes": {
+    "n1": {
+      "size": 24,
+      "text": "no-rules exploration. light grounds, title case, grid lines, confetti all switched back on. tap the checklist, flip the switch, unwrap the cards. copy is draft, built from locked lines only.",
+      "w": 320,
+      "x": 470,
+      "y": -360
+    }
+  },
+  "order": [
+    "Main.dc.html",
+    "Desktop.dc.html"
+  ],
+  "pages": [],
+  "title": "unbarrier, no rules"
+}
