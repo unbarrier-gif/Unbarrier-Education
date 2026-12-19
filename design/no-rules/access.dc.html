@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>access page · phone</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800;900&amp;family=Lexend:wght@400;500;600&amp;family=Comfortaa:wght@700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0d0414}
+button{font-family:inherit}
+</style>
+</helmet>
+<div style="width:390px;font-family:Lexend,sans-serif;color:#210a33;background:#fceddb;position:relative;overflow:hidden">
+
+<!-- hero -->
+<section style="background:#210a33;color:#fceddb;padding:112px 24px 96px;position:relative;background-image:linear-gradient(rgba(252,237,219,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(252,237,219,.07) 1px,transparent 1px);background-size:48px 48px">
+<div style="position:absolute;top:20px;left:16px;right:16px;display:flex;justify-content:space-between;align-items:center;background:rgba(13,4,20,.8);border:1px solid rgba(252,237,219,.15);border-radius:999px;padding:8px 8px 8px 20px">
+<span style="font-family:Comfortaa,sans-serif;font-weight:700;font-size:18px">unbarrier<span style="color:#38ff99">.</span><span style="color:#ff8a1c">access</span></span>
+<a href="#" style="background:#ffc203;color:#210a33;font-weight:600;font-size:14px;text-decoration:none;border-radius:999px;padding:12px 16px;min-height:44px;box-sizing:border-box;display:flex;align-items:center">Free Check ↗</a>
+</div>
+<p style="margin:0 0 16px;font-size:14px;letter-spacing:.18em;text-transform:uppercase;color:#69d9d1;font-weight:600;text-align:center">Step 3 · The Partner Year</p>
+<h1 style="margin:0;font-family:Outfit,sans-serif;font-weight:900;font-size:46px;line-height:1.1;text-align:center">A Year Of Change. <span style="background:#69d9d1;color:#210a33;padding:0 8px;border-radius:8px">Invoiced By Term.</span></h1>
+<p style="margin:24px auto 0;max-width:330px;text-align:center;font-size:18px;line-height:1.6">We model it in your real lessons and coach your own leads, so the change stays after we leave.</p>
+<div style="display:flex;justify-content:center;gap:12px;margin-top:32px">
+<div style="background:#fceddb;color:#210a33;border-radius:18px;padding:16px;width:150px;transform:rotate(-3deg);box-shadow:0 12px 24px rgba(13,4,20,.5)"><p style="margin:0;font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:600">Advisory</p><p style="margin:6px 0 0;font-family:Outfit,sans-serif;font-weight:900;font-size:28px;line-height:1">£2,250</p><p style="margin:4px 0 0;font-size:13px;font-weight:600">a year · £750 a term</p></div>
+<div style="background:#69d9d1;color:#210a33;border-radius:18px;padding:16px;width:150px;transform:rotate(3deg);box-shadow:0 12px 24px rgba(13,4,20,.5);position:relative"><p style="margin:0;font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:600">Partner</p><p style="margin:6px 0 0;font-family:Outfit,sans-serif;font-weight:900;font-size:28px;line-height:1">£6,000</p><p style="margin:4px 0 0;font-size:13px;font-weight:600">a year · £2,000 a term</p><span style="position:absolute;right:-12px;top:-16px;background:#38ff99;color:#210a33;font-size:11px;font-weight:600;border-radius:999px;padding:5px 10px;transform:rotate(8deg)">the core offer</span></div>
+</div>
+<div style="display:flex;justify-content:center;margin-top:36px">
+<a href="#" style="display:flex;align-items:center;gap:12px;background:#ffc203;color:#210a33;text-decoration:none;font-weight:600;font-size:16px;letter-spacing:.02em;text-transform:uppercase;border-radius:999px;padding:16px 16px 16px 28px">Book A Call <span style="width:32px;height:32px;border-radius:50%;background:#210a33;color:#ffc203;display:flex;align-items:center;justify-content:center">↗</span></a>
+</div>
+</section>
+
+<!-- try it: a year -->
+<section style="padding:96px 24px;background:#fceddb">
+<p style="margin:0;text-align:center;font-size:14px;letter-spacing:.18em;text-transform:uppercase;font-weight:600">Try It</p>
+<h2 style="margin:12px 0 0;text-align:center;font-family:Outfit,sans-serif;font-weight:900;font-size:40px;line-height:1.12">Walk Through A Partner Year.</h2>
+<p style="margin:16px 0 0;text-align:center;font-size:18px;line-height:1.6">Tap a term. Watch the staff room change.</p>
+<div role="group" aria-label="Terms" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;background:#210a33;border-radius:999px;padding:4px;margin-top:32px">
+<sc-for list="{{terms}}" as="t" hint-placeholder-count="4">
+<button onClick="{{t.pick}}" aria-pressed="{{t.on}}" style="border:0;border-radius:999px;min-height:48px;font-size:13px;font-weight:600;cursor:pointer;background:{{t.bg}};color:{{t.fg}}">{{t.name}}</button>
+</sc-for>
+</div>
+<div style="margin-top:24px;background:#fff;border-radius:24px;padding:24px;box-shadow:0 20px 40px rgba(33,10,51,.15);transform:rotate(1deg)">
+<p style="margin:0;font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:#69507a">{{term.when}}</p>
+<p style="margin:8px 0 0;font-family:Outfit,sans-serif;font-weight:800;font-size:26px;line-height:1.2">{{term.title}}</p>
+<div style="display:flex;flex-direction:column;gap:10px;margin-top:16px">
+<sc-for list="{{term.items}}" as="it" hint-placeholder-count="3">
+<div style="display:flex;gap:10px;font-size:16px;line-height:1.5"><span style="flex:none;width:22px;height:22px;border-radius:50%;background:#38ff99;display:flex;align-items:center;justify-content:center;font-size:12px;margin-top:2px">✓</span><span>{{it}}</span></div>
+</sc-for>
+</div>
+<div style="margin-top:20px;padding-top:16px;border-top:1px solid #f0e2d0">
+<p style="margin:0;font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:#69507a">The staff room says</p>
+<div style="display:flex;align-items:center;gap:12px;margin-top:10px">
+<span style="flex:none;padding:6px 12px;border-radius:999px;background:{{term.color}};font-size:13px;font-weight:600">{{term.level}}</span>
+<span style="font-family:Outfit,sans-serif;font-weight:800;font-size:18px;line-height:1.25">“{{term.quote}}”</span>
+</div>
+</div>
+</div>
+</section>
+
+<!-- the path -->
+<section style="padding:96px 24px;background:#210a33;color:#fceddb;background-image:linear-gradient(rgba(252,237,219,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(252,237,219,.06) 1px,transparent 1px);background-size:48px 48px">
+<p style="margin:0;text-align:center;font-size:14px;letter-spacing:.18em;text-transform:uppercase;font-weight:600;color:#ffc203">The Long View</p>
+<h2 style="margin:12px 0 32px;text-align:center;font-family:Outfit,sans-serif;font-weight:900;font-size:40px;line-height:1.12">Not A One-Off. A Path.</h2>
+<div style="position:relative;padding-left:44px">
+<div aria-hidden="true" style="position:absolute;left:15px;top:8px;bottom:8px;width:4px;border-radius:2px;background:linear-gradient(#ffc203,#69d9d1,#38ff99)"></div>
+<sc-for list="{{path}}" as="p" hint-placeholder-count="4">
+<div style="position:relative;margin-bottom:24px">
+<span style="position:absolute;left:-44px;top:2px;width:34px;height:34px;border-radius:50%;background:{{p.c}};border:4px solid #210a33;box-sizing:border-box"></span>
+<p style="margin:0;font-family:Outfit,sans-serif;font-weight:900;font-size:22px;color:{{p.c}}">{{p.when}}</p>
+<p style="margin:4px 0 0;font-size:17px;line-height:1.5">{{p.text}}</p>
+</div>
+</sc-for>
+</div>
+</section>
+
+<!-- trusts + international -->
+<section style="padding:96px 24px;background:#ffc203">
+<p style="margin:0;text-align:center;font-size:14px;letter-spacing:.18em;text-transform:uppercase;font-weight:600">Bigger Than One School?</p>
+<h2 style="margin:12px 0 32px;text-align:center;font-family:Outfit,sans-serif;font-weight:900;font-size:40px;line-height:1.12">Trusts And International Groups.</h2>
+<div style="display:flex;flex-direction:column;gap:16px">
+<div style="background:#fceddb;border-radius:24px;padding:24px;transform:rotate(-1deg)"><p style="margin:0;font-family:Outfit,sans-serif;font-weight:800;font-size:24px">One approval, not twelve.</p><p style="margin:8px 0 0;font-size:17px;line-height:1.5">One trust-wide partnership. Your digital leads trained as a cohort, so the change spreads without us in every room.</p></div>
+<div style="background:#210a33;color:#fceddb;border-radius:24px;padding:24px;transform:rotate(1deg)"><p style="margin:0;font-family:Outfit,sans-serif;font-weight:800;font-size:24px">Planned by region. Acted on by school.</p><p style="margin:8px 0 0;font-size:17px;line-height:1.5">On site where it counts, online for the rest. Priced on real travel and delivery.</p></div>
+</div>
+<p style="margin:24px 0 0;text-align:center;font-family:Outfit,sans-serif;font-weight:800;font-size:20px">Scoped per trust or group. Talk to us.</p>
+</section>
+
+<!-- questions up front: the worry deck -->
+<section style="padding:96px 24px;background:#fceddb">
+<p style="margin:0;text-align:center;font-size:14px;letter-spacing:.18em;text-transform:uppercase;font-weight:600">Before You Ask</p>
+<h2 style="margin:12px 0 0;text-align:center;font-family:Outfit,sans-serif;font-weight:900;font-size:40px;line-height:1.12">What's Worrying You?</h2>
+<p style="margin:16px 0 0;text-align:center;font-size:18px;line-height:1.6">Pick a worry. Flip the card. Swipe to the next.</p>
+<div style="display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:24px">
+<sc-for list="{{chips}}" as="c" hint-placeholder-count="5">
+<button onClick="{{c.pick}}" aria-pressed="{{c.on}}" style="border:2px solid #210a33;border-radius:999px;min-height:44px;padding:0 16px;font-size:14px;font-weight:600;cursor:pointer;background:{{c.bg}};color:#210a33">{{c.label}}</button>
+</sc-for>
+</div>
+<div style="position:relative;height:400px;margin-top:40px">
+<div aria-hidden="true" style="position:absolute;left:28px;right:28px;top:22px;height:340px;border-radius:28px;background:{{deck.back2}};transform:rotate(6deg)"></div>
+<div aria-hidden="true" style="position:absolute;left:16px;right:16px;top:10px;height:350px;border-radius:28px;background:{{deck.back1}};transform:rotate(-4deg)"></div>
+<button onClick="{{flip}}" aria-pressed="{{deck.flipped}}" style="position:absolute;left:0;right:0;top:0;height:370px;border:0;border-radius:28px;padding:28px;text-align:left;cursor:pointer;background:{{deck.bg}};color:{{deck.fg}};box-shadow:0 20px 40px rgba(33,10,51,.25);display:flex;flex-direction:column;justify-content:space-between;transform:rotate({{deck.tilt}})">
+<span style="display:flex;justify-content:space-between;align-items:center;width:100%"><span style="font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;opacity:.8">{{deck.label}}</span><span style="font-family:Outfit,sans-serif;font-weight:900;font-size:18px">{{deck.count}}</span></span>
+<sc-if value="{{deck.front}}" hint-placeholder-val="{{true}}"><span style="display:block;font-family:Outfit,sans-serif;font-weight:900;font-size:36px;line-height:1.1">{{deck.q}}</span></sc-if>
+<sc-if value="{{deck.flipped}}" hint-placeholder-val="{{false}}"><span style="display:block"><span style="display:block;font-family:Outfit,sans-serif;font-weight:900;font-size:40px;line-height:1;color:{{deck.big}}">{{deck.short}}</span><span style="display:block;margin-top:14px;font-size:18px;line-height:1.55">{{deck.a}}</span></span></sc-if>
+<span style="display:flex;justify-content:space-between;align-items:center;width:100%"><span style="font-family:Outfit,sans-serif;font-weight:900;font-size:16px;text-transform:uppercase">{{deck.hint}}</span><span aria-hidden="true" style="width:52px;height:52px;border-radius:50%;background:#ffc203;color:#210a33;display:flex;align-items:center;justify-content:center;font-size:22px">{{deck.icon}}</span></span>
+</button>
+</div>
+<div style="display:flex;justify-content:center;align-items:center;gap:16px;margin-top:8px">
+<button onClick="{{prev}}" aria-label="Previous worry" style="width:52px;height:52px;border-radius:50%;border:3px solid #210a33;background:#fff;font-size:22px;cursor:pointer;color:#210a33">‹</button>
+<span style="display:flex;gap:6px"><sc-for list="{{dots}}" as="d" hint-placeholder-count="5"><span style="width:{{d.w}};height:10px;border-radius:5px;background:{{d.c}}"></span></sc-for></span>
+<button onClick="{{next}}" aria-label="Next worry" style="width:52px;height:52px;border-radius:50%;border:0;background:#210a33;font-size:22px;cursor:pointer;color:#ffc203">›</button>
+</div>
+<p style="margin:20px 0 0;text-align:center;font-size:15px;line-height:1.6">Still worried about something else? <a href="#" style="color:#210a33;font-weight:600">Ask Nici directly →</a></p>
+<div style="margin-top:40px;background:#69d9d1;border-radius:24px;padding:28px 24px;transform:rotate(-1.5deg);position:relative">
+<span style="position:absolute;left:20px;top:-22px;font-family:Outfit,sans-serif;font-weight:900;font-size:72px;line-height:1;color:#210a33">“</span>
+<p style="margin:12px 0 0;font-family:Outfit,sans-serif;font-weight:800;font-size:22px;line-height:1.3">[A partner school’s words, from the end-of-year reflection, with written consent.]</p>
+<p style="margin:14px 0 0;font-size:15px;font-weight:600">[Name, role, school, if they agree]</p>
+</div>
+<div style="margin-top:32px;aspect-ratio:16/9;background:#210a33;border-radius:24px;position:relative;display:flex;align-items:center;justify-content:center;transform:rotate(1deg)">
+<span style="width:72px;height:72px;border-radius:50%;background:#ffc203;display:flex;align-items:center;justify-content:center;font-size:28px;color:#210a33">▶</span>
+<span style="position:absolute;left:16px;bottom:14px;right:16px;font-size:14px;color:#fceddb;line-height:1.4">60 seconds: what classroom modelling looks like. Captioned, no children’s faces.</span>
+</div>
+</section>
+
+<!-- free + book -->
+<section style="padding:96px 24px 112px;background:#ffc203;text-align:center">
+<h2 style="margin:0;font-family:Outfit,sans-serif;font-weight:900;font-size:44px;line-height:1.08">Start With The Questions.</h2>
+<p style="margin:16px 0 0;font-size:18px;line-height:1.6">Take the seven questions into your next planning meeting. Free, and yours.</p>
+<div style="display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:28px">
+<a href="#" style="display:flex;align-items:center;gap:12px;background:#210a33;color:#fceddb;text-decoration:none;font-weight:600;font-size:16px;letter-spacing:.02em;text-transform:uppercase;border-radius:999px;padding:16px 16px 16px 28px">Get The Seven Questions <span style="width:32px;height:32px;border-radius:50%;background:#ffc203;color:#210a33;display:flex;align-items:center;justify-content:center">↗</span></a>
+<a href="#" style="color:#210a33;font-weight:600;font-size:16px;min-height:44px;display:flex;align-items:center">Or book a call about a partner year →</a>
+</div>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":5200}}'>
+class Component extends DCLogic {
+  constructor(p){super(p);this.state={term:0,q:0,flipped:false};}
+  renderVals(){
+    var self=this,s=this.state;
+    var T=[
+      {name:'Term 1',when:'Autumn · getting started',title:'Find the baseline. Start in real lessons.',items:['A baseline before day one, so we can show what moved','Monthly 60-minute strategy call with your lead','First classroom modelling half-days'],level:'Survival',color:'#db7dcc',quote:'I’m scared of breaking it.'},
+      {name:'Term 2',when:'Spring · in the room',title:'Model it. Coach your own leads.',items:['More modelling in real lessons','One whole-staff twilight','Coaching for your digital and inclusion leads'],level:'Mastery',color:'#69d9d1',quote:'I can make it work.'},
+      {name:'Term 3',when:'Summer · proving it',title:'Measure it. Plan the next year.',items:['The endline, same questions as the baseline','A one-page, governor-ready progress note','A reflection session that maps next year'],level:'Impact',color:'#ffc203',quote:'I can see who it’s helping.'},
+      {name:'Year 2',when:'And after',title:'It belongs to your school now.',items:['Your leads run it, we back them up','Re-check to show the needle moved','Renew only if it’s still worth it'],level:'Innovation',color:'#38ff99',quote:'I innovate and share my practice.'}
+    ];
+    var terms=T.map(function(t,i){var on=s.term===i;return{name:t.name,on:on,bg:on?'#ffc203':'transparent',fg:on?'#210a33':'#fceddb',pick:function(){self.setState({term:i})}}});
+    var path=[
+      {when:'Week one',text:'Baseline booked, focus learners agreed, first visit in the diary.',c:'#ffc203'},
+      {when:'Six months',text:'Staff confidence measured and moving. Settings switched on where they matter.',c:'#69d9d1'},
+      {when:'Two years',text:'Your own leads coach each other. We step back.',c:'#38ff99'},
+      {when:'Five years',text:'Nobody calls it assistive tech any more. It’s just how your school teaches.',c:'#db7dcc'}
+    ];
+    var F=[
+      {chip:'Why a year',short:'A year',q:'Why a year, not a day?',a:'Because one day changes a staff meeting, and a year changes a classroom. The price is one number for the year, invoiced by term.'},
+      {chip:'Which tier',short:'Two ways',q:'What’s the difference between advisory and partner?',a:'Advisory is strategy calls and support at a distance, with no time on site. Partner adds six on-site half-days of modelling, a staff twilight and coaching for your leads.'},
+      {chip:'Staff time',short:'An hour a month',q:'How much staff time does it take?',a:'A monthly hour with your lead, plus the lessons we model in. We fit around your timetable, not the other way round.'},
+      {chip:'Proof',short:'Before and after',q:'How will we know it worked?',a:'The same questions at the start and the end of the year. You see what moved, in writing.'},
+      {chip:'Travel',short:'At cost',q:'Is travel included?',a:'Travel is billed at cost, on top, so the package price stays the same for everyone.'}
+    ];
+        var COLS=[['#db7dcc','#210a33'],['#69d9d1','#210a33'],['#ffc203','#210a33'],['#210a33','#fceddb'],['#ff8a1c','#210a33']];
+    var n=F.length,qi=s.q,cur=F[qi];
+    var go=function(i){self.setState({q:(i+n)%n,flipped:false})};
+    var chips=F.map(function(f,i){return{label:f.chip,on:qi===i,bg:qi===i?'#ffc203':'#fff',pick:function(){go(i)}}});
+    var deck={q:cur.q,a:cur.a,short:cur.short,label:s.flipped?'The answer':'You might be wondering',count:(qi+1)+' / '+n,
+      bg:s.flipped?'#fceddb':COLS[qi%5][0],fg:s.flipped?'#210a33':COLS[qi%5][1],big:s.flipped?'#a2348f':'inherit',
+      back1:COLS[(qi+1)%5][0],back2:COLS[(qi+2)%5][0],tilt:s.flipped?'1.5deg':'-1deg',
+      flipped:s.flipped,front:!s.flipped,hint:s.flipped?'Tap to flip back':'Tap for the answer',icon:s.flipped?'↺':'?'};
+    var dots=F.map(function(f,i){return{w:qi===i?'28px':'10px',c:qi===i?'#210a33':'#d9c6b0'}});
+    return{terms:terms,term:T[s.term],path:path,chips:chips,deck:deck,dots:dots,flip:function(){self.setState({flipped:!s.flipped})},prev:function(){go(qi-1)},next:function(){go(qi+1)}};
+  }
+}
+</script>
+</body>
+</html>

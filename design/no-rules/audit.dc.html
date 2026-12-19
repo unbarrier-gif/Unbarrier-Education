@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>audit page · phone</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800;900&amp;family=Lexend:wght@400;500;600&amp;family=Comfortaa:wght@700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0d0414}
+button{font-family:inherit}
+</style>
+</helmet>
+<div style="width:390px;font-family:Lexend,sans-serif;color:#210a33;background:#fceddb;position:relative;overflow:hidden">
+
+<!-- hero -->
+<section style="background:#210a33;color:#fceddb;padding:112px 24px 96px;position:relative;background-image:linear-gradient(rgba(252,237,219,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(252,237,219,.07) 1px,transparent 1px);background-size:48px 48px">
+<div style="position:absolute;top:20px;left:16px;right:16px;display:flex;justify-content:space-between;align-items:center;background:rgba(13,4,20,.8);border:1px solid rgba(252,237,219,.15);border-radius:999px;padding:8px 8px 8px 20px">
+<span style="font-family:Comfortaa,sans-serif;font-weight:700;font-size:18px">unbarrier<span style="color:#38ff99">.</span><span style="color:#69d9d1">audit</span></span>
+<a href="#" style="background:#ffc203;color:#210a33;font-weight:600;font-size:14px;text-decoration:none;border-radius:999px;padding:12px 16px;min-height:44px;box-sizing:border-box;display:flex;align-items:center">Free Check ↗</a>
+</div>
+<p style="margin:0 0 16px;font-size:14px;letter-spacing:.18em;text-transform:uppercase;color:#db7dcc;font-weight:600;text-align:center">Step 2 · The Audit</p>
+<h1 style="margin:0;font-family:Outfit,sans-serif;font-weight:900;font-size:46px;line-height:1.1;text-align:center">Where Did It <span style="background:#db7dcc;color:#210a33;padding:0 8px;border-radius:8px">Stop</span> Reaching The Child?</h1>
+<p style="margin:24px auto 0;max-width:330px;text-align:center;font-size:18px;line-height:1.6">We watch a lesson, we ask seven questions of everyone in the chain, and we hand you a written picture of where the thing you bought stops reaching the child.</p>
+<div style="margin:32px auto 0;width:300px;background:#fceddb;color:#210a33;border-radius:20px;padding:20px;transform:rotate(-2deg);box-shadow:0 16px 32px rgba(13,4,20,.5);position:relative">
+<p style="margin:0;font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:600">The discovery day</p>
+<p style="margin:8px 0 0;font-family:Outfit,sans-serif;font-weight:900;font-size:44px;line-height:1">£500</p>
+<p style="margin:8px 0 0;font-size:15px;line-height:1.5">One day in your school. A written baseline inside two weeks.</p>
+<span style="position:absolute;right:-14px;top:-18px;width:64px;height:64px;border-radius:50%;background:#38ff99;color:#210a33;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;text-align:center;line-height:1.15;transform:rotate(12deg)">one<br>day</span>
+</div>
+<div style="display:flex;justify-content:center;margin-top:36px">
+<a href="#" style="display:flex;align-items:center;gap:12px;background:#ffc203;color:#210a33;text-decoration:none;font-weight:600;font-size:16px;letter-spacing:.02em;text-transform:uppercase;border-radius:999px;padding:16px 16px 16px 28px">Book The Day <span style="width:32px;height:32px;border-radius:50%;background:#210a33;color:#ffc203;display:flex;align-items:center;justify-content:center">↗</span></a>
+</div>
+</section>
+
+<!-- try it: the chain -->
+<section style="padding:96px 24px;background:#fceddb">
+<p style="margin:0;text-align:center;font-size:14px;letter-spacing:.18em;text-transform:uppercase;font-weight:600">Try It</p>
+<h2 style="margin:12px 0 0;text-align:center;font-family:Outfit,sans-serif;font-weight:900;font-size:40px;line-height:1.12">Tap The Chain.</h2>
+<p style="margin:16px 0 0;text-align:center;font-size:18px;line-height:1.6">Five links between the order form and the child. Find the weak one.</p>
+<div style="display:flex;flex-direction:column;gap:8px;margin-top:32px">
+<sc-for list="{{links}}" as="k" hint-placeholder-count="5">
+<button onClick="{{k.pick}}" aria-pressed="{{k.on}}" style="display:flex;align-items:center;gap:14px;width:100%;text-align:left;border:3px solid #210a33;border-radius:999px;padding:10px 20px 10px 10px;cursor:pointer;background:{{k.bg}};color:#210a33;min-height:56px;transform:rotate({{k.tilt}})">
+<span style="flex:none;width:36px;height:36px;border-radius:50%;background:#210a33;color:{{k.numColor}};display:flex;align-items:center;justify-content:center;font-family:Outfit,sans-serif;font-weight:900;font-size:16px">{{k.num}}</span>
+<span style="font-family:Outfit,sans-serif;font-weight:800;font-size:20px">{{k.name}}</span>
+</button>
+</sc-for>
+</div>
+<div style="margin-top:24px;background:#210a33;color:#fceddb;border-radius:24px;padding:24px;box-shadow:0 20px 40px rgba(33,10,51,.25)">
+<p style="margin:0;font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:#db7dcc">Where it often breaks</p>
+<p style="margin:10px 0 0;font-family:Outfit,sans-serif;font-weight:800;font-size:24px;line-height:1.2">{{link.breaks}}</p>
+<p style="margin:20px 0 0;font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:#38ff99">What we ask</p>
+<p style="margin:8px 0 0;font-size:17px;line-height:1.55">“{{link.ask}}”</p>
+</div>
+</section>
+
+<!-- the day -->
+<section style="padding:96px 24px;background:#ffc203">
+<p style="margin:0;text-align:center;font-size:14px;letter-spacing:.18em;text-transform:uppercase;font-weight:600">What Happens</p>
+<h2 style="margin:12px 0 32px;text-align:center;font-family:Outfit,sans-serif;font-weight:900;font-size:40px;line-height:1.12">One Day. Five Voices. One Honest Picture.</h2>
+<div style="display:flex;flex-direction:column;gap:16px">
+<div style="background:#fceddb;border-radius:24px;padding:24px;transform:rotate(-1deg)"><p style="margin:0;font-family:Outfit,sans-serif;font-weight:900;font-size:40px;line-height:1;opacity:.4">01</p><p style="margin:8px 0 0;font-family:Outfit,sans-serif;font-weight:800;font-size:24px">Lessons, not meetings.</p><p style="margin:8px 0 0;font-size:17px;line-height:1.5">We sit where the learner sits.</p></div>
+<div style="background:#db7dcc;border-radius:24px;padding:24px;transform:rotate(1deg)"><p style="margin:0;font-family:Outfit,sans-serif;font-weight:900;font-size:40px;line-height:1;opacity:.4">02</p><p style="margin:8px 0 0;font-family:Outfit,sans-serif;font-weight:800;font-size:24px">Seven questions, five people.</p><p style="margin:8px 0 0;font-size:17px;line-height:1.5">The child, the TA, the teacher, the IT lead and the person who signed the order. All five, or it isn’t an audit.</p></div>
+<div style="background:#210a33;color:#fceddb;border-radius:24px;padding:24px;transform:rotate(-1deg)"><p style="margin:0;font-family:Outfit,sans-serif;font-weight:900;font-size:40px;line-height:1;color:#38ff99">03</p><p style="margin:8px 0 0;font-family:Outfit,sans-serif;font-weight:800;font-size:24px">A written baseline inside two weeks.</p><p style="margin:8px 0 0;font-size:17px;line-height:1.5">What reached the child, what didn’t, and the three things to change before you spend anything else.</p></div>
+</div>
+</section>
+
+<!-- sample report -->
+<section style="padding:96px 24px;background:#210a33;color:#fceddb">
+<p style="margin:0;text-align:center;font-size:14px;letter-spacing:.18em;text-transform:uppercase;font-weight:600;color:#ffc203">See It</p>
+<h2 style="margin:12px 0 0;text-align:center;font-family:Outfit,sans-serif;font-weight:900;font-size:40px;line-height:1.12">The Receipts For Your Board.</h2>
+<p style="margin:16px 0 0;text-align:center;font-size:16px;line-height:1.6;color:#e8d6ef">Sample pages. Sample data, not a real school.</p>
+<div style="position:relative;height:320px;margin-top:32px">
+<div style="position:absolute;left:24px;top:28px;width:200px;height:270px;background:#69d9d1;border-radius:16px;transform:rotate(-8deg);box-shadow:0 16px 32px rgba(13,4,20,.5)"></div>
+<div style="position:absolute;right:20px;top:12px;width:200px;height:270px;background:#db7dcc;border-radius:16px;transform:rotate(7deg);box-shadow:0 16px 32px rgba(13,4,20,.5)"></div>
+<div style="position:absolute;left:80px;top:0;width:200px;height:280px;background:#fceddb;color:#210a33;border-radius:16px;transform:rotate(-1deg);box-shadow:0 20px 40px rgba(13,4,20,.6);padding:18px;box-sizing:border-box">
+<p style="margin:0;font-family:Outfit,sans-serif;font-weight:800;font-size:15px">Did it reach the child?</p>
+<p style="margin:4px 0 12px;font-size:11px;color:#69507a">Sample school · baseline</p>
+<div style="display:flex;flex-direction:column;gap:9px">
+<sc-for list="{{bars}}" as="b" hint-placeholder-count="5">
+<div><div style="display:flex;justify-content:space-between;font-size:10px;font-weight:600"><span>{{b.name}}</span><span>{{b.band}}</span></div><div style="height:8px;border-radius:4px;background:#f0e2d0;margin-top:3px"><div style="height:8px;border-radius:4px;width:{{b.w}};background:{{b.c}}"></div></div></div>
+</sc-for>
+</div>
+<p style="margin:14px 0 0;font-size:10px;line-height:1.4;font-weight:600">Three things to change first →</p>
+</div>
+</div>
+<p style="margin:16px 0 0;text-align:center;font-size:14px;color:#e8d6ef">Swipe through the full sample on the live page.</p>
+</section>
+
+<!-- questions up front: the worry deck -->
+<section style="padding:96px 24px;background:#fceddb">
+<p style="margin:0;text-align:center;font-size:14px;letter-spacing:.18em;text-transform:uppercase;font-weight:600">Before You Ask</p>
+<h2 style="margin:12px 0 0;text-align:center;font-family:Outfit,sans-serif;font-weight:900;font-size:40px;line-height:1.12">What's Worrying You?</h2>
+<p style="margin:16px 0 0;text-align:center;font-size:18px;line-height:1.6">Pick a worry. Flip the card. Swipe to the next.</p>
+<div style="display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:24px">
+<sc-for list="{{chips}}" as="c" hint-placeholder-count="5">
+<button onClick="{{c.pick}}" aria-pressed="{{c.on}}" style="border:2px solid #210a33;border-radius:999px;min-height:44px;padding:0 16px;font-size:14px;font-weight:600;cursor:pointer;background:{{c.bg}};color:#210a33">{{c.label}}</button>
+</sc-for>
+</div>
+<div style="position:relative;height:400px;margin-top:40px">
+<div aria-hidden="true" style="position:absolute;left:28px;right:28px;top:22px;height:340px;border-radius:28px;background:{{deck.back2}};transform:rotate(6deg)"></div>
+<div aria-hidden="true" style="position:absolute;left:16px;right:16px;top:10px;height:350px;border-radius:28px;background:{{deck.back1}};transform:rotate(-4deg)"></div>
+<button onClick="{{flip}}" aria-pressed="{{deck.flipped}}" style="position:absolute;left:0;right:0;top:0;height:370px;border:0;border-radius:28px;padding:28px;text-align:left;cursor:pointer;background:{{deck.bg}};color:{{deck.fg}};box-shadow:0 20px 40px rgba(33,10,51,.25);display:flex;flex-direction:column;justify-content:space-between;transform:rotate({{deck.tilt}})">
+<span style="display:flex;justify-content:space-between;align-items:center;width:100%"><span style="font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;opacity:.8">{{deck.label}}</span><span style="font-family:Outfit,sans-serif;font-weight:900;font-size:18px">{{deck.count}}</span></span>
+<sc-if value="{{deck.front}}" hint-placeholder-val="{{true}}"><span style="display:block;font-family:Outfit,sans-serif;font-weight:900;font-size:36px;line-height:1.1">{{deck.q}}</span></sc-if>
+<sc-if value="{{deck.flipped}}" hint-placeholder-val="{{false}}"><span style="display:block"><span style="display:block;font-family:Outfit,sans-serif;font-weight:900;font-size:40px;line-height:1;color:{{deck.big}}">{{deck.short}}</span><span style="display:block;margin-top:14px;font-size:18px;line-height:1.55">{{deck.a}}</span></span></sc-if>
+<span style="display:flex;justify-content:space-between;align-items:center;width:100%"><span style="font-family:Outfit,sans-serif;font-weight:900;font-size:16px;text-transform:uppercase">{{deck.hint}}</span><span aria-hidden="true" style="width:52px;height:52px;border-radius:50%;background:#ffc203;color:#210a33;display:flex;align-items:center;justify-content:center;font-size:22px">{{deck.icon}}</span></span>
+</button>
+</div>
+<div style="display:flex;justify-content:center;align-items:center;gap:16px;margin-top:8px">
+<button onClick="{{prev}}" aria-label="Previous worry" style="width:52px;height:52px;border-radius:50%;border:3px solid #210a33;background:#fff;font-size:22px;cursor:pointer;color:#210a33">‹</button>
+<span style="display:flex;gap:6px"><sc-for list="{{dots}}" as="d" hint-placeholder-count="5"><span style="width:{{d.w}};height:10px;border-radius:5px;background:{{d.c}}"></span></sc-for></span>
+<button onClick="{{next}}" aria-label="Next worry" style="width:52px;height:52px;border-radius:50%;border:0;background:#210a33;font-size:22px;cursor:pointer;color:#ffc203">›</button>
+</div>
+<p style="margin:20px 0 0;text-align:center;font-size:15px;line-height:1.6">Still worried about something else? <a href="#" style="color:#210a33;font-weight:600">Ask Nici directly →</a></p>
+</section>
+
+
+<!-- proof + video -->
+<section style="padding:0 24px 96px;background:#fceddb">
+<div style="background:#db7dcc;border-radius:24px;padding:28px 24px;transform:rotate(-1.5deg);position:relative">
+<span style="position:absolute;left:20px;top:-22px;font-family:Outfit,sans-serif;font-weight:900;font-size:72px;line-height:1;color:#210a33">“</span>
+<p style="margin:12px 0 0;font-family:Outfit,sans-serif;font-weight:800;font-size:22px;line-height:1.3">[A quote from a school, with written consent, goes here.]</p>
+<p style="margin:14px 0 0;font-size:15px;font-weight:600">[Name, role, school, if they agree]</p>
+</div>
+<div style="margin-top:32px;aspect-ratio:16/9;background:#210a33;border-radius:24px;position:relative;display:flex;align-items:center;justify-content:center;transform:rotate(1deg)">
+<span style="width:72px;height:72px;border-radius:50%;background:#ffc203;display:flex;align-items:center;justify-content:center;font-size:28px;color:#210a33">▶</span>
+<span style="position:absolute;left:16px;bottom:14px;right:16px;font-size:14px;color:#fceddb;line-height:1.4">60 seconds: Nici on what the day looks like. Captioned.</span>
+</div>
+</section>
+
+<!-- free + book -->
+<section style="padding:96px 24px 112px;background:#ffc203;text-align:center">
+<h2 style="margin:0;font-family:Outfit,sans-serif;font-weight:900;font-size:44px;line-height:1.08">Not Ready For A Day Yet?</h2>
+<p style="margin:16px 0 0;font-size:18px;line-height:1.6">Take the free readiness check first. Ten minutes, and it’s yours to keep.</p>
+<div style="display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:28px">
+<a href="#" style="display:flex;align-items:center;gap:12px;background:#210a33;color:#fceddb;text-decoration:none;font-weight:600;font-size:16px;letter-spacing:.02em;text-transform:uppercase;border-radius:999px;padding:16px 16px 16px 28px">Start Free <span style="width:32px;height:32px;border-radius:50%;background:#ffc203;color:#210a33;display:flex;align-items:center;justify-content:center">↗</span></a>
+<a href="#" style="color:#210a33;font-weight:600;font-size:16px;min-height:44px;display:flex;align-items:center">Or book the discovery day →</a>
+</div>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":4900}}'>
+class Component extends DCLogic {
+  constructor(p){super(p);this.state={link:4,q:0,flipped:false};}
+  renderVals(){
+    var self=this,s=this.state;
+    var L=[
+      {name:'Bought',breaks:'Nobody wrote down who it was for.',ask:'Who did you buy this for, and how would you know it worked?'},
+      {name:'Set up',breaks:'The accessibility settings are still on default.',ask:'Show me where the reading and focus tools are switched on.'},
+      {name:'Trained',breaks:'Training covered the apps, not the settings a learner needs.',ask:'What did the training show you to switch on for one child?'},
+      {name:'Switched on',breaks:'On for a pilot class, then quietly forgotten.',ask:'Which classes use it this week, and who checks?'},
+      {name:'Reached',breaks:'Nobody asked the learner.',ask:'What helps you most when the reading gets hard?'}
+    ];
+    var tilts=['-1deg','1deg','-.5deg','1deg','-1deg'];
+    var links=L.map(function(l,i){var on=s.link===i;return{name:l.name,num:'0'+(i+1),on:on,bg:on?'#db7dcc':'#fff',numColor:on?'#38ff99':'#fceddb',tilt:tilts[i],pick:function(){self.setState({link:i})}}});
+    var bars=[{name:'Provision',band:'secure',w:'82%',c:'#69d9d1'},{name:'Set up',band:'patchy',w:'48%',c:'#ffc203'},{name:'Capability',band:'patchy',w:'44%',c:'#ffc203'},{name:'Used weekly',band:'low',w:'22%',c:'#ff8a1c'},{name:'Reached',band:'not asked',w:'8%',c:'#db7dcc'}];
+    var F=[
+      {chip:'Cost',short:'£500',q:'What does it cost?',a:'The discovery day is £500. If you go on to a partner year, that’s priced as one package for the year, invoiced by term.'},
+      {chip:'Staff time',short:'One day',q:'How much staff time does it take?',a:'One day of lessons, plus a short conversation with each of the five people in the chain.'},
+      {chip:'How long',short:'Two weeks',q:'How long until we hear back?',a:'A written baseline inside two weeks of the day.'},
+      {chip:'Data',short:'No names',q:'What happens to the children’s answers?',a:'No child is named. Answers are anonymous and used only for your school’s picture.'},
+      {chip:'Travel',short:'At cost',q:'Do you travel?',a:'Yes. Travel is billed at cost, never folded into the price.'}
+    ];
+        var COLS=[['#db7dcc','#210a33'],['#69d9d1','#210a33'],['#ffc203','#210a33'],['#210a33','#fceddb'],['#ff8a1c','#210a33']];
+    var n=F.length,qi=s.q,cur=F[qi];
+    var go=function(i){self.setState({q:(i+n)%n,flipped:false})};
+    var chips=F.map(function(f,i){return{label:f.chip,on:qi===i,bg:qi===i?'#ffc203':'#fff',pick:function(){go(i)}}});
+    var deck={q:cur.q,a:cur.a,short:cur.short,label:s.flipped?'The answer':'You might be wondering',count:(qi+1)+' / '+n,
+      bg:s.flipped?'#fceddb':COLS[qi%5][0],fg:s.flipped?'#210a33':COLS[qi%5][1],big:s.flipped?'#a2348f':'inherit',
+      back1:COLS[(qi+1)%5][0],back2:COLS[(qi+2)%5][0],tilt:s.flipped?'1.5deg':'-1deg',
+      flipped:s.flipped,front:!s.flipped,hint:s.flipped?'Tap to flip back':'Tap for the answer',icon:s.flipped?'↺':'?'};
+    var dots=F.map(function(f,i){return{w:qi===i?'28px':'10px',c:qi===i?'#210a33':'#d9c6b0'}});
+    return{links:links,link:L[s.link],bars:bars,chips:chips,deck:deck,dots:dots,flip:function(){self.setState({flipped:!s.flipped})},prev:function(){go(qi-1)},next:function(){go(qi+1)}};
+  }
+}
+</script>
+</body>
+</html>
