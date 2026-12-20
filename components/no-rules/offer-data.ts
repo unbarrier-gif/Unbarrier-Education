@@ -59,29 +59,64 @@ export const AUDIT_STEPS = [
   },
 ] as const;
 
-/** Sample report, page 1. Sample data, not a real school. */
-export const SAMPLE_BARS = [
-  { name: 'Provision', band: 'secure', w: '82%', c: '#69d9d1' },
-  { name: 'Set up', band: 'patchy', w: '48%', c: '#ffc203' },
-  { name: 'Capability', band: 'patchy', w: '44%', c: '#ffc203' },
-  { name: 'Used weekly', band: 'low', w: '22%', c: '#ff8a1c' },
-  { name: 'Reached', band: 'not asked', w: '8%', c: '#db7dcc' },
-];
+/** The sample report: three lenses and the order to change things in.
+ *  Approved in the copy-proof mockup, 20 Dec 2026. Strengths first: what is
+ *  in place, what is in progress, the next step. The school is made up. */
+export type ReportCard = {
+  eyebrow: string;
+  title: string;
+  /** Card ground. Text stays amethyst on every one. */
+  ground: string;
+  /** Short name used on the cards behind. */
+  short: string;
+  rows: Array<{ label: string; band?: string }>;
+  numbered?: boolean;
+};
 
-/** Sample report, page 2 (NEW). Where the chain broke, in the sample school. */
-export const SAMPLE_CHAIN = [
-  { name: 'Bought', mark: '✓', note: 'Clear purchase' },
-  { name: 'Set up', mark: '~', note: 'Half the settings on' },
-  { name: 'Trained', mark: '~', note: 'Apps, not settings' },
-  { name: 'Switched on', mark: '✕', note: 'One class only' },
-  { name: 'Reached', mark: '?', note: 'Nobody asked' },
-];
+export const REPORT_SCHOOL = 'Larch Lane School · a made-up school';
 
-/** Sample report, page 3 (NEW). */
-export const SAMPLE_CHANGES = [
-  'Switch the reading tools on for the focus learners.',
-  'A ten-minute settings demo at the next staff briefing.',
-  'Ask the learners, then check again next term.',
+export const REPORT_CARDS: ReportCard[] = [
+  {
+    eyebrow: 'Lens 1',
+    title: 'The tools',
+    ground: '#fceddb',
+    short: 'the tools',
+    rows: [
+      { label: 'Bought', band: 'In place' },
+      { label: 'Set up', band: 'In progress' },
+      { label: 'Switched on', band: 'Next step' },
+    ],
+  },
+  {
+    eyebrow: 'Lens 2',
+    title: 'The people',
+    ground: '#69d9d1',
+    short: 'the people',
+    rows: [
+      { label: 'Early adopters', band: 'Innovation' },
+      { label: 'Most teachers', band: 'Mastery' },
+      { label: 'TAs, new staff', band: 'Survival' },
+    ],
+  },
+  {
+    eyebrow: 'Lens 3',
+    title: 'The learners',
+    ground: '#db7dcc',
+    short: 'the learners',
+    rows: [
+      { label: 'In lessons', band: 'In progress' },
+      { label: 'Focus learners', band: 'Next step' },
+      { label: 'Their own view', band: 'Add-on' },
+    ],
+  },
+  {
+    eyebrow: 'In this order',
+    title: 'Change first',
+    ground: '#ffc203',
+    short: 'change first',
+    numbered: true,
+    rows: [{ label: 'Personalise each device' }, { label: 'Mirror to the screen' }, { label: 'Pair up and mentor' }],
+  },
 ];
 
 export const AUDIT_WORRIES: Worry[] = [

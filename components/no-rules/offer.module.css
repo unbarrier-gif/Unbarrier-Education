@@ -330,26 +330,44 @@
 .reportBackA,
 .reportBackB {
   position: absolute;
-  width: 200px;
-  height: 270px;
+  width: 196px;
+  height: 262px;
+  border: 0;
+  padding: 0;
   border-radius: 16px;
+  cursor: pointer;
+  color: #210a33;
   box-shadow: 0 16px 32px rgba(13, 4, 20, 0.5);
+  transition: background 0.3s ease;
 }
 
-.reportBackA { left: 4px; top: 28px; background: #69d9d1; transform: rotate(-8deg); }
-.reportBackB { right: 0; top: 12px; background: #db7dcc; transform: rotate(7deg); }
+.reportBackA { left: 4px; top: 28px; transform: rotate(-8deg); }
+.reportBackB { right: 0; top: 12px; transform: rotate(7deg); }
+
+/* The label sits in the strip of each back card that shows past the top one. */
+.backLabel {
+  position: absolute;
+  top: 50%;
+  writing-mode: vertical-rl;
+  font-family: var(--font-outfit), Outfit, sans-serif;
+  font-weight: 800;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.reportBackA .backLabel { left: 12px; transform: translateY(-50%) rotate(180deg); }
+.reportBackB .backLabel { right: 10px; transform: translateY(-50%); }
 
 .reportPage {
   position: absolute;
-  left: 50px;
+  left: 48px;
   top: 0;
-  width: 210px;
-  height: 300px;
+  width: 212px;
+  height: 298px;
   box-sizing: border-box;
   border: 0;
   border-radius: 16px;
   padding: 18px;
-  background: #fceddb;
   color: #210a33;
   text-align: left;
   font: inherit;
@@ -358,91 +376,69 @@
   box-shadow: 0 20px 40px rgba(13, 4, 20, 0.6);
   display: flex;
   flex-direction: column;
+  touch-action: pan-y;
+  transition: transform 0.28s ease, opacity 0.28s ease;
 }
 
-.rpTitle {
-  display: block;
-  font-family: var(--font-outfit), Outfit, sans-serif;
-  font-weight: 800;
-  font-size: 16px;
-  line-height: 1.2;
-}
+.dealLeft { transform: translateX(-130%) rotate(-16deg); opacity: 0; }
+.dealRight { transform: translateX(130%) rotate(16deg); opacity: 0; }
 
-.rpMeta {
-  display: block;
-  margin: 4px 0 12px;
-  font-size: 11px;
-  color: #69507a;
-}
-
-.rpBars,
-.rpRows {
-  display: flex;
-  flex-direction: column;
-  gap: 9px;
-}
-
-.rpBar { display: block; }
-
-.rpBarHead {
+.rcTop {
   display: flex;
   justify-content: space-between;
   font-size: 11px;
   font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
 }
 
-.rpTrack {
+.rcTitle {
   display: block;
-  height: 8px;
-  border-radius: 4px;
-  background: #f0e2d0;
-  margin-top: 3px;
+  font-family: var(--font-outfit), Outfit, sans-serif;
+  font-weight: 900;
+  font-size: 26px;
+  line-height: 1.05;
+  margin: 14px 0 18px;
 }
 
-.rpFill {
-  display: block;
-  height: 8px;
-  border-radius: 4px;
+.rcRows { display: flex; flex-direction: column; gap: 12px; }
+
+.rcRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 12px;
+  border-bottom: 1.5px solid rgba(33, 10, 51, 0.15);
 }
 
-.rpNext {
-  display: block;
-  margin-top: auto;
-  font-size: 11px;
+.rcRow:last-child { border-bottom: 0; padding-bottom: 0; }
+
+.rcLabel { flex: 1; font-weight: 600; font-size: 14px; line-height: 1.2; }
+
+.rcPill {
+  flex: none;
+  background: #210a33;
+  color: #fceddb;
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 12px;
   font-weight: 600;
 }
 
-.rpRow {
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
-  font-size: 12px;
-  line-height: 1.35;
-}
-
-.rpMark {
+.rcNum {
   flex: none;
-  width: 22px;
-  height: 22px;
+  width: 24px;
+  height: 24px;
   border-radius: 50%;
   background: #210a33;
   color: #fceddb;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-weight: 700;
+  display: grid;
+  place-items: center;
   font-size: 12px;
 }
 
-.rpRowName {
-  display: block;
-  font-weight: 600;
-}
-
-.rpRowNote {
-  display: block;
-  color: #69507a;
-}
+.rcFoot { margin-top: auto; font-size: 11px; opacity: 0.8; }
 
 /* ── try it: a partner year (access) ──────────────────────────────────── */
 
@@ -860,7 +856,10 @@
 
 @media (prefers-reduced-motion: reduce) {
   .deckCard,
-  .dotPip { transition: none; }
+  .dotPip,
+  .reportPage,
+  .reportBackA,
+  .reportBackB { transition: none; }
 }
 
 /* ── desktop ──────────────────────────────────────────────────────────── */

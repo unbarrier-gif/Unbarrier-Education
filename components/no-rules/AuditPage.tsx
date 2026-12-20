@@ -5,27 +5,48 @@
 // from 900px. The shape every offer page follows: see it, try it, take
 // something free, book.
 //
-// Interactions: the five-link chain, the sample report (tap to flip pages),
+// Interactions: the five-link chain, the sample report (a deck of four cards:
+// tap or swipe the top one, or tap a card behind to jump to it),
 // the worry deck. No confetti on this page.
 
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import Link from 'next/link';
 import { BOOKING_URL } from '@/lib/booking';
 import { PRICE_DISCOVERY_DAY } from '@/lib/pricing';
 import { READINESS_CHECK_HREF } from '@/lib/readiness-check';
 import { NrFooter, NrNav } from './Chrome';
 import { QuoteSlot, VideoSlot } from './OfferBits';
-import { AUDIT_STEPS, AUDIT_WORRIES, CHAIN, SAMPLE_BARS, SAMPLE_CHAIN, SAMPLE_CHANGES } from './offer-data';
+import { AUDIT_STEPS, AUDIT_WORRIES, CHAIN, REPORT_CARDS, REPORT_SCHOOL } from './offer-data';
 import { WorryDeck } from './WorryDeck';
 import h from './NoRulesHome.module.css';
 import s from './offer.module.css';
 
 const TILTS = ['-1deg', '1deg', '-0.5deg', '1deg', '-1deg'];
-const PAGE_NAMES = ['the baseline', 'where it stopped', 'what to change first'];
 
 export function AuditPage() {
   const [link, setLink] = useState(4);
   const [page, setPage] = useState(0);
+  const [leaving, setLeaving] = useState<0 | 1 | -1>(0);
+  const startX = useRef<number | null>(null);
+  const swipedAt = useRef(0);
+  const n = REPORT_CARDS.length;
+
+  // Deal the top card away, then bring the next one in. Instant under
+  // reduced motion.
+  const deal = (steps: number) => {
+    if (leaving) return;
+    const reduce =
+      typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce) {
+      setPage((p) => (p + steps + n) % n);
+      return;
+    }
+    setLeaving(steps > 0 ? 1 : -1);
+    window.setTimeout(() => {
+      setPage((p) => (p + steps + n) % n);
+      setLeaving(0);
+    }, 280);
+  };
   const cur = CHAIN[link];
 
   return (
@@ -138,69 +159,64 @@ export function AuditPage() {
             <h2 id="report-heading" className={`${h.h2} ${s.headCenter}`}>The Receipts For Your Board.</h2>
             <p className={`${h.lede} ${s.headCenter} ${s.soft}`}>Sample pages. Sample data, not a real school.</p>
             <p className={`${s.reportHint} ${s.headCenter}`}>
-              Tap the top page to flip through the sample. Page {page + 1} of 3: {PAGE_NAMES[page]}.
+              Tap or swipe the top card, or tap a card behind it to jump there. Card {page + 1} of {n}: {REPORT_CARDS[page].short}.
             </p>
           </div>
           <div className={s.report}>
-            <div className={s.reportBackA} aria-hidden="true" />
-            <div className={s.reportBackB} aria-hidden="true" />
+            {[1, 2].map((offset) => {
+              const c = REPORT_CARDS[(page + offset) % n];
+              return (
+                <button
+                  key={offset}
+                  type="button"
+                  className={offset === 1 ? s.reportBackA : s.reportBackB}
+                  style={{ background: c.ground }}
+                  onClick={() => deal(offset)}
+                  aria-label={`Jump to ${c.short}`}
+                >
+                  <span className={s.backLabel}>{c.short}</span>
+                </button>
+              );
+            })}
             <button
               type="button"
-              className={s.reportPage}
-              onClick={() => setPage((page + 1) % 3)}
-              aria-label={`Sample report, page ${page + 1} of 3. Tap for the next page.`}
+              className={`${s.reportPage} ${leaving === 1 ? s.dealLeft : leaving === -1 ? s.dealRight : ''}`}
+              style={{ background: REPORT_CARDS[page].ground }}
+              onClick={() => {
+                if (Date.now() - swipedAt.current < 500) return;
+                deal(1);
+              }}
+              onTouchStart={(e) => {
+                startX.current = e.touches[0].clientX;
+              }}
+              onTouchEnd={(e) => {
+                if (startX.current === null) return;
+                const dx = e.changedTouches[0].clientX - startX.current;
+                startX.current = null;
+                if (Math.abs(dx) > 40) {
+                  swipedAt.current = Date.now();
+                  deal(dx < 0 ? 1 : -1);
+                }
+              }}
+              aria-label={`Sample report, card ${page + 1} of ${n}: ${REPORT_CARDS[page].title}. Tap for the next card.`}
             >
-              {page === 0 && (
-                <>
-                  <span className={s.rpTitle}>Did it reach the child?</span>
-                  <span className={s.rpMeta}>Sample school · baseline</span>
-                  <span className={s.rpBars}>
-                    {SAMPLE_BARS.map((b) => (
-                      <span key={b.name} className={s.rpBar}>
-                        <span className={s.rpBarHead}>
-                          <span>{b.name}</span>
-                          <span>{b.band}</span>
-                        </span>
-                        <span className={s.rpTrack}>
-                          <span className={s.rpFill} style={{ width: b.w, background: b.c }} />
-                        </span>
-                      </span>
-                    ))}
+              <span className={s.rcTop}>
+                <span>{REPORT_CARDS[page].eyebrow}</span>
+                <span>
+                  {page + 1} / {n}
+                </span>
+              </span>
+              <span className={s.rcTitle}>{REPORT_CARDS[page].title}</span>
+              <span className={s.rcRows}>
+                {REPORT_CARDS[page].rows.map((r, i) => (
+                  <span key={r.label} className={s.rcRow}>
+                    {REPORT_CARDS[page].numbered && <span className={s.rcNum}>{i + 1}</span>}
+                    <span className={s.rcLabel}>{r.label}</span>
+                    {r.band && <span className={s.rcPill}>{r.band}</span>}
                   </span>
-                  <span className={s.rpNext}>Three things to change first →</span>
-                </>
-              )}
-              {page === 1 && (
-                <>
-                  <span className={s.rpTitle}>Where it stopped</span>
-                  <span className={s.rpMeta}>Sample school · the chain</span>
-                  <span className={s.rpRows}>
-                    {SAMPLE_CHAIN.map((r) => (
-                      <span key={r.name} className={s.rpRow}>
-                        <span className={s.rpMark}>{r.mark}</span>
-                        <span>
-                          <span className={s.rpRowName}>{r.name}</span>
-                          <span className={s.rpRowNote}>{r.note}</span>
-                        </span>
-                      </span>
-                    ))}
-                  </span>
-                </>
-              )}
-              {page === 2 && (
-                <>
-                  <span className={s.rpTitle}>Three things to change first</span>
-                  <span className={s.rpMeta}>Sample school · before you spend anything else</span>
-                  <span className={s.rpRows}>
-                    {SAMPLE_CHANGES.map((c, i) => (
-                      <span key={c} className={s.rpRow}>
-                        <span className={s.rpMark}>{i + 1}</span>
-                        <span className={s.rpRowName}>{c}</span>
-                      </span>
-                    ))}
-                  </span>
-                </>
-              )}
+                ))}
+              </span>
+              <span className={s.rcFoot}>{REPORT_SCHOOL}</span>
             </button>
           </div>
         </div>
