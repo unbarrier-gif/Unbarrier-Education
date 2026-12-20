@@ -33,8 +33,9 @@ export const CHAIN = [
   },
   {
     name: 'Switched on',
-    breaks: 'On for a pilot class, then quietly forgotten.',
-    ask: 'Which classes use it this week, and who checks?',
+    // Approved by Nici, 20 Dec 2026: the school's own words, then the question.
+    breaks: '“Our early adopters ran with it. Enthusiasm doesn’t spread on its own.”',
+    ask: 'How are you moving everyone forward, not just the ones who bring all the energy?',
   },
   {
     name: 'Reached',
