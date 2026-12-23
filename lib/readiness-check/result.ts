@@ -111,43 +111,38 @@ export function ratedScores(answers: Answers): Record<string, ScoreValue> {
   return out;
 }
 
-// The "start here" reads — one per dimension. New copy, 13 Sep 2026, written
-// to name the gap, never the neglect. Nici's read is pending; edit here only.
+// The "next step" reads, one per area. Rewritten strengths-first with Nici,
+// 23 Dec 2026, and approved one by one: the lead names what is already there,
+// the sentence names the next step. Edit here only.
 export const START: Record<string, { lead: string; sentence: string }> = {
   provision: {
-    lead: 'the thing that was bought is not reliably in the room when the lesson starts.',
-    sentence:
-      'before anything else is bought, find out where it is at nine o’clock: charged, working, and with the learner it was bought for.',
+    lead: 'the tools are bought.',
+    sentence: 'make sure they’re in the room when they’re needed, working, with the person they were bought for.',
   },
   access: {
-    lead: 'learners are not yet getting into their tools without an adult beside them.',
-    sentence:
-      'the support features exist. the work is switching them on for the learners who need them, and teaching each learner to open their own door.',
+    lead: 'the support features are already there.',
+    sentence: 'switch them on for the people who need them, so each person can get in on their own.',
   },
   design: {
-    lead: 'materials are built one way and adjusted afterwards.',
-    sentence:
-      'the lever is upstream: more than one way in, built before anyone has to ask. it is the only lever left where the law cannot reach.',
+    lead: 'your materials work, and you adapt them when asked.',
+    sentence: 'build more than one way in from the start, so nobody has to ask.',
   },
   capability: {
-    lead: 'it works when one person is in the building.',
-    sentence:
-      'the next step is making it hold across teachers, subjects and rooms on an ordinary tuesday, with the champion away.',
+    lead: 'you have an expert in the building.',
+    sentence: 'make it hold across teachers, subjects and rooms on an ordinary Tuesday, even when they’re away.',
   },
   belonging: {
-    lead: 'learners are present but not yet choosing to take part.',
-    sentence:
-      'access without belonging is attendance. the work is what happens when something goes wrong, and whether the learner gets back in.',
+    lead: 'learners are in the room, with the tools.',
+    sentence: 'build the support around the people in the room, so nobody is singled out.',
   },
   trust: {
-    lead: 'learners, families or staff do not yet believe it will work when it matters.',
+    lead: 'the tools are in place, and people are willing to give it a go.',
     sentence:
-      'a tool that fails twice in front of a class is not opened again. trust is rebuilt in small, kept promises, not in another rollout.',
+      'build a culture where it’s safe to take a risk, there’s joy in trying, and everyone can count on it when it matters.',
   },
   evidence: {
-    lead: 'what changed cannot yet be shown without the word “engagement”.',
-    sentence:
-      'agree now what you will measure and how, so that next year you can say whether it moved.',
+    lead: 'you can see that things have changed.',
+    sentence: 'agree what you’ll measure and how, so next year you can show whether it moved.',
   },
 };
 
