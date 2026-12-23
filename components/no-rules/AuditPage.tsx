@@ -9,14 +9,15 @@
 // tap or swipe the top one, or tap a card behind to jump to it),
 // the worry deck. No confetti on this page.
 
+import Image from 'next/image';
 import { useRef, useState } from 'react';
 import Link from 'next/link';
 import { BOOKING_URL } from '@/lib/booking';
 import { PRICE_DISCOVERY_DAY } from '@/lib/pricing';
 import { READINESS_CHECK_HREF } from '@/lib/readiness-check';
 import { NrFooter, NrNav } from './Chrome';
-import { QuoteSlot, VideoSlot } from './OfferBits';
-import { AUDIT_STEPS, AUDIT_WORRIES, CHAIN, REPORT_CARDS, REPORT_SCHOOL } from './offer-data';
+import { GovernorsPopout, ListenPopout, Pyramids, QuoteSlot, TalkFirst, TapSticker, VideoSlot } from './OfferBits';
+import { AUDIT_STEPS, AUDIT_WORRIES, CHAIN, REPORT_CARDS } from './offer-data';
 import { WorryDeck } from './WorryDeck';
 import h from './NoRulesHome.module.css';
 import s from './offer.module.css';
@@ -80,7 +81,8 @@ export function AuditPage() {
               <div className={s.priceCard}>
                 <p className={s.priceLabel}>The discovery day</p>
                 <p className={s.priceBig}>{PRICE_DISCOVERY_DAY}</p>
-                <p className={s.priceText}>One day in your school. A written baseline inside two weeks.</p>
+                <p className={s.priceText}>One day in your school or setting. A written baseline inside two weeks.</p>
+                <Image src="/assets/home/wrench.png" alt="" aria-hidden="true" width={320} height={186} className={s.wrench} />
                 <span className={s.priceSticker} aria-hidden="true">
                   one<br />day
                 </span>
@@ -106,6 +108,8 @@ export function AuditPage() {
             <p className={`${h.lede} ${s.headCenter}`}>
               Five links between the order form and the child. Find the weak one.
             </p>
+            <div className={s.stickerWrap}>
+            <TapSticker />
             <ol className={s.chain} aria-label="The five links">
               {CHAIN.map((k, i) => (
                 <li key={k.name}>
@@ -122,12 +126,14 @@ export function AuditPage() {
                 </li>
               ))}
             </ol>
+            </div>
           </div>
           <div className={s.breakCard} aria-live="polite">
             <p className={s.breakLabel} style={{ color: '#db7dcc' }}>Where it often breaks</p>
             <p className={s.breakLine}>{cur.breaks}</p>
             <p className={s.breakLabel} style={{ color: '#38ff99', marginTop: 20 }}>What we ask</p>
             <p className={s.breakAsk}>“{cur.ask}”</p>
+            {cur.note && <p className={s.breakNote}>{cur.note}</p>}
           </div>
         </div>
       </section>
@@ -145,6 +151,10 @@ export function AuditPage() {
                 <span className={s.stepNum} aria-hidden="true">{st.num}</span>
                 <h3 className={s.stepTitle}>{st.title}</h3>
                 <p className={s.stepText}>{st.text}</p>
+                {st.ask && <p className={s.stepAsk}>{st.ask}</p>}
+                {st.extra && <p className={s.stepExtra}>{st.extra}</p>}
+                {st.num === '02' && <ListenPopout />}
+                {st.num === '03' && <GovernorsPopout />}
               </li>
             ))}
           </ol>
@@ -170,19 +180,19 @@ export function AuditPage() {
             <p className={`${h.eyebrow} ${h.eyebrowYellow} ${s.headCenter}`}>See It</p>
             <h2 id="report-heading" className={`${h.h2} ${s.headCenter}`}>The Receipts For Your Board.</h2>
             <p className={`${h.lede} ${s.headCenter} ${s.soft}`}>Sample pages. Sample data, not a real school.</p>
-            <p className={`${s.reportHint} ${s.headCenter}`}>
-              Tap or swipe the top card, or tap a card behind it to jump there. Card {page + 1} of {n}: {REPORT_CARDS[page].short}.
-            </p>
           </div>
           <div className={s.report}>
-            {[1, 2].map((offset) => {
+            <TapSticker />
+            {/* The card just behind the top one (offset 1) is drawn last, so it
+                sits on top of the far one and is always the next to come forward. */}
+            {[2, 1].map((offset) => {
               const c = REPORT_CARDS[(page + offset) % n];
               return (
                 <button
                   key={offset}
                   type="button"
-                  className={offset === 1 ? s.reportBackA : s.reportBackB}
-                  style={{ background: c.ground }}
+                  className={offset === 1 ? s.reportBackB : s.reportBackA}
+                  style={{ borderColor: c.ground }}
                   onClick={() => deal(offset)}
                   aria-label={`Jump to ${c.short}`}
                 >
@@ -193,7 +203,7 @@ export function AuditPage() {
             <button
               type="button"
               className={`${s.reportPage} ${leaving === 1 ? s.dealLeft : leaving === -1 ? s.dealRight : ''}`}
-              style={{ background: REPORT_CARDS[page].ground }}
+              style={{ borderColor: REPORT_CARDS[page].ground }}
               onClick={() => {
                 if (Date.now() - swipedAt.current < 500) return;
                 deal(1);
@@ -228,7 +238,7 @@ export function AuditPage() {
                   </span>
                 ))}
               </span>
-              <span className={s.rcFoot}>{REPORT_SCHOOL}</span>
+              {REPORT_CARDS[page].foot && <span className={s.rcFoot}>{REPORT_CARDS[page].foot}</span>}
             </button>
           </div>
         </div>
@@ -239,7 +249,6 @@ export function AuditPage() {
         <div className={`${h.wrap} ${h.center}`}>
           <p className={h.eyebrow}>Before You Ask</p>
           <h2 id="worry-heading" className={h.h2}>What&rsquo;s Worrying You?</h2>
-          <p className={h.lede}>Pick a worry. Flip the card. Swipe to the next.</p>
           <WorryDeck id="audit-worry" items={AUDIT_WORRIES} />
         </div>
 
@@ -247,11 +256,13 @@ export function AuditPage() {
         <div className={`${h.wrap} ${s.proof}`}>
           <QuoteSlot
             tone="pink"
-            line="[A quote from a school, with written consent, goes here.]"
-            by="[Name, role, school, if they agree]"
+            draft
+            line="A turning point for me in realising the extensive impact of my work on school culture and digital strategy."
+            by="Laura Yew, digital lead, Robert Shaw Primary and Nursery School, Transform Trust"
           />
           <VideoSlot caption="60 seconds: Nici on what the day looks like. Captioned." />
         </div>
+        <Pyramids />
       </section>
 
       {/* ── free + book ──────────────────────────────────────────────── */}
@@ -266,6 +277,7 @@ export function AuditPage() {
             Or book the discovery day →
           </a>
         </div>
+        <TalkFirst href={BOOKING_URL} />
       </section>
 
       <NrFooter route="/audit" />

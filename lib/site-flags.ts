@@ -73,6 +73,13 @@ export const SITE_FLAGS = {
    *  In progress · Next step, the same words as the /audit sample report. */
   bandWords: 'strengths' as 'strengths' | 'learner' | 'engine',
 
+  // ── /audit · /access ──────────────────────────────────────────────────
+  /** Quotes still waiting on the person's written permission (Laura Yew,
+   *  Lisa Thomas, Rebecca Freedman, Dec 2026). ON in the preview so Nici can
+   *  see them in place, with a "draft, waiting on permission" tag. MUST be
+   *  off before go-live unless every draft has its consent on file. */
+  draftQuotes: true,
+
   // ── /voice ────────────────────────────────────────────────────────────
   /** The internal review panel on the /voice prototype. Never public. */
   showPlan: false,

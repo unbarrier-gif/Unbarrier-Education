@@ -7,6 +7,7 @@
 // Used on /audit and /access.
 
 import { useRef, useState, type CSSProperties } from 'react';
+import { TapSticker } from './OfferBits';
 import s from './offer.module.css';
 
 export type Worry = {
@@ -100,6 +101,7 @@ export function WorryDeck({ id, items }: { id: string; items: Worry[] }) {
             </span>
           </span>
         </button>
+        {!flipped && <TapSticker />}
       </div>
 
       <div className={s.deckNav}>

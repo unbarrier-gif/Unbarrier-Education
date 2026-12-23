@@ -16,20 +16,22 @@ import {
 // ── /audit ────────────────────────────────────────────────────────────────
 
 export const CHAIN = [
+  // The chain as approved in the copy-proof mockup, 20–23 Dec 2026.
   {
     name: 'Bought',
-    breaks: 'Nobody wrote down who it was for.',
-    ask: 'Who did you buy this for, and how would you know it worked?',
+    breaks: 'It was bought as a product. The long-term support to make it stick wasn’t part of the order.',
+    ask: 'Who is helping you make this work in year two, not just week one?',
   },
   {
     name: 'Set up',
-    breaks: 'The accessibility settings are still on default.',
-    ask: 'Show me where the reading and focus tools are switched on.',
+    breaks: 'Locked down for safety, or left open for choice. Rarely set up for both.',
+    ask: 'Can you limit the apps on each device by who needs what, and when?',
+    note: 'A quick check: can you see every device in Apple Classroom? If not, something in the set-up is usually broken.',
   },
   {
     name: 'Trained',
-    breaks: 'Training covered the apps, not the settings a learner needs.',
-    ask: 'What did the training show you to switch on for one child?',
+    breaks: 'The training wasn’t tied to what the school was already working on.',
+    ask: 'Which of your own priorities did the training serve?',
   },
   {
     name: 'Switched on',
@@ -41,15 +43,18 @@ export const CHAIN = [
     name: 'Reached',
     breaks: 'Nobody asked the learner.',
     ask: 'What helps you when you get stuck?',
+    note: 'We ask in the way each learner communicates: speech, symbols, AAC (communication aids), or by watching.',
   },
-];
+] as Array<{ name: string; breaks: string; ask: string; note?: string }>;
 
 export const AUDIT_STEPS = [
   { num: '01', title: 'In the classroom, not in meetings.', text: 'We sit where the learner sits.', tone: 'cream' },
   {
     num: '02',
     title: 'The people around the child.',
-    text: 'The child, the TA, the teacher, the IT lead, and the leaders who make the decisions. Often a parent too. Who else should we hear from? You tell us.',
+    text: 'The child, the TA, the teacher, the IT lead, and the leaders who make the decisions. Often a parent too.',
+    ask: 'Who else should we hear from? You tell us.',
+    extra: 'The people who work closest to the learner are often the ones who missed the training.',
     tone: 'pink',
   },
   {
@@ -58,7 +63,7 @@ export const AUDIT_STEPS = [
     text: 'What reached the child, what didn’t, and the three things to change before you spend anything else.',
     tone: 'dark',
   },
-] as const;
+] as Array<{ num: string; title: string; text: string; tone: string; ask?: string; extra?: string }>;
 
 /** The sample report: three lenses and the order to change things in.
  *  Approved in the copy-proof mockup, 20 Dec 2026. Strengths first: what is
@@ -66,21 +71,22 @@ export const AUDIT_STEPS = [
 export type ReportCard = {
   eyebrow: string;
   title: string;
-  /** Card ground. Text stays amethyst on every one. */
+  /** Border colour. Every card is cream inside (Nici, 20 Dec 2026). */
   ground: string;
   /** Short name used on the cards behind. */
   short: string;
   rows: Array<{ label: string; band?: string }>;
   numbered?: boolean;
+  /** A short line at the foot of the card. */
+  foot?: string;
 };
-
-export const REPORT_SCHOOL = 'Larch Lane School · a made-up school';
 
 export const REPORT_CARDS: ReportCard[] = [
   {
     eyebrow: 'Lens 1',
     title: 'The tools',
-    ground: '#fceddb',
+    ground: '#38ff99',
+    foot: 'We check the apps, and each learner’s settings.',
     short: 'the tools',
     rows: [
       { label: 'Bought', band: 'In place' },
@@ -129,9 +135,9 @@ export const AUDIT_WORRIES: Worry[] = [
   },
   {
     chip: 'Staff time',
-    short: 'One day',
+    short: 'In the classroom',
     q: 'How much staff time does it take?',
-    a: 'One day of lessons, plus a short conversation with each of the five people in the chain.',
+    a: 'We work inside the classes you already teach. No after-school slots, no cover. Teacher, TAs and learners hear it together. Plus a short chat with the people around the child.',
   },
   {
     chip: 'How long',
@@ -149,7 +155,7 @@ export const AUDIT_WORRIES: Worry[] = [
     chip: 'Travel',
     short: 'At cost',
     q: 'Do you travel?',
-    a: 'Yes. Travel is billed at cost, never folded into the price.',
+    a: 'Yes, anywhere. Travel is billed at cost, on top, so the price of the day stays the same for everyone.',
   },
 ];
 
@@ -169,7 +175,7 @@ export const ACCESS_TIERS = [
 export const TERMS = [
   {
     name: 'Term 1',
-    when: 'Autumn · getting started',
+    when: 'First term · getting started',
     title: 'Find the baseline. Start in real lessons.',
     items: [
       'A baseline before day one, so we can show what moved',
@@ -182,49 +188,63 @@ export const TERMS = [
   },
   {
     name: 'Term 2',
-    when: 'Spring · in the room',
+    when: 'Second term · in the room',
     title: 'Model it. Coach your own leads.',
     items: ['More modelling in real lessons', 'One whole-staff session after school', 'Coaching for your digital and inclusion leads'],
     level: 'Mastery',
     color: '#69d9d1',
-    quote: 'I can make it work.',
+    quote: 'What if I try this…?',
   },
   {
     name: 'Term 3',
-    when: 'Summer · proving it',
+    when: 'Third term · proving it',
     title: 'Measure it. Plan the next year.',
     items: [
       'The endline, same questions as the baseline',
-      'A one-page, governor-ready progress note',
+      'A one-page progress note for your governors or board',
       'A reflection session that maps next year',
     ],
     level: 'Impact',
     color: '#ffc203',
-    quote: 'I can see who it’s helping.',
+    quote: 'We didn’t realise how much we already knew.',
   },
   {
-    name: 'Year 2',
+    name: 'Year two',
     when: 'And after',
-    title: 'It belongs to your school now.',
+    title: 'It belongs to your school or setting now.',
     items: ['Your leads run it, we back them up', 'Re-check to show the needle moved', 'Renew only if it’s still worth it'],
     level: 'Innovation',
     color: '#38ff99',
-    quote: 'I innovate and share my practice.',
+    quote: 'It doesn’t depend on any one of us now.',
   },
 ];
 
-export const PATH = [
-  { when: 'Week one', text: 'Baseline booked, focus learners agreed, first visit in the diary.', c: '#ffc203' },
+/** The Long View as a journey (approved 20–23 Dec 2026): four stages, each
+ *  seen from the school and from the learner. Swipe, tap a stage, or Next. */
+export const JOURNEY = [
+  {
+    when: 'Week one',
+    c: '#ffc203',
+    school: 'Baseline booked, staff confidence included, focus learners agreed, first visit in the diary.',
+    learner: 'Someone asks how I like to learn, in the way I communicate.',
+  },
   {
     when: 'Six months',
-    text: 'Staff confidence measured and moving. Settings switched on where they matter.',
     c: '#69d9d1',
+    school: 'Staff confidence moving from the baseline.',
+    learner: 'My settings are on in every lesson, not just one.',
   },
-  { when: 'Two years', text: 'Your own leads coach each other. We step back.', c: '#38ff99' },
   {
-    when: 'Five years',
-    text: 'Nobody calls it assistive tech any more. It’s just how your school teaches.',
+    when: 'Year one',
+    c: '#38ff99',
+    school: 'Your own leads coach each other. We step back.',
+    learner: 'Every adult around me knows how my tools work.',
+  },
+  {
+    when: 'Year two',
     c: '#db7dcc',
+    school: 'Nobody calls it assistive tech any more. It’s just how your school teaches.',
+    learner: 'I use the same tools as everyone else. Nobody looks twice.',
   },
 ];
 
@@ -264,7 +284,7 @@ export const ACCESS_WORRIES: Worry[] = [
     chip: 'Proof',
     short: 'Before and after',
     q: 'How will we know it worked?',
-    a: 'The same questions at the start and the end of the year. You see what moved, in writing.',
+    a: 'The same questions at the start and the end of the year, asked in words, with symbols or AAC (communication aids), or by watching. You see what moved, in writing. You’ll know before we do, because you’ll feel it.',
   },
   {
     chip: 'Travel',
