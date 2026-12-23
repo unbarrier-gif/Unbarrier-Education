@@ -155,8 +155,7 @@ export default function PrivacyPage() {
           </li>
         </ul>
 
-        {/* DRAFT, 23 Dec 2026: written with the readiness check rebuild and
-            waiting on Nici's sign-off before the page goes live. If notice
+        {/* Approved by Nici, 23 Dec 2026, with the readiness check rebuild. If notice
             moves to HubSpot, change "our newsletter tool" nowhere else: the
             supplier list in section 5 names the tool. */}
         <p>
@@ -170,7 +169,7 @@ export default function PrivacyPage() {
           <li>
             if you tick &ldquo;email me my result&rdquo;: we use your email
             address once, to send it, through Resend. we don&rsquo;t keep it.
-            lawful basis: your request.
+            lawful basis: consent. you asked us to send it.
           </li>
           <li>
             if you tick the notice box: that is a separate choice. your
