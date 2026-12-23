@@ -21,10 +21,19 @@ export type Answers = Record<string, Answer>;
 /** 0 reaching · 1 patchy · 2 not reaching (the engine's high · medium · low). */
 export type BandIndex = 0 | 1 | 2;
 
-export const BAND_WORDS: Record<'learner' | 'engine', readonly [string, string, string]> = {
+// 'strengths' (23 Dec 2026) is the set the site ships: the same three words as
+// the sample report on /audit, so the free check and the paid day speak one
+// language. Strengths first: nothing on the result says "not reaching".
+export const BAND_WORDS: Record<'strengths' | 'learner' | 'engine', readonly [string, string, string]> = {
+  strengths: ['In place', 'In progress', 'Next step'],
   learner: ['reaching', 'patchy', 'not reaching'],
   engine: ['high', 'medium', 'low'],
 };
+
+/** First letter up. The START reads are stored lowercase from September. */
+export function cap(s: string): string {
+  return s ? s[0].toUpperCase() + s.slice(1) : s;
+}
 
 export type DimensionRead = {
   id: string;
@@ -144,7 +153,7 @@ export const START: Record<string, { lead: string; sentence: string }> = {
 
 /** The word shown for a dimension, or the reason there isn't one. */
 export function bandWord(d: DimensionRead, words: readonly [string, string, string]): string {
-  if (d.band === null) return d.dontKnow ? 'couldn’t say' : 'not answered';
+  if (d.band === null) return d.dontKnow ? 'Couldn’t say' : 'Not answered';
   return words[d.band];
 }
 
@@ -156,8 +165,9 @@ export function listNames(ds: DimensionRead[]): string {
     .replace(/, ([^,]*)$/, ' and $1');
 }
 
+// Matches step 02 on /audit (approved 23 Dec 2026): the people around the child.
 export const ONE_SEAT_WIDE =
-  'one person has answered. the learner, the ta, the teacher, the it lead and the person who signed the order have not. the picture is one seat wide until they do.';
+  'One person has answered. The child, the TA, the teacher, the IT lead and the leaders who make the decisions have not. The picture is one seat wide until they do.';
 
 /**
  * The result as plain sentences — the forward-upwards path while the email
@@ -167,26 +177,26 @@ export function plainText(
   answers: Answers,
   words: readonly [string, string, string],
 ): string {
-  const { per, weakest, unknown } = computeResult(answers);
+  const { per, weakest, strongest, unknown } = computeResult(answers);
   const lines: string[] = [
-    'the readiness check — unbarrier.me/readiness-check',
-    'one person’s read on one day. not a finding about the school.',
+    'Your readiness check · unbarrier.me/readiness-check',
+    'One person’s read on one day. Not a finding about the school.',
     '',
   ];
   for (const d of per) lines.push(`${d.name}: ${bandWord(d, words)}`);
+  if (strongest) {
+    lines.push('', `Already working best: ${strongest.name}.`);
+  }
   if (weakest) {
     const s = START[weakest.id];
-    lines.push('', `start here: ${weakest.name}. ${s.lead} ${s.sentence}`);
+    lines.push('', `Your next step: ${weakest.name}. ${cap(s.lead)} ${cap(s.sentence)}`);
   }
   if (unknown.length) {
     lines.push(
       '',
-      `couldn’t say for ${unknown.map((d) => d.name).join(', ')}. that is a finding: nobody in the room can currently tell whether it is in place.`,
+      `You couldn’t say for ${listNames(unknown)}. That is a finding: nobody in the room can currently tell whether it is in place.`,
     );
   }
-  lines.push(
-    '',
-    'one person has answered. the learner, the ta, the teacher, the it lead and the person who signed the order have not.',
-  );
+  lines.push('', ONE_SEAT_WIDE);
   return lines.join('\n');
 }

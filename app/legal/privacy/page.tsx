@@ -155,6 +155,37 @@ export default function PrivacyPage() {
           </li>
         </ul>
 
+        {/* DRAFT, 23 Dec 2026: written with the readiness check rebuild and
+            waiting on Nici's sign-off before the page goes live. If notice
+            moves to HubSpot, change "our newsletter tool" nowhere else: the
+            supplier list in section 5 names the tool. */}
+        <p>
+          <strong>if you take the free readiness check</strong>
+        </p>
+        <ul>
+          <li>
+            your answers stay in your browser. you see your result without
+            giving us anything.
+          </li>
+          <li>
+            if you tick &ldquo;email me my result&rdquo;: we use your email
+            address once, to send it, through Resend. we don&rsquo;t keep it.
+            lawful basis: your request.
+          </li>
+          <li>
+            if you tick the notice box: that is a separate choice. your
+            address, the date, the wording you saw and the page you were on go
+            to our newsletter tool, so you get notice. lawful basis: consent,
+            and you can unsubscribe from any email.
+          </li>
+          <li>
+            if you tick &ldquo;help build the picture&rdquo;: we keep your
+            answers, the setting type, the size band, your role and the date.
+            no name, no email, no school, nothing that could be traced back to
+            you or to a learner.
+          </li>
+        </ul>
+
         <p>
           <strong>
             if you complete an assessment or survey we run for a client project

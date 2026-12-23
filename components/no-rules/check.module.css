@@ -1,0 +1,505 @@
+/* /readiness-check in the no-rules style (23 Dec 2026). Phone first, wider
+   from 900px. Grounds, pills and nav come from NoRulesHome.module.css; only
+   what is new to the check lives here. */
+
+.heroInner {
+  text-align: center;
+}
+
+.eyebrow {
+  margin: 0 0 16px;
+  font-size: 14px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: #ffc203;
+}
+
+.h1 {
+  margin: 0;
+  font-family: var(--font-outfit), Outfit, sans-serif;
+  font-weight: 900;
+  font-size: 46px;
+  line-height: 1.18;
+  color: #fceddb;
+}
+
+.markYellow {
+  background: #ffc203;
+  color: #210a33;
+  padding: 0 8px;
+  border-radius: 8px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+.heroLede {
+  margin: 24px auto 0;
+  max-width: 340px;
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+.facts {
+  list-style: none;
+  margin: 24px 0 32px;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.facts li {
+  border: 2px solid #69d9d1;
+  color: #69d9d1;
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.facts li:nth-child(2) {
+  border-color: #db7dcc;
+  color: #db7dcc;
+}
+
+.facts li:nth-child(3) {
+  border-color: #38ff99;
+  color: #38ff99;
+}
+
+.narrow {
+  max-width: 680px;
+}
+
+/* ── questions ─────────────────────────────────────────────────────── */
+
+.questions {
+  list-style: none;
+  margin: 48px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 28px;
+}
+
+.qCard {
+  background: #fff8ef;
+  border: 6px solid #db7dcc;
+  border-radius: 24px;
+  padding: 22px 20px;
+  box-shadow: 0 10px 24px rgba(33, 10, 51, 0.1);
+}
+
+.fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+
+.legend {
+  padding: 0;
+  display: block;
+  width: 100%;
+}
+
+.qTop {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.qNum {
+  font-family: var(--font-outfit), Outfit, sans-serif;
+  font-weight: 900;
+  font-size: 22px;
+}
+
+.qArea {
+  font-size: 13px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+.prompt {
+  display: block;
+  margin-top: 10px;
+  font-family: var(--font-outfit), Outfit, sans-serif;
+  font-weight: 700;
+  font-size: 21px;
+  line-height: 1.35;
+}
+
+.options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.option {
+  position: relative;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 14px;
+  border: 2px solid #210a33;
+  border-radius: 999px;
+  background: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.option:hover {
+  background: #fceddb;
+}
+
+.optionOn,
+.optionOn:hover {
+  background: #210a33;
+  color: #fceddb;
+}
+
+.optionDk {
+  border-style: dashed;
+}
+
+.optionDk.optionOn {
+  border-style: solid;
+}
+
+.radio {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+.option:has(.radio:focus-visible) {
+  outline: 3px solid #69d9d1;
+  outline-offset: 2px;
+}
+
+.showRow {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin-top: 48px;
+  text-align: center;
+}
+
+.showRow button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.progress {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.5;
+  max-width: 360px;
+}
+
+.progressLight {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.5;
+  max-width: 360px;
+  color: #fceddb;
+}
+
+/* ── result ────────────────────────────────────────────────────────── */
+
+.caveat {
+  max-width: 460px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.bands {
+  margin: 40px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.bandRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 18px;
+  background: #2c1145;
+  border-radius: 16px;
+}
+
+.bandName {
+  font-weight: 600;
+  font-size: 17px;
+}
+
+.bandPill {
+  margin: 0;
+  padding: 6px 14px;
+  border-radius: 999px;
+  color: #210a33;
+  font-weight: 700;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.bandPill[data-none] {
+  background: transparent;
+  color: #fceddb;
+  border: 2px dashed rgba(252, 237, 219, 0.5);
+}
+
+.strong {
+  margin: 32px 0 0;
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+.strong strong {
+  color: #38ff99;
+}
+
+.next {
+  margin-top: 20px;
+  background: #ffc203;
+  color: #210a33;
+  border-radius: 24px;
+  padding: 24px 22px;
+  transform: rotate(-1deg);
+}
+
+.nextLabel {
+  margin: 0;
+  font-size: 13px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+
+.nextLead {
+  margin: 10px 0 0;
+  font-family: var(--font-outfit), Outfit, sans-serif;
+  font-weight: 800;
+  font-size: 21px;
+  line-height: 1.35;
+}
+
+.nextText {
+  margin: 10px 0 0;
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+.note {
+  margin: 24px 0 0;
+  font-size: 16px;
+  line-height: 1.6;
+  opacity: 0.9;
+}
+
+.copyRow {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin-top: 40px;
+  text-align: center;
+}
+
+/* ── take it with you ──────────────────────────────────────────────── */
+
+.takeSection {
+  padding-bottom: 0;
+}
+
+.form {
+  margin: 0;
+}
+
+.choices {
+  display: grid;
+  gap: 24px;
+  margin-top: 40px;
+}
+
+.choice {
+  background: #fff8ef;
+  border: 6px solid #69d9d1;
+  border-radius: 24px;
+  padding: 20px;
+  display: grid;
+  gap: 14px;
+}
+
+.check {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  font-size: 17px;
+  line-height: 1.5;
+  cursor: pointer;
+}
+
+.box {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  margin-top: 2px;
+  accent-color: #210a33;
+}
+
+.field {
+  margin: 0;
+  display: grid;
+  gap: 6px;
+}
+
+.fieldLabel {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.input {
+  min-height: 48px;
+  padding: 10px 14px;
+  border: 2px solid #210a33;
+  border-radius: 14px;
+  background: #fff;
+  font: inherit;
+  font-size: 16px;
+  color: #210a33;
+}
+
+.input:focus-visible {
+  outline: 3px solid #69d9d1;
+  outline-offset: 2px;
+}
+
+.selects {
+  display: grid;
+  gap: 12px;
+}
+
+.small {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.55;
+  opacity: 0.8;
+}
+
+.error {
+  margin: 16px 0 0;
+  text-align: center;
+  font-weight: 600;
+  color: #9b1b6e;
+}
+
+.honeypot {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.done {
+  text-align: center;
+}
+
+.doneList {
+  list-style: none;
+  margin: 24px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+  font-size: 17px;
+}
+
+/* the pyramids stand on the yellow close, as on /audit and /access */
+.pyramidBand {
+  padding: 24px 24px 0;
+}
+
+.pyramids {
+  display: block;
+  width: 100%;
+  max-width: 300px;
+  height: auto;
+  margin: 64px auto 0;
+}
+
+/* ── close ─────────────────────────────────────────────────────────── */
+
+.closeHeading {
+  margin: 0;
+  font-family: var(--font-outfit), Outfit, sans-serif;
+  font-weight: 900;
+  font-size: 44px;
+  line-height: 1.08;
+}
+
+.closeRow {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.textLink {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  font-size: 16px;
+  font-weight: 600;
+  color: #210a33 !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .option {
+    transition: none;
+  }
+}
+
+@media (min-width: 900px) {
+  .h1 {
+    font-size: 72px;
+  }
+
+  .heroLede {
+    max-width: 560px;
+    font-size: 20px;
+  }
+
+  .prompt {
+    font-size: 23px;
+  }
+
+  .qCard {
+    padding: 28px 28px;
+  }
+
+  .closeHeading {
+    font-size: 56px;
+  }
+
+  .closeRow {
+    flex-direction: row;
+    justify-content: center;
+    gap: 24px;
+  }
+
+  .pyramids {
+    max-width: 360px;
+  }
+}

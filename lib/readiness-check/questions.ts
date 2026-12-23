@@ -20,14 +20,19 @@ import type { ScoreValue } from '@/lib/isp-audit/types';
 //  - Never imply a school has been careless. Every statement below describes a
 //    state of affairs, not a failure of anybody's. Name the gap, never the
 //    neglect.
-//  - Lowercase. Website channel.
+//  - Sentence case since the no-rules rebuild (23 Dec 2026), matching
+//    /audit and /access. Case is not meaning: the schema version did not move for it.
 
 export const READINESS_QUESTION_SET_ID = 'readiness-check-v1';
 
 /** Bumped when a prompt's MEANING changes, never for a typo. Written to every
  *  stored row so a wording revision cannot quietly make old rows
  *  incomparable — the thing that ruins a longitudinal dataset. */
-export const READINESS_SCHEMA_VERSION = 1;
+// 2 (23 Dec 2026): the scale words were rewritten strengths-first ("not yet",
+// "just starting" in place of "not in place at all", "barely"). Same 0–5
+// values, same order; bumped because the words a person reads are part of
+// what a score means.
+export const READINESS_SCHEMA_VERSION = 2;
 
 export type ReadinessQuestionId =
   | 'provision-0'
@@ -63,88 +68,88 @@ export const readinessQuestionSet: ReadinessQuestionSet = {
   domains: [
     {
       id: 'provision',
-      name: 'provision',
+      name: 'Provision',
       questions: [
         {
           id: 'provision-0',
           prompt:
-            'the tools a learner needs are in the room, charged and working when the lesson starts.',
+            'The tools a learner needs are in the room, charged and working when the lesson starts.',
         },
       ],
     },
     {
       id: 'access',
-      name: 'access',
+      name: 'Access',
       questions: [
         {
           id: 'access-0',
           prompt:
-            'a learner can get into their tools on their own, without an adult beside them.',
+            'A learner can get into their tools on their own, without an adult beside them.',
         },
         {
           id: 'access-1',
           prompt:
-            'the support features are switched on and set up for the learners who need them, not just available.',
+            'The support features are switched on and set up for the learners who need them, not just available.',
         },
       ],
     },
     {
       id: 'design',
-      name: 'design',
+      name: 'Design',
       questions: [
         {
           id: 'design-0',
           prompt:
-            'materials are built with more than one way in, before anyone has to ask for an adjustment.',
+            'Materials are built with more than one way in, before anyone has to ask for an adjustment.',
         },
       ],
     },
     {
       id: 'capability',
-      name: 'capability',
+      name: 'Capability',
       questions: [
         {
           id: 'capability-0',
           prompt:
-            'staff can set it up on a tuesday, and it holds when the person who champions it is away.',
+            'Staff can set it up on a Tuesday, and it holds when the person who champions it is away.',
         },
       ],
     },
     {
       id: 'belonging',
-      name: 'belonging',
+      name: 'Belonging',
       questions: [
         {
           id: 'belonging-0',
           prompt:
-            'learners take part without being asked, and can get back in when something goes wrong.',
+            'Learners take part without being asked, and can get back in when something goes wrong.',
         },
       ],
     },
     {
       id: 'trust',
-      name: 'trust',
+      name: 'Trust',
       questions: [
         {
           id: 'trust-0',
           prompt:
-            'learners, families and staff believe it will work when it matters, and that their data is safe.',
+            'Learners, families and staff believe it will work when it matters, and that their data is safe.',
         },
       ],
     },
     {
       id: 'evidence',
-      name: 'evidence',
+      name: 'Evidence',
       questions: [
         {
           id: 'evidence-0',
           prompt:
-            'you can show a parent or a governor what actually changed, without reaching for the word “engagement”.',
+            'You can show a parent or a governor what actually changed, without reaching for the word “engagement”.',
         },
         {
           id: 'evidence-1',
           prompt:
-            'you could measure the same thing again next year and know whether it moved.',
+            'You could measure the same thing again next year and know whether it moved.',
         },
       ],
     },
@@ -154,12 +159,12 @@ export const readinessQuestionSet: ReadinessQuestionSet = {
 /** The 0–5 scale, labelled. Same range as the ISP engine so the maths is
  *  shared rather than reimplemented. 0 is a real answer, not a missing one. */
 export const SCALE: ReadonlyArray<{ value: ScoreValue; label: string }> = [
-  { value: 0, label: 'not in place at all' },
-  { value: 1, label: 'barely' },
-  { value: 2, label: 'in places' },
-  { value: 3, label: 'about half the time' },
-  { value: 4, label: 'mostly' },
-  { value: 5, label: 'fully in place and working' },
+  { value: 0, label: 'Not yet' },
+  { value: 1, label: 'Just starting' },
+  { value: 2, label: 'In places' },
+  { value: 3, label: 'About half the time' },
+  { value: 4, label: 'Mostly' },
+  { value: 5, label: 'In place and working' },
 ];
 
 export const READINESS_QUESTION_COUNT = readinessQuestionSet.domains.reduce(

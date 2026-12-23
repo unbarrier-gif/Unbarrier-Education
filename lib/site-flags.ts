@@ -55,13 +55,23 @@ export const SITE_FLAGS = {
   showFundingLine: true,
 
   // ── /readiness-check ──────────────────────────────────────────────────
-  /** OPEN. The email field + result-email send. The privacy notice does not
-   *  name them yet, so this stays off and nothing behind it is built. */
-  emailStep: false,
+  /** The email step, rebuilt 23 Dec 2026 (Nici chose option 2): "email me my
+   *  result" (sent once through Resend, the address not stored) and a
+   *  separate, unticked notice opt-in. ON in the preview. Before go-live the
+   *  privacy notice section for it needs Nici's sign-off, and noticeProvider
+   *  below must point at the tool she chooses. */
+  emailStep: true,
+  /** Where the readiness check's notice tick sends people. ONE SWITCH.
+   *  'mailerlite' is what the rest of the site uses today. 'hubspot' is not
+   *  wired yet (it returns an error rather than pretending), so do not flip
+   *  it until lib/notice-signup.ts has a HubSpot path. Decision open in
+   *  Notion: "decide: MailerLite or HubSpot for notice". */
+  noticeProvider: 'mailerlite' as 'mailerlite' | 'hubspot',
   /** OPEN. The six-character share code. Not built. */
   shareCode: false,
-  /** The band words on the result. Ship the learner language. */
-  bandWords: 'learner' as 'learner' | 'engine',
+  /** The band words on the result. 'strengths' since 23 Dec 2026: In place ·
+   *  In progress · Next step, the same words as the /audit sample report. */
+  bandWords: 'strengths' as 'strengths' | 'learner' | 'engine',
 
   // ── /voice ────────────────────────────────────────────────────────────
   /** The internal review panel on the /voice prototype. Never public. */

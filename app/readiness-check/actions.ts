@@ -2,7 +2,12 @@
 
 import { headers } from 'next/headers';
 import { z } from 'zod';
+import { CONSENT_WORDING, consentSource } from '@/lib/consent';
+import { subscribeToNotice } from '@/lib/notice-signup';
 import { clientIp, rateLimit } from '@/lib/rateLimit';
+import { sendReadinessCheckResult } from '@/lib/resend';
+import { BAND_WORDS, DONT_KNOW, plainText, type Answers } from '@/lib/readiness-check/result';
+import { readinessQuestionSet } from '@/lib/readiness-check/questions';
 import { recordAnonymousResult } from '@/lib/readiness-check/store';
 import type {
   RespondentRole,
@@ -10,28 +15,30 @@ import type {
   SizeBand,
 } from '@/lib/readiness-check/store';
 import type { ScoreValue } from '@/lib/isp-audit/types';
+import { SITE_FLAGS } from '@/lib/site-flags';
 
-// WHAT HAPPENS AFTER THE RESULT — one offer, and it is not a gate.
+// WHAT HAPPENS AFTER THE RESULT. Three offers, none of them a gate.
 //
 // The result is already on screen before this action can be called. Nothing
-// here can withhold it, and there is no code path in which a submission is
-// required to see it. That is the test of whether the split is real: TICKING
-// NOTHING STILL GETS THEM THEIR RESULT.
+// here can withhold it: TICKING NOTHING STILL GETS THEM THEIR RESULT.
 //
-// The one thing left to offer is the anonymous row — help build the picture.
-// No address is collected on this route any more.
+// THREE PURPOSES, THREE SEPARATE CHOICES, ALL UNTICKED (rebuilt 23 Dec 2026,
+// Nici chose option 2):
+//   1. "email me my result": the address is used for one send through Resend
+//      and is not stored anywhere. Not a list, not a database, not MailerLite.
+//   2. "send me notice too": a separate tick, only offered once an address is
+//      given. The label on screen IS CONSENT_WORDING, the same constant that
+//      is written to the record, so what a person read and what is stored
+//      cannot differ again (the reason the old step was removed on 10 Sep).
+//      Where it goes is lib/notice-signup.ts, one switch.
+//   3. "help build the picture": the anonymous row, unchanged.
 //
-// REMOVED 10 SEP 2026, PENDING A REBUILD: "send this to me" and the notice
-// opt-in, and with them the email field. The opt-in showed one consent
-// wording on screen and wrote a different string (CONSENT_WORDING) to
-// MailerLite, so the stored record was not what the person read. Removed,
-// not hidden; it is rebuilt properly on a later branch. The newsletter has its
-// own page at /notice. Do not reintroduce an email field here without that
-// rebuild.
+// The anonymous row never touches the address. They are separate calls with
+// nothing shared between them.
 
 export type FinishState =
   | { status: 'idle' }
-  | { status: 'ok'; contributed: boolean }
+  | { status: 'ok'; contributed: boolean; emailed: boolean; subscribed: boolean }
   | { status: 'error'; message: string };
 
 const scoreValue = z.union([
@@ -39,67 +46,106 @@ const scoreValue = z.union([
   z.literal(3), z.literal(4), z.literal(5),
 ]);
 
+const ids = new Set<string>(readinessQuestionSet.domains.flatMap((d) => d.questions.map((q) => q.id)));
+
 const schema = z
   .object({
     scores: z.record(z.string(), scoreValue),
+    answers: z.record(z.string(), z.union([scoreValue, z.literal(DONT_KNOW)])),
     research: z.boolean(),
     settingType: z.string().optional(),
     sizeBand: z.string().optional(),
     respondentRole: z.string().optional(),
+    wantsEmail: z.boolean(),
+    notice: z.boolean(),
+    email: z.string().trim().max(254).optional(),
     honeypot: z.string().max(0),
   })
   .refine(
     (v) => !v.research || (!!v.settingType && !!v.sizeBand && !!v.respondentRole),
-    { message: 'tell us the setting type, size and your role so the row is usable.' },
-  );
+    { message: 'Tell us the setting type, size and your role so the row is usable.' },
+  )
+  .refine((v) => !(v.wantsEmail || v.notice) || z.string().email().safeParse(v.email).success, {
+    message: 'That email address doesn’t look quite right.',
+  })
+  .refine((v) => Object.keys(v.answers).every((k) => ids.has(k)), { message: 'Something went wrong.' });
 
-const FAILURE = 'we couldn’t do that just then. it’s us, not you.';
+const FAILURE = 'We couldn’t do that just then. It’s us, not you.';
 
 export async function finishAction(
-  _route: string,
+  route: string,
   _prev: FinishState,
   formData: FormData,
 ): Promise<FinishState> {
-  // The IP is used for rate limiting and is never stored anywhere, least of
-  // all on a research row.
+  // The IP is used for rate limiting and, only if notice is ticked, for the
+  // consent record. It is never stored on a research row.
   const ip = clientIp(headers());
   if (!rateLimit(ip).ok) {
-    return { status: 'error', message: 'that’s a few too many tries. give it an hour.' };
+    return { status: 'error', message: 'That’s a few too many tries. Give it an hour.' };
   }
 
   let scores: Record<string, ScoreValue>;
+  let answers: Answers;
   try {
     scores = JSON.parse(String(formData.get('scores') ?? '{}'));
+    answers = JSON.parse(String(formData.get('answers') ?? '{}'));
   } catch {
     return { status: 'error', message: FAILURE };
   }
 
+  const emailOn = SITE_FLAGS.emailStep;
   const parsed = schema.safeParse({
     scores,
+    answers,
     research: formData.get('research') === 'yes',
     settingType: String(formData.get('settingType') ?? '') || undefined,
     sizeBand: String(formData.get('sizeBand') ?? '') || undefined,
     respondentRole: String(formData.get('respondentRole') ?? '') || undefined,
+    wantsEmail: emailOn && formData.get('wantsEmail') === 'yes',
+    notice: emailOn && formData.get('notice') === 'yes',
+    email: String(formData.get('email') ?? '') || undefined,
     honeypot: String(formData.get('website') ?? ''),
   });
 
   if (!parsed.success) {
     if (String(formData.get('website') ?? '').length > 0) {
       // Honeypot tripped. Fake success so bots learn nothing.
-      return { status: 'ok', contributed: false };
+      return { status: 'ok', contributed: false, emailed: false, subscribed: false };
     }
-    return {
-      status: 'error',
-      message: parsed.error.issues[0]?.message ?? FAILURE,
-    };
+    return { status: 'error', message: parsed.error.issues[0]?.message ?? FAILURE };
   }
 
   const v = parsed.data;
 
-  // ── the anonymous row ────────────────────────────────────────────────────
-  // The only thing this action does now. It works with no address at all: a
-  // row is the nine answers, the setting type, the size band, the role and
-  // the date, and nothing that could be traced back to a person.
+  // 1 · the result, to them. Used once, not kept.
+  let emailed = false;
+  if (v.wantsEmail && v.email) {
+    const text = plainText(v.answers, BAND_WORDS[SITE_FLAGS.bandWords]);
+    const sent = await sendReadinessCheckResult(v.email, text);
+    if (!sent.ok) return { status: 'error', message: FAILURE };
+    emailed = true;
+  }
+
+  // 2 · notice. Its own consent, its own record.
+  let subscribed = false;
+  if (v.notice && v.email) {
+    const res = await subscribeToNotice(v.email, {
+      wording: CONSENT_WORDING,
+      source: consentSource(route),
+      ip: ip || 'unknown',
+    });
+    if (!res.ok) {
+      return {
+        status: 'error',
+        message: emailed
+          ? 'Your result is on its way, but we couldn’t add you to notice just then. Try again later.'
+          : FAILURE,
+      };
+    }
+    subscribed = true;
+  }
+
+  // 3 · the anonymous row. No address, no name, no IP, date only.
   let contributed = false;
   if (v.research) {
     contributed = await recordAnonymousResult({
@@ -110,5 +156,5 @@ export async function finishAction(
     });
   }
 
-  return { status: 'ok', contributed };
+  return { status: 'ok', contributed, emailed, subscribed };
 }
