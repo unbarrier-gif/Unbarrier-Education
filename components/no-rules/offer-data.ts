@@ -48,8 +48,8 @@ export const AUDIT_STEPS = [
   { num: '01', title: 'Lessons, not meetings.', text: 'We sit where the learner sits.', tone: 'cream' },
   {
     num: '02',
-    title: 'Seven questions, five people.',
-    text: 'The child, the TA, the teacher, the IT lead and the person who signed the order. All five, or it isn’t an audit.',
+    title: 'The people around the child.',
+    text: 'The child, the TA, the teacher, the IT lead, and the leaders who make the decisions. Often a parent too. Who else should we hear from? You tell us.',
     tone: 'pink',
   },
   {
