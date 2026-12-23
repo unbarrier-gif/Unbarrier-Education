@@ -172,10 +172,11 @@ export default function PrivacyPage() {
             lawful basis: consent. you asked us to send it.
           </li>
           <li>
-            if you tick the notice box: that is a separate choice. your
-            address, the date, the wording you saw and the page you were on go
-            to our newsletter tool, so you get notice. lawful basis: consent,
-            and you can unsubscribe from any email.
+            if you tick the box for notice, our newsletter: that is a separate
+            choice. your address, the date, the wording you saw and the page
+            you were on go to our newsletter tool, so you get notice. lawful
+            basis: consent. you ticked the box to say yes, and you can
+            unsubscribe from any email.
           </li>
           <li>
             if you tick &ldquo;help build the picture&rdquo;: we keep your
