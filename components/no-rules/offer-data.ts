@@ -143,7 +143,7 @@ export const AUDIT_WORRIES: Worry[] = [
     chip: 'Data',
     short: 'No names',
     q: 'What happens to the children’s answers?',
-    a: 'No child is named. Answers are anonymous and used only for your school’s picture.',
+    a: 'No child is named. What we see on the day is written up without names, and stays with your school.',
   },
   {
     chip: 'Travel',
