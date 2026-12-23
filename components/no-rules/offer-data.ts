@@ -45,7 +45,7 @@ export const CHAIN = [
 ];
 
 export const AUDIT_STEPS = [
-  { num: '01', title: 'Lessons, not meetings.', text: 'We sit where the learner sits.', tone: 'cream' },
+  { num: '01', title: 'In the classroom, not in meetings.', text: 'We sit where the learner sits.', tone: 'cream' },
   {
     num: '02',
     title: 'The people around the child.',

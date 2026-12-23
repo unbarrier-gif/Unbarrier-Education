@@ -137,7 +137,7 @@ export function AuditPage() {
         <div className={h.wrap}>
           <p className={`${h.eyebrow} ${h.centerText}`}>What Happens</p>
           <h2 id="day-heading" className={`${h.h2} ${h.centerText} ${h.h2Gap}`}>
-            One Day. Five Voices. One Honest Picture.
+            One Day. Everyone Around The Child. One Honest Picture.
           </h2>
           <ol className={s.steps}>
             {AUDIT_STEPS.map((st, i) => (
