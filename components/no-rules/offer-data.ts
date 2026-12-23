@@ -184,7 +184,7 @@ export const TERMS = [
     name: 'Term 2',
     when: 'Spring · in the room',
     title: 'Model it. Coach your own leads.',
-    items: ['More modelling in real lessons', 'One whole-staff twilight', 'Coaching for your digital and inclusion leads'],
+    items: ['More modelling in real lessons', 'One whole-staff session after school', 'Coaching for your digital and inclusion leads'],
     level: 'Mastery',
     color: '#69d9d1',
     quote: 'I can make it work.',
@@ -252,7 +252,7 @@ export const ACCESS_WORRIES: Worry[] = [
     chip: 'Which tier',
     short: 'Two ways',
     q: 'What’s the difference between advisory and partner?',
-    a: 'Advisory is strategy calls and support at a distance, with no time on site. Partner adds six on-site half-days of modelling, a staff twilight and coaching for your leads.',
+    a: 'Advisory is strategy calls and support at a distance, with no time on site. Partner adds six on-site half-days of modelling, a whole-staff session after school and coaching for your leads.',
   },
   {
     chip: 'Staff time',
