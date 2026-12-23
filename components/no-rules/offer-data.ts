@@ -236,7 +236,7 @@ export const TRUST_CARDS = [
   },
   {
     title: 'Planned by region. Acted on by school.',
-    text: 'On site where it counts, online for the rest. Priced on real travel and delivery.',
+    text: 'On site where it counts, online for the rest. Travel is billed at cost, on top.',
     tone: 'dark',
   },
 ] as const;
