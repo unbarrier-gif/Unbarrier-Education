@@ -854,6 +854,24 @@
   color: #210a33 !important;
 }
 
+/* voice add-on invitation under the audit steps (23 Dec 2026) */
+.voiceCard {
+  margin: 28px auto 0;
+  max-width: 560px;
+  border: 3px dashed #210a33;
+  border-radius: 24px;
+  padding: 22px 20px;
+  transform: rotate(0.5deg);
+}
+.voiceLink {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  margin-top: 6px;
+  font-weight: 700;
+  color: #210a33 !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .deckCard,
   .dotPip,

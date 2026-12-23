@@ -148,6 +148,18 @@ export function AuditPage() {
               </li>
             ))}
           </ol>
+          {/* Voice as an add-on (approved 23 Dec 2026). Not sold yet: an
+              invitation to help shape it, so no price and no buy link. */}
+          <div className={s.voiceCard}>
+            <h3 className={s.stepTitle}>Want the learners’ own view too?</h3>
+            <p className={s.stepText}>
+              We’re building unbarrier.voice: the learners’ own view, asked in the way each one communicates, whether
+              that’s speech, symbols, AAC or watching. If you’d like to help shape it, talk to us.
+            </p>
+            <a href="mailto:nici@unbarrier.me?subject=unbarrier.voice" className={s.voiceLink}>
+              Talk to us about voice →
+            </a>
+          </div>
         </div>
       </section>
 
