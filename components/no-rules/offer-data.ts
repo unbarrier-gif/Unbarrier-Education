@@ -256,9 +256,9 @@ export const ACCESS_WORRIES: Worry[] = [
   },
   {
     chip: 'Staff time',
-    short: 'An hour a month',
+    short: 'In the classroom',
     q: 'How much staff time does it take?',
-    a: 'A monthly hour with your lead, plus the lessons we model in. We fit around your timetable, not the other way round.',
+    a: 'Very little. We rarely need to take anyone out of class, and when we do, it’s your call. Most of the work happens in the classroom, alongside your teachers, TAs and learners. We believe that’s where everyone learns best: together, in the room they’re in every day. Anything outside it is planned ahead around your calendar, so the extra load stays small.',
   },
   {
     chip: 'Proof',
