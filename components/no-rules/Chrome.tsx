@@ -49,17 +49,21 @@ export function NrNav({ sub, subColor, smallMovesHref = '/#small-moves' }: NavPr
   );
 }
 
-export function NrFooter({ route }: { route: string }) {
+/** `photo={false}` drops the Baobao picture (Nici, 23 Dec 2026: not on
+ *  /readiness-check). Every other page keeps it. */
+export function NrFooter({ route, photo = true }: { route: string; photo?: boolean }) {
   return (
     <footer className={s.footer}>
       <div className={s.wrap}>
-        <Image
-          src="/assets/home/baobao-walk.jpg"
-          alt="Baobao out on a walk, on a bright green lead"
-          width={600}
-          height={750}
-          className={s.footerBao}
-        />
+        {photo && (
+          <Image
+            src="/assets/home/baobao-walk.jpg"
+            alt="Baobao out on a walk, on a bright green lead"
+            width={600}
+            height={750}
+            className={s.footerBao}
+          />
+        )}
         <p className={s.tagline}>
           designed for difference.<br />
           <span className={s.hlYellowDark}>did it reach the child?</span>

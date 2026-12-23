@@ -444,7 +444,7 @@ export function CheckPage() {
         </div>
       </section>
 
-      <NrFooter route={ROUTE} />
+      <NrFooter route={ROUTE} photo={false} />
     </div>
   );
 }
