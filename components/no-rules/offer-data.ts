@@ -40,7 +40,7 @@ export const CHAIN = [
   {
     name: 'Reached',
     breaks: 'Nobody asked the learner.',
-    ask: 'What helps you most when the reading gets hard?',
+    ask: 'What helps you when you get stuck?',
   },
 ];
 
