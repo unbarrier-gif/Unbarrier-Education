@@ -64,8 +64,8 @@ export function AuditPage() {
                 Where Did It <span className={s.markPink}>Stop</span> Reaching The Child?
               </h1>
               <p className={s.heroLede}>
-                We watch a lesson, we ask seven questions of everyone in the chain, and we hand you a written picture
-                of where the thing you bought stops reaching the child.
+                We listen first. Then we hand you a written picture: what’s already working, where you’re heading,
+                and your first next steps.
               </p>
               <div className={h.desktopOnly}>
 <div className={s.heroCta}>

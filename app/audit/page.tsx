@@ -18,13 +18,13 @@ export const metadata: Metadata = {
   title:
     'unbarrier.audit — a day in your school, and the receipts to take to your board | unbarrier.me',
   description:
-    'we start with the learner, not the licence list. we watch a lesson, we ask seven questions of everyone in the chain, and we hand you a written picture of where the thing you bought stops reaching the child.',
+    'we start with the learner, not the licence list. we listen first. then we hand you a written picture: what’s already working, where you’re heading, and your first next steps.',
   alternates: { canonical: CANONICAL },
   openGraph: {
     title:
       'unbarrier.audit — a day in your school, and the receipts to take to your board.',
     description:
-      'we watch a lesson, we ask seven questions of everyone in the chain, and we hand you a written picture of where the thing you bought stops reaching the child.',
+      'we listen first. then we hand you a written picture: what’s already working, where you’re heading, and your first next steps.',
     url: CANONICAL,
     type: 'website',
     images: [
