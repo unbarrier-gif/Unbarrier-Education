@@ -39,6 +39,7 @@ import { finishAction, type FinishState } from '@/app/readiness-check/actions';
 import { NrFooter, NrNav } from './Chrome';
 import h from './NoRulesHome.module.css';
 import c from './check.module.css';
+import { Arrow } from './Arrow';
 
 const SETTINGS = [
   ['primary', 'Primary'],
@@ -151,7 +152,7 @@ export function CheckPage() {
             <li>No email needed</li>
           </ul>
           <a href="#rc-questions" className={h.pillYellow}>
-            Start The Check <span className={h.pillArrowDark} aria-hidden="true">↓</span>
+            Start The Check <span className={h.pillArrowDark} aria-hidden="true"><Arrow dir="down" /></span>
           </a>
         </div>
       </header>
@@ -214,7 +215,7 @@ export function CheckPage() {
           {!shown && (
             <div className={c.showRow}>
               <button type="button" className={h.pillDark} onClick={show} disabled={responded === 0}>
-                See My Result <span className={h.pillArrowYellow} aria-hidden="true">↓</span>
+                See My Result <span className={h.pillArrowYellow} aria-hidden="true"><Arrow dir="down" /></span>
               </button>
               <p className={c.progress} aria-live="polite">
                 {progress}
@@ -283,7 +284,7 @@ export function CheckPage() {
                   {copied ? 'Copied ✓' : 'Copy As Text'}
                   {!copied && (
                     <span className={h.pillArrowDark} aria-hidden="true">
-                      ↗
+                      <Arrow />
                     </span>
                   )}
                 </button>
@@ -436,7 +437,7 @@ export function CheckPage() {
         </p>
         <div className={c.closeRow}>
           <Link href="/audit" className={h.pillDark}>
-            See The Discovery Day <span className={h.pillArrowYellow} aria-hidden="true">↗</span>
+            See The Discovery Day <span className={h.pillArrowYellow} aria-hidden="true"><Arrow /></span>
           </Link>
           <a href={BOOKING_URL} className={c.textLink}>
             Or book a call →
@@ -496,7 +497,7 @@ function Submit({ enabled }: { enabled: boolean }) {
     <button type="submit" className={h.pillDark} disabled={pending || !enabled}>
       {pending ? 'Sending…' : 'Send'}
       <span className={h.pillArrowYellow} aria-hidden="true">
-        ↗
+        <Arrow />
       </span>
     </button>
   );

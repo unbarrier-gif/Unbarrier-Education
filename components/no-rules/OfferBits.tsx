@@ -15,6 +15,7 @@ import Image from 'next/image';
 import type { ReactNode } from 'react';
 import { SITE_FLAGS } from '@/lib/site-flags';
 import s from './offer.module.css';
+import { Arrow, Play } from './Arrow';
 
 export function QuoteSlot({
   tone,
@@ -51,7 +52,7 @@ export function VideoSlot({ caption }: { caption: string }) {
         sizes="(min-width: 900px) 480px, 100vw"
         className={s.videoStill}
       />
-      <span className={s.videoPlay} aria-hidden="true">▶</span>
+      <span className={s.videoPlay} aria-hidden="true"><Play /></span>
       <figcaption className={s.videoCaption}>
         {caption} <span className={s.videoSoon}>Coming soon.</span>
       </figcaption>
@@ -62,7 +63,7 @@ export function VideoSlot({ caption }: { caption: string }) {
 export function TapSticker({ style }: { style?: React.CSSProperties }) {
   return (
     <span className={s.tapme} aria-hidden="true" style={style}>
-      tap ↗
+      tap <Arrow />
     </span>
   );
 }
@@ -186,7 +187,7 @@ export function TalkFirst({ href }: { href: string }) {
         <p className={s.talkTitle}>Thinking about the discovery day?</p>
         <p className={s.talkText}>Let’s have a conversation first, so the day fits what your school needs.</p>
         <a href={href} className={s.talkBtn}>
-          Book A Call <span aria-hidden="true">↗</span>
+          Book A Call <span aria-hidden="true"><Arrow /></span>
         </a>
       </div>
     </div>

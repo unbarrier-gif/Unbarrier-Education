@@ -16,6 +16,7 @@ import { CHECKS, IDEAS, LEVELS, NDTE, WAYS_IN } from './data';
 import { NrFooter, NrNav } from './Chrome';
 import { NrIcon } from './Icons';
 import s from './NoRulesHome.module.css';
+import { Arrow } from './Arrow';
 
 const CONFETTI_COLOURS = ['#ffc203', '#38ff99', '#db7dcc', '#69d9d1', '#ff8a1c', '#fceddb'];
 const BITS = Array.from({ length: 36 }, (_, k) => ({
@@ -109,7 +110,7 @@ export function NoRulesHome() {
               </p>
               <div className={s.heroCtaRow}>
                 <Link href={READINESS_CHECK_HREF} className={s.pillYellow}>
-                  Take The Readiness Check <span className={s.pillArrowDark} aria-hidden="true">↗</span>
+                  Take The Readiness Check <span className={s.pillArrowDark} aria-hidden="true"><Arrow /></span>
                 </Link>
               </div>
             </div>
@@ -394,7 +395,7 @@ export function NoRulesHome() {
         <p className={s.ctaLede}>Find out where you are in ten minutes. Free.</p>
         <div className={s.centerRow}>
           <Link href={READINESS_CHECK_HREF} className={s.pillDark}>
-            Start The Check <span className={s.pillArrowYellow} aria-hidden="true">↗</span>
+            Start The Check <span className={s.pillArrowYellow} aria-hidden="true"><Arrow /></span>
           </Link>
         </div>
       </section>

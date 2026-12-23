@@ -18,6 +18,7 @@ import { ACCESS_TIERS, ACCESS_WORRIES, JOURNEY, SEVEN_QUESTIONS_PAPER, TERMS, TR
 import { WorryDeck } from './WorryDeck';
 import h from './NoRulesHome.module.css';
 import s from './offer.module.css';
+import { Arrow } from './Arrow';
 
 export function AccessPage() {
   const [term, setTerm] = useState(0);
@@ -50,7 +51,7 @@ export function AccessPage() {
               <div className={h.desktopOnly}>
 <div className={s.heroCta}>
                 <a href={BOOKING_URL} className={h.pillYellow}>
-                  Book A Call <span className={h.pillArrowDark} aria-hidden="true">↗</span>
+                  Book A Call <span className={h.pillArrowDark} aria-hidden="true"><Arrow /></span>
                 </a>
               </div>
 </div>
@@ -76,7 +77,7 @@ export function AccessPage() {
           <div className={h.phoneOnly}>
 <div className={s.heroCta}>
             <a href={BOOKING_URL} className={h.pillYellow}>
-              Book A Call <span className={h.pillArrowDark} aria-hidden="true">↗</span>
+              Book A Call <span className={h.pillArrowDark} aria-hidden="true"><Arrow /></span>
             </a>
           </div>
 </div>
@@ -260,7 +261,7 @@ export function AccessPage() {
         <p className={h.ctaLede}>Take the seven questions into your next planning meeting. Free, and yours.</p>
         <div className={s.closeRow}>
           <a href={SEVEN_QUESTIONS_PAPER} className={h.pillDark}>
-            Get The Seven Questions <span className={h.pillArrowYellow} aria-hidden="true">↗</span>
+            Get The Seven Questions <span className={h.pillArrowYellow} aria-hidden="true"><Arrow /></span>
           </a>
           <a href={BOOKING_URL} className={s.textLink}>
             Or book a call about a partner year →

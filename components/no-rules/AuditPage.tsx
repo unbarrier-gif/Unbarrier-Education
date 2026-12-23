@@ -21,6 +21,7 @@ import { AUDIT_STEPS, AUDIT_WORRIES, CHAIN, REPORT_CARDS } from './offer-data';
 import { WorryDeck } from './WorryDeck';
 import h from './NoRulesHome.module.css';
 import s from './offer.module.css';
+import { Arrow } from './Arrow';
 
 const TILTS = ['-1deg', '1deg', '-0.5deg', '1deg', '-1deg'];
 
@@ -71,7 +72,7 @@ export function AuditPage() {
               <div className={h.desktopOnly}>
 <div className={s.heroCta}>
                 <a href={BOOKING_URL} className={h.pillYellow}>
-                  Book The Day <span className={h.pillArrowDark} aria-hidden="true">↗</span>
+                  Book The Day <span className={h.pillArrowDark} aria-hidden="true"><Arrow /></span>
                 </a>
               </div>
 </div>
@@ -92,7 +93,7 @@ export function AuditPage() {
           <div className={h.phoneOnly}>
 <div className={s.heroCta}>
             <a href={BOOKING_URL} className={h.pillYellow}>
-              Book The Day <span className={h.pillArrowDark} aria-hidden="true">↗</span>
+              Book The Day <span className={h.pillArrowDark} aria-hidden="true"><Arrow /></span>
             </a>
           </div>
 </div>
@@ -271,7 +272,7 @@ export function AuditPage() {
         <p className={h.ctaLede}>Take the free readiness check first. Ten minutes, and it&rsquo;s yours to keep.</p>
         <div className={s.closeRow}>
           <Link href={READINESS_CHECK_HREF} className={h.pillDark}>
-            Start Free <span className={h.pillArrowYellow} aria-hidden="true">↗</span>
+            Start Free <span className={h.pillArrowYellow} aria-hidden="true"><Arrow /></span>
           </Link>
           <a href={BOOKING_URL} className={s.textLink}>
             Or book the discovery day →

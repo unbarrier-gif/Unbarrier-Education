@@ -9,6 +9,7 @@ import { BOOKING_URL } from '@/lib/booking';
 import { READINESS_CHECK_HREF } from '@/lib/readiness-check';
 import { NrIcon } from './Icons';
 import s from './NoRulesHome.module.css';
+import { Arrow } from './Arrow';
 
 // Social profiles: render only once a real address is filled in.
 const SOCIAL: Array<{ label: string; href: string; icon: 'linkedin' | 'instagram' | 'substack' }> = [
@@ -43,7 +44,7 @@ export function NrNav({ sub, subColor, smallMovesHref = '/#small-moves' }: NavPr
         <li><Link href="/notice">notice</Link></li>
       </ul>
       <Link href={READINESS_CHECK_HREF} className={s.navCta}>
-        Free Check <span aria-hidden="true">↗</span>
+        Free Check <span aria-hidden="true"><Arrow /></span>
       </Link>
     </nav>
   );
