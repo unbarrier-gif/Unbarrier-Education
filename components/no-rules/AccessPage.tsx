@@ -31,7 +31,7 @@ export function AccessPage() {
   const step = (d: number) => setStage((v) => (v + d + JOURNEY.length) % JOURNEY.length);
 
   return (
-    <div className={h.page}>
+    <div className={`${h.page} ${h.compact}`}>
       {/* ── hero ─────────────────────────────────────────────────────── */}
       <header className={h.hero}>
         <NrNav sub="access" subColor="#ff8a1c" />
@@ -96,7 +96,7 @@ export function AccessPage() {
               for your teams, and for each person in them.
             </p>
             <div className={s.stickerWrap}>
-            <TapSticker style={{ top: -30, right: 8 }} />
+            <TapSticker style={{ top: -26, right: 8 }} />
             <div role="group" aria-label="Terms" className={`${h.switchTrack} ${s.termTrack}`}>
               {TERMS.map((x, i) => (
                 <button
@@ -138,7 +138,9 @@ export function AccessPage() {
       <section className={`${h.section} ${h.dark} ${h.grid}`} aria-labelledby="path-heading">
         <div className={h.wrap}>
           <p className={`${h.eyebrow} ${h.eyebrowYellow} ${h.centerText}`}>The Long View</p>
-          <h2 id="path-heading" className={`${h.h2} ${h.centerText} ${h.h2Gap}`}>Not A One-Off. A Path.</h2>
+          <h2 id="path-heading" className={`${h.h2} ${h.centerText} ${h.h2Gap}`}>
+            <span className={h.nowrap}>Not A One-Off.</span> <span className={h.nowrap}>A Path.</span>
+          </h2>
           <p className={`${h.lede} ${h.centerText}`}>Training is a day. Confidence takes a term.</p>
           <div className={s.jv} role="group" aria-label="Whose view">
             <button type="button" className={s.jvBtn} aria-pressed={!learnerView} onClick={() => setLearnerView(false)}>
@@ -149,7 +151,7 @@ export function AccessPage() {
             </button>
           </div>
           <div className={s.stickerWrap}>
-            <TapSticker style={{ top: -36, right: 4 }} />
+            <TapSticker style={{ top: -46, right: 0 }} />
             <div className={s.jt} role="group" aria-label="Stages">
               <span className={s.jtLine} aria-hidden="true" />
               <span className={s.jtFill} aria-hidden="true" style={{ width: `${stage * 25}%` }} />
@@ -198,7 +200,7 @@ export function AccessPage() {
                 <span />
               )}
               <button type="button" className={s.jcNext} onClick={() => step(1)}>
-                {stage === JOURNEY.length - 1 ? 'Back to week one ↺' : `Next: ${JOURNEY[stage + 1].when} →`}
+                {stage === JOURNEY.length - 1 ? 'Back to week one' : `Next: ${JOURNEY[stage + 1].when} →`}
               </button>
             </span>
           </div>

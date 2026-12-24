@@ -52,7 +52,7 @@ export function AuditPage() {
   const cur = CHAIN[link];
 
   return (
-    <div className={h.page}>
+    <div className={`${h.page} ${h.compact}`}>
       {/* ── hero ─────────────────────────────────────────────────────── */}
       <header className={h.hero}>
         <NrNav sub="audit" subColor="#69d9d1" />
@@ -183,7 +183,7 @@ export function AuditPage() {
             <p className={`${h.lede} ${s.headCenter} ${s.soft}`}>Sample pages. Sample data, not a real school.</p>
           </div>
           <div className={s.report}>
-            <TapSticker />
+            <TapSticker style={{ top: -28, right: 14 }} />
             {/* The card just behind the top one (offset 1) is drawn last, so it
                 sits on top of the far one and is always the next to come forward. */}
             {[2, 1].map((offset) => {

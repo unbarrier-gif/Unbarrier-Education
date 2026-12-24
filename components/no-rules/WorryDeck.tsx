@@ -101,7 +101,7 @@ export function WorryDeck({ id, items }: { id: string; items: Worry[] }) {
             </span>
           </span>
         </button>
-        {!flipped && <TapSticker />}
+        {!flipped && <TapSticker style={{ top: -24, right: 12 }} />}
       </div>
 
       <div className={s.deckNav}>

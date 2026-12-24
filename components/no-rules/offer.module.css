@@ -18,10 +18,11 @@
   margin: 0;
   font-family: var(--font-outfit), Outfit, sans-serif;
   font-weight: 900;
-  font-size: 46px;
-  line-height: 1.1;
+  font-size: 44px;
+  line-height: 1.3;
   text-align: center;
   color: #fceddb;
+  text-wrap: balance;
 }
 
 .markPink,
@@ -42,12 +43,13 @@
   text-align: center;
   font-size: 18px;
   line-height: 1.6;
+  text-wrap: balance;
 }
 
 .heroCta {
   display: flex;
   justify-content: center;
-  margin-top: 36px;
+  margin-top: 28px;
 }
 
 .heroAside {
@@ -146,6 +148,8 @@
   margin: 4px 0 0;
   font-size: 13px;
   font-weight: 600;
+  text-wrap: balance;
+  line-height: 1.4;
 }
 
 .tierSticker {
@@ -293,6 +297,7 @@
   font-weight: 800;
   font-size: 24px;
   line-height: 1.2;
+  text-wrap: balance;
 }
 
 .trusts .stepTitle { margin-top: 0; }
@@ -309,6 +314,8 @@
   font-family: var(--font-outfit), Outfit, sans-serif;
   font-weight: 800;
   font-size: 20px;
+  text-wrap: balance;
+  line-height: 1.35;
 }
 
 /* ── see it: the sample report (audit) ────────────────────────────────── */
@@ -322,16 +329,16 @@
 
 .report {
   position: relative;
-  width: 300px;
-  height: 330px;
-  margin: 32px auto 0;
+  width: min(300px, 100%);
+  height: 372px;
+  margin: 44px auto 0;
 }
 
 .reportBackA,
 .reportBackB {
   position: absolute;
   width: 196px;
-  height: 262px;
+  height: 304px;
   border: 12px solid transparent;
   background: #fceddb;
   padding: 0;
@@ -356,15 +363,15 @@
   white-space: nowrap;
 }
 
-.reportBackA .backLabel { left: 12px; transform: translateY(-50%) rotate(180deg); }
-.reportBackB .backLabel { right: 10px; transform: translateY(-50%); }
+.reportBackA .backLabel { left: 2px; transform: translateY(-50%) rotate(180deg); }
+.reportBackB .backLabel { right: 2px; transform: translateY(-50%); }
 
 .reportPage {
   position: absolute;
-  left: 48px;
+  left: 50%;
   top: 0;
   width: 212px;
-  height: 298px;
+  height: 342px;
   box-sizing: border-box;
   border: 12px solid transparent;
   background: #fceddb;
@@ -380,6 +387,7 @@
   flex-direction: column;
   touch-action: pan-y;
   transition: transform 0.28s ease, opacity 0.28s ease;
+  margin-left: -102px;
 }
 
 .dealLeft { transform: translateX(-130%) rotate(-16deg); opacity: 0; }
@@ -445,7 +453,7 @@
 /* ── try it: a partner year (access) ──────────────────────────────────── */
 
 .termTrack {
-  margin-top: 32px;
+  margin-top: 48px;
   background: #210a33;
 }
 
@@ -614,9 +622,9 @@
 
 .deck {
   position: relative;
-  height: 400px;
   margin-top: 40px;
   touch-action: pan-y;
+  padding-bottom: 26px;
 }
 
 .deckBack2,
@@ -625,18 +633,14 @@
   border-radius: 28px;
 }
 
-.deckBack2 { left: 28px; right: 28px; top: 22px; height: 340px; transform: rotate(6deg); }
-.deckBack1 { left: 16px; right: 16px; top: 10px; height: 350px; transform: rotate(-4deg); }
+.deckBack2 { left: 28px; right: 28px; top: 22px; bottom: 28px; transform: rotate(5deg); }
+.deckBack1 { left: 16px; right: 16px; top: 10px; bottom: 20px; transform: rotate(-3deg); }
 
 .deckCard {
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 0;
-  height: 370px;
+  position: relative;
   border: 0;
   border-radius: 28px;
-  padding: 28px;
+  padding: 24px;
   text-align: left;
   font: inherit;
   cursor: pointer;
@@ -645,6 +649,10 @@
   flex-direction: column;
   justify-content: space-between;
   transition: transform 0.2s ease;
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 320px;
+  gap: 20px;
 }
 
 .deckTop,
@@ -666,6 +674,7 @@
 .deckHint {
   font-family: var(--font-outfit), Outfit, sans-serif;
   font-weight: 900;
+  font-size: 15px;
 }
 
 .deckCount { font-size: 18px; }
@@ -675,7 +684,7 @@
   display: block;
   font-family: var(--font-outfit), Outfit, sans-serif;
   font-weight: 900;
-  font-size: 36px;
+  font-size: 32px;
   line-height: 1.1;
 }
 
@@ -683,28 +692,31 @@
   display: block;
   font-family: var(--font-outfit), Outfit, sans-serif;
   font-weight: 900;
-  font-size: 40px;
-  line-height: 1;
+  font-size: 32px;
+  line-height: 1.05;
   color: #a2348f;
 }
 
 .deckA {
   display: block;
-  margin-top: 14px;
-  font-size: 18px;
-  line-height: 1.55;
+  margin-top: 10px;
+  font-size: 17px;
+  line-height: 1.5;
 }
 
 .deckIcon {
-  width: 52px;
-  height: 52px;
+  width: 40px;
+  height: 40px;
   border-radius: 50%;
   background: #ffc203;
   color: #210a33;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 22px;
+  font-size: 18px;
+  flex: none;
+  border: 3px solid #210a33;
+  box-sizing: border-box;
 }
 
 .deckNav {
@@ -712,13 +724,14 @@
   justify-content: center;
   align-items: center;
   gap: 16px;
-  margin-top: 8px;
+  margin-top: 12px;
 }
 
 .deckPrev,
 .deckNext {
-  width: 52px;
-  height: 52px;
+  width: 44px;
+  height: 44px;
+  padding: 0;
   border-radius: 50%;
   font-size: 22px;
   cursor: pointer;
@@ -791,30 +804,34 @@
   margin: 14px 0 0;
   font-size: 15px;
   font-weight: 600;
+  line-height: 1.5;
 }
 
 .video {
   margin: 0;
-  aspect-ratio: 16 / 9;
   background: #210a33;
   border-radius: 24px;
   position: relative;
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: center;
   transform: rotate(1deg);
+  min-height: 212px;
+  box-sizing: border-box;
+  padding-top: 36px;
 }
 
 .videoPlay {
-  width: 72px;
-  height: 72px;
+  width: 56px;
+  height: 56px;
   border-radius: 50%;
   background: #ffc203;
   color: #210a33;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 28px;
+  font-size: 22px;
+  flex: none;
 }
 
 .videoCaption {
@@ -835,8 +852,9 @@
   margin: 0;
   font-family: var(--font-outfit), Outfit, sans-serif;
   font-weight: 900;
-  font-size: 44px;
+  font-size: 40px;
   line-height: 1.08;
+  text-wrap: balance;
 }
 
 .closeRow {
@@ -874,6 +892,20 @@
   color: #210a33 !important;
 }
 
+/* no single words left on a line of their own */
+.stepText,
+.deckA,
+.termItems li > span,
+.jcText,
+.quoteLine,
+.staffQuote,
+.breakLine,
+.breakAsk,
+.talkText { text-wrap: pretty; }
+.stepAsk,
+.deckAsk,
+.deckQ { text-wrap: balance; }
+
 /* ── added 23 Dec 2026: the approved mockup pieces ────────────────────── */
 
 .tapme {
@@ -903,7 +935,9 @@
 }
 
 .stepExtra { margin: 12px 0 0; font-size: 16px; line-height: 1.5; }
-.stepAsk { margin: 10px 0 0; font-size: 16px; line-height: 1.5; font-style: italic; }
+.stepAsk { margin: 10px 0 0; font-size: 16px; line-height: 1.5;
+  font-weight: 600;
+}
 
 .pop {
   margin-top: 16px;
@@ -1008,7 +1042,7 @@
   align-items: center;
   gap: 8px;
   margin-top: 14px;
-  min-height: 48px;
+  min-height: 44px;
   padding: 0 20px;
   border-radius: 999px;
   background: #210a33;
@@ -1025,7 +1059,7 @@
   width: 100%;
   max-width: 300px;
   height: auto;
-  margin: 64px auto -104px;
+  margin: 56px auto -74px;
 }
 
 .wrench {
@@ -1059,7 +1093,7 @@
   cursor: pointer;
 }
 .jvBtn[aria-pressed='true'] { background: #fceddb; color: #210a33; }
-.jt { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin-top: 28px; }
+.jt { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin-top: 56px; }
 .jtFill { position: absolute; left: 12.5%; top: 9px; height: 4px; background: #fceddb; border-radius: 2px; transition: width 0.3s; }
 .jtLine { position: absolute; left: 12.5%; right: 12.5%; top: 9px; height: 4px; background: rgba(252, 237, 219, 0.25); border-radius: 2px; }
 .jtBtn {
@@ -1073,17 +1107,20 @@
   border: 0;
   color: #fceddb;
   font: inherit;
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 600;
   cursor: pointer;
+  white-space: nowrap;
+  padding: 0;
 }
 .jtDot { width: 22px; height: 22px; border-radius: 50%; border: 3px solid #fceddb; background: #210a33; }
 .jtBtn[aria-pressed='true'] { text-decoration: underline; text-underline-offset: 4px; }
 .jc { margin-top: 24px; border-radius: 22px; padding: 22px; color: #210a33; touch-action: pan-y; transform: rotate(-1deg); }
 .jcTop { display: flex; justify-content: space-between; font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; }
 .jcWhen { margin: 12px 0 0; font-family: var(--font-outfit), Outfit, sans-serif; font-weight: 900; font-size: 30px; }
-.jcText { margin: 10px 0 0; font-size: 18px; line-height: 1.55; font-weight: 600; }
+.jcText { margin: 10px 0 0; font-size: 17px; line-height: 1.55; font-weight: 600; }
 .jcNav { display: flex; justify-content: space-between; align-items: center; margin-top: 18px; }
+.jcNext { white-space: nowrap; }
 .jcNext, .jcPrev {
   min-height: 44px;
   border: 2px solid #210a33;
@@ -1095,7 +1132,11 @@
   padding: 0 16px;
   cursor: pointer;
 }
-.jcPrev { width: 44px; padding: 0; font-size: 20px; }
+.jcPrev { flex: none; width: 44px; padding: 0; font-size: 20px; }
+
+@media (max-width: 359px) {
+  .popGrid { grid-template-columns: 1fr; }
+}
 
 @media (prefers-reduced-motion: reduce) {
   .deckCard,
@@ -1120,7 +1161,9 @@
   .h1,
   .heroLede { text-align: left; }
 
-  .h1 { font-size: 72px; line-height: 1.05; }
+  .h1 { font-size: 68px; line-height: 1.3; }
+  .leapSmall { margin: 24px 0 0; }
+  .efficacy { margin: 18px 0 0; max-width: 460px; text-align: left; }
   .heroLede { margin: 32px 0 0; max-width: 520px; font-size: 20px; }
   .heroCta { justify-content: flex-start; margin-top: 40px; }
   .heroAside { margin-top: 0; }
@@ -1184,6 +1227,10 @@
     margin-top: 96px;
   }
 
+  .deckQ { font-size: 36px; }
+  .video { aspect-ratio: 16 / 9; min-height: 0; padding-top: 0; align-items: center; }
+  .videoPlay { width: 72px; height: 72px; font-size: 28px; }
+  .pyramidsStand { margin-bottom: -130px; }
   .quoteLine { font-size: 28px; }
   .closeHeading { font-size: 72px; }
 }

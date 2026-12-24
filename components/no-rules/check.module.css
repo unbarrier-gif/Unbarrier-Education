@@ -19,9 +19,10 @@
   margin: 0;
   font-family: var(--font-outfit), Outfit, sans-serif;
   font-weight: 900;
-  font-size: 46px;
-  line-height: 1.18;
+  font-size: 44px;
+  line-height: 1.3;
   color: #fceddb;
+  text-wrap: balance;
 }
 
 .markYellow {
@@ -318,7 +319,7 @@
 
 /* ── take it with you ──────────────────────────────────────────────── */
 
-.takeSection {
+.takeSection.takeSection.takeSection {
   padding-bottom: 0;
 }
 
@@ -435,7 +436,7 @@
   width: 100%;
   max-width: 300px;
   height: auto;
-  margin: 64px auto 0;
+  margin: 32px auto -2px;
 }
 
 /* ── close ─────────────────────────────────────────────────────────── */
@@ -444,8 +445,9 @@
   margin: 0;
   font-family: var(--font-outfit), Outfit, sans-serif;
   font-weight: 900;
-  font-size: 44px;
+  font-size: 40px;
   line-height: 1.08;
+  text-wrap: balance;
 }
 
 .closeRow {
@@ -473,7 +475,8 @@
 
 @media (min-width: 900px) {
   .h1 {
-    font-size: 72px;
+    font-size: 68px;
+    line-height: 1.3;
   }
 
   .heroLede {

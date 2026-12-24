@@ -133,7 +133,7 @@ export function CheckPage() {
         : `${responded} of ${total} answered. Anything you skip is left out, not counted as nought.`;
 
   return (
-    <div className={h.page}>
+    <div className={`${h.page} ${h.compact}`}>
       {/* ── hero ─────────────────────────────────────────────────────── */}
       <header className={h.hero}>
         <NrNav sub="check" subColor="#ffc203" />

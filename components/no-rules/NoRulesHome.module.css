@@ -1354,3 +1354,62 @@
     align-items: start;
   }
 }
+
+/* ── phone sizing pass, 24 Dec 2026 ───────────────────────────────────────
+   Checked with the real Outfit and Lexend at 320, 360, 390 and 430px.
+   Buttons are the same smaller size on every no-rules page. .compact is the
+   mockup's spacing, on /audit, /access and /readiness-check only. */
+
+.page {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+.pillYellow,
+.pillDark { font-family: inherit; border: 0; cursor: pointer; }
+
+.h2,
+.lede,
+.ctaLede { text-wrap: balance; }
+
+.nowrap { white-space: nowrap; }
+
+@media (max-width: 899px) {
+  .pillYellow,
+  .pillDark {
+    font-size: 15px;
+    gap: 10px;
+    padding: 6px 8px 6px 20px;
+    min-height: 48px;
+    line-height: 1.2;
+  }
+
+  .pillArrowDark,
+  .pillArrowYellow {
+    width: 28px;
+    height: 28px;
+    flex: none;
+  }
+
+  /* clear of the tagline: he used to cover "difference" */
+  .footerBao { top: -152px; }
+
+  .nav { padding: 5px 5px 5px 18px; }
+  .navCta { padding: 0 14px; min-height: 44px; line-height: 1.2; }
+
+  .switchBtn { padding: 0 2px; font-size: 12px; }
+
+  .compact .section { padding-top: 72px; padding-bottom: 72px; }
+  .compact .hero { padding: 104px 24px 80px; }
+  .compact .cta { padding: 64px 24px 88px; }
+  .compact .h2 { font-size: 40px; }
+}
+
+@media (max-width: 359px) {
+  .switchBtn { font-size: 11px; }
+  .compact .h2 { font-size: 34px; }
+}
+
+@media (max-width: 359px) {
+  .switchBtn { padding-left: 0; padding-right: 0; letter-spacing: 0; }
+}
