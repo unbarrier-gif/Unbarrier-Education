@@ -454,17 +454,8 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 12px;
+  gap: 20px;
   margin-top: 28px;
-}
-
-.textLink {
-  min-height: 44px;
-  display: flex;
-  align-items: center;
-  font-size: 16px;
-  font-weight: 600;
-  color: #210a33 !important;
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -7,7 +7,7 @@
 // Used on /audit and /access.
 
 import { useRef, useState, type CSSProperties } from 'react';
-import { TapSticker } from './OfferBits';
+import { StickerLink, TapSticker } from './OfferBits';
 import s from './offer.module.css';
 
 export type Worry = {
@@ -117,9 +117,10 @@ export function WorryDeck({ id, items }: { id: string; items: Worry[] }) {
           ›
         </button>
       </div>
-      <p className={s.deckAsk}>
-        Still worried about something else? <a href="mailto:nici@unbarrier.me">Ask Nici directly →</a>
-      </p>
+      <div className={s.deckAsk}>
+        <p>Still worried about something else?</p>
+        <StickerLink href="mailto:nici@unbarrier.me" tone="ask">Ask Nici</StickerLink>
+      </div>
     </div>
   );
 }

@@ -40,6 +40,7 @@ import { NrFooter, NrNav } from './Chrome';
 import h from './NoRulesHome.module.css';
 import c from './check.module.css';
 import { Arrow } from './Arrow';
+import { StickerLink } from './OfferBits';
 
 const SETTINGS = [
   ['primary', 'Primary'],
@@ -439,9 +440,7 @@ export function CheckPage() {
           <Link href="/audit" className={h.pillDark}>
             See The Discovery Day <span className={h.pillArrowYellow} aria-hidden="true"><Arrow /></span>
           </Link>
-          <a href={BOOKING_URL} className={c.textLink}>
-            Or book a call →
-          </a>
+          <StickerLink href={BOOKING_URL} tone="call">Book a call</StickerLink>
         </div>
       </section>
 

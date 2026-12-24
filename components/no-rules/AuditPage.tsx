@@ -16,7 +16,7 @@ import { BOOKING_URL } from '@/lib/booking';
 import { PRICE_DISCOVERY_DAY } from '@/lib/pricing';
 import { READINESS_CHECK_HREF } from '@/lib/readiness-check';
 import { NrFooter, NrNav } from './Chrome';
-import { GovernorsPopout, ListenPopout, Pyramids, QuoteSlot, TalkFirst, TapSticker, VideoSlot } from './OfferBits';
+import { GovernorsPopout, ListenPopout, Pyramids, QuoteSlot, StickerLink, TalkFirst, TapSticker, VideoSlot } from './OfferBits';
 import { AUDIT_STEPS, AUDIT_WORRIES, CHAIN, REPORT_CARDS } from './offer-data';
 import { WorryDeck } from './WorryDeck';
 import h from './NoRulesHome.module.css';
@@ -167,9 +167,11 @@ export function AuditPage() {
               We’re building unbarrier.voice: the learners’ own view, asked in the way each one communicates, whether
               that’s speech, symbols, AAC or watching. If you’d like to help shape it, talk to us.
             </p>
-            <a href="mailto:nici@unbarrier.me?subject=unbarrier.voice" className={s.voiceLink}>
-              Talk to us about voice →
-            </a>
+            <p className={s.stickerRow}>
+              <StickerLink href="mailto:nici@unbarrier.me?subject=unbarrier.voice" tone="voice">
+                Help shape voice
+              </StickerLink>
+            </p>
           </div>
         </div>
       </section>

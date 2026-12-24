@@ -13,7 +13,7 @@ import { useRef, useState } from 'react';
 import { BOOKING_URL } from '@/lib/booking';
 import { SITE_FLAGS } from '@/lib/site-flags';
 import { NrFooter, NrNav } from './Chrome';
-import { Pyramids, QuoteSlot, TapSticker, VideoSlot } from './OfferBits';
+import { Pyramids, QuoteSlot, StickerLink, TapSticker, VideoSlot } from './OfferBits';
 import { ACCESS_TIERS, ACCESS_WORRIES, JOURNEY, SEVEN_QUESTIONS_PAPER, TERMS, TRUST_CARDS } from './offer-data';
 import { WorryDeck } from './WorryDeck';
 import h from './NoRulesHome.module.css';
@@ -265,9 +265,7 @@ export function AccessPage() {
           <a href={SEVEN_QUESTIONS_PAPER} className={h.pillDark}>
             Get The Seven Questions <span className={h.pillArrowYellow} aria-hidden="true"><Arrow /></span>
           </a>
-          <a href={BOOKING_URL} className={s.textLink}>
-            Or book a call about a partner year →
-          </a>
+          <StickerLink href={BOOKING_URL} tone="call">Book a call</StickerLink>
         </div>
       </section>
 

@@ -194,6 +194,31 @@ export function TalkFirst({ href }: { href: string }) {
   );
 }
 
+// The small second link on every no-rules page (sticker style, chosen by Nici
+// 24 Dec 2026). One colour per job, everywhere: pink = voice, teal = ask Nici,
+// green = book a call. The big pills stay the main action.
+const STICKER_TONE = {
+  voice: s.sticker_voice,
+  ask: s.sticker_ask,
+  call: s.sticker_call,
+} as const;
+
+export function StickerLink({
+  href,
+  tone,
+  children,
+}: {
+  href: string;
+  tone: keyof typeof STICKER_TONE;
+  children: ReactNode;
+}) {
+  return (
+    <a href={href} className={`${s.sticker} ${STICKER_TONE[tone]}`}>
+      {children} <span className={s.stickerArrow} aria-hidden="true"><Arrow /></span>
+    </a>
+  );
+}
+
 export function Pyramids() {
   return (
     <Image
