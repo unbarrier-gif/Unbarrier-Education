@@ -11,6 +11,7 @@
 // NO OVERALL SCORE. NO RADAR. NO NUMBERS SHOWN. The band word only.
 
 import type { ScoreValue } from '@/lib/isp-audit/types';
+import { nextStepPdf } from '@/lib/documents';
 import { readinessQuestionSet, type ReadinessDomain } from './questions';
 
 /** The seventh option on every question. Scored as unanswered. */
@@ -185,6 +186,7 @@ export function plainText(
   if (weakest) {
     const s = START[weakest.id];
     lines.push('', `Your next step: ${weakest.name}. ${cap(s.lead)} ${cap(s.sentence)}`);
+    lines.push(`One page to take with you: https://www.unbarrier.me${nextStepPdf(weakest.id)}`);
   }
   if (unknown.length) {
     lines.push(

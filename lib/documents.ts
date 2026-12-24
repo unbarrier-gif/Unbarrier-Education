@@ -15,3 +15,10 @@ export const DISCOVERY_DAY_PLANNER_PDF = '/discovery-day-planner.pdf';
 
 /** The voice baseline — the three-page client-facing paper. */
 export const VOICE_BASELINE_PDF = '/voice-baseline.pdf';
+
+/** The seven "your next step" pages, one per readiness area: two A4 sides, the
+ *  walk and the plan. Words approved by Nici one page at a time, 24 Dec 2026.
+ *  Sources in docs/print/next-step/. Linked from the readiness check result. */
+export function nextStepPdf(area: string): string {
+  return `/next-step/${area}.pdf`;
+}

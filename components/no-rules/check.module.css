@@ -272,11 +272,28 @@
 
 .next {
   margin-top: 20px;
-  background: #ffc203;
+  background: #fceddb;
   color: #210a33;
   border-radius: 24px;
   padding: 24px 22px;
   transform: rotate(-1deg);
+}
+
+.page {
+  margin-top: 18px;
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.pageText {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.6;
 }
 
 .nextLabel {

@@ -19,6 +19,7 @@ import { useMemo, useRef, useState } from 'react';
 import { useFormState, useFormStatus } from 'react-dom';
 import { BOOKING_URL } from '@/lib/booking';
 import { CONSENT_WORDING } from '@/lib/consent';
+import { nextStepPdf } from '@/lib/documents';
 import type { ScoreValue } from '@/lib/isp-audit/types';
 import { SCALE, readinessQuestionSet } from '@/lib/readiness-check/questions';
 import {
@@ -268,6 +269,21 @@ export function CheckPage() {
                   <p className={c.nextLabel}>Your next step · {result.weakest.name}</p>
                   <p className={c.nextLead}>{cap(START[result.weakest.id].lead)}</p>
                   <p className={c.nextText}>{cap(START[result.weakest.id].sentence)}</p>
+                  {/* The page to take away (approved 24 Dec 2026). */}
+                  <div className={c.page}>
+                    <p className={c.pageText}>
+                      <strong>One page to take with you.</strong> Tick what you have, walk your school, choose one
+                      thing to do first.
+                    </p>
+                    <a
+                      href={nextStepPdf(result.weakest.id)}
+                      download={`${result.weakest.name} - your next step.pdf`}
+                      className={h.pillDark}
+                      aria-label={`Get the page: ${result.weakest.name}, a two-sided PDF`}
+                    >
+                      Get The Page <span className={h.pillArrowYellow} aria-hidden="true"><Arrow dir="down" /></span>
+                    </a>
+                  </div>
                 </div>
               )}
 
