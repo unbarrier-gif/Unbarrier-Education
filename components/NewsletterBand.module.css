@@ -306,3 +306,48 @@
 :global(html.contrast-high) .input {
   border-color: var(--border-strong);
 }
+
+/* ── light: /notice in the no-rules style (24 Dec 2026) ───────────────
+   No surface of its own: it sits on the page's cream card. */
+.light { background: none; border-radius: 0; overflow: visible; max-width: none; }
+.light .heading {
+  font-family: var(--font-outfit), Outfit, sans-serif;
+  font-weight: 900;
+  font-size: 30px;
+  line-height: 1.2;
+  letter-spacing: normal;
+  color: #210a33;
+}
+.light .sub { color: #210a33; font-size: 17px; line-height: 1.5; margin-bottom: 8px; }
+.light .fields { flex-direction: column; gap: 8px; }
+.visibleLabel { font-weight: 600; font-size: 16px; color: #210a33; }
+.light .input {
+  flex: none;
+  width: 100%;
+  box-sizing: border-box;
+  border: 3px solid #210a33;
+  border-radius: 14px;
+  background: #fff;
+  color: #210a33;
+  font-size: 17px;
+}
+.light .input::placeholder { color: #69507a; }
+.light .input:focus { border-color: #210a33; box-shadow: 0 0 0 3px #69d9d1; }
+.light .checkbox { width: 24px; height: 24px; accent-color: #210a33; margin-top: 0; }
+.light .consentLabel { color: #210a33; font-size: 16px; }
+.light .button {
+  background: #210a33;
+  color: #fceddb;
+  font-family: var(--font-lexend), Lexend, sans-serif;
+  font-weight: 600;
+  font-size: 15px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 12px 24px;
+}
+.light .button:focus-visible { outline: 3px solid #210a33; outline-offset: 3px; }
+.light .note { color: #210a33; border-left: 0; padding-left: 0; font-size: 16px; line-height: 1.5; margin-top: 8px; }
+.light .statusOk, .light .statusError { color: #210a33; font-weight: 600; }
+.light .statusLink { color: #210a33; }
+.light .consent, .light .consent a { color: #4a3a5a; font-size: 14px; }
+.light .consent a:hover, .light .consent a:focus-visible { color: #210a33; }

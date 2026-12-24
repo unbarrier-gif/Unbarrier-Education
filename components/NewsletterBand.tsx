@@ -42,6 +42,9 @@ import styles from './NewsletterBand.module.css';
 //                  gets an orchid-mist left rail. No banner. Still the same
 //                  block: the surface changed, nothing it captures did.
 //
+//   * `light`    — /notice in the no-rules style (24 Dec 2026). Dark text on the
+//                  cream card the page supplies; the email label is visible.
+//
 // `route` is REQUIRED so no page can quietly ship a signup whose consent
 // record cannot name the page it came from. It is bound to the server action
 // below, server-side — see app/actions.ts.
@@ -59,7 +62,7 @@ const FALLBACK_EMAIL = 'nici@unbarrier.me';
 
 const initialState: FormState = { status: 'idle' };
 
-type Weight = 'standard' | 'full' | 'card';
+type Weight = 'standard' | 'full' | 'card' | 'light';
 
 type HeadingLevel = 'h1' | 'h2';
 
@@ -176,7 +179,9 @@ export function NewsletterBand({
           ? styles.full
           : weight === 'card'
             ? styles.card
-            : styles.standard
+            : weight === 'light'
+              ? styles.light
+              : styles.standard
       }`}
       aria-labelledby="newsletter-heading"
     >
@@ -215,7 +220,10 @@ export function NewsletterBand({
           noValidate
         >
           <div className={styles.fields}>
-            <label htmlFor="newsletter-email" className={styles.srOnly}>
+            <label
+              htmlFor="newsletter-email"
+              className={weight === 'light' ? styles.visibleLabel : styles.srOnly}
+            >
               {emailLabel}
             </label>
             <input

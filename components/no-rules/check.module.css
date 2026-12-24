@@ -497,3 +497,53 @@
     max-width: 360px;
   }
 }
+
+/* "Why are we asking?" (24 Dec 2026) */
+.why { margin-top: 16px; }
+.whySummary {
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  min-height: 52px;
+  box-sizing: border-box;
+  padding: 8px 14px;
+  border: 3px solid #210a33;
+  border-radius: 16px;
+  background: #ffc203;
+  color: #210a33;
+  font-family: var(--font-outfit), Outfit, sans-serif;
+  font-weight: 800;
+  font-size: 19px;
+  line-height: 1.2;
+  cursor: pointer;
+}
+.whySummary::-webkit-details-marker { display: none; }
+.whySummary:focus-visible { outline: 3px solid #210a33; outline-offset: 3px; }
+.whySummary i { flex: none; font-style: normal; font-size: 26px; line-height: 1; transition: transform 0.2s ease; }
+.why[open] .whySummary i { transform: rotate(45deg); }
+.whyList { list-style: none; counter-reset: why; margin: 18px 0 0; padding: 0; display: grid; gap: 14px; font-size: 17px; line-height: 1.5; }
+.whyList li { counter-increment: why; position: relative; padding-left: 44px; text-wrap: pretty; }
+.whyList li::before {
+  content: counter(why);
+  position: absolute;
+  left: 0;
+  top: -2px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #69d9d1;
+  font-family: var(--font-outfit), Outfit, sans-serif;
+  font-weight: 900;
+  font-size: 16px;
+}
+.whyList li:nth-child(2)::before { background: #ffc203; }
+.whyList li:nth-child(3)::before { background: #db7dcc; }
+.whyList li:nth-child(4)::before { background: #38ff99; }
+.whyTalk { margin: 20px 0 8px; }
+@media (prefers-reduced-motion: reduce) {
+  .whySummary i { transition: none; }
+}

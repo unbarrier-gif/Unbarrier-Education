@@ -1,0 +1,57 @@
+/* /blog, "no rules" style (24 Dec 2026). Phone first. */
+
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+
+.chip {
+  min-height: 44px;
+  padding: 0 14px;
+  border: 3px solid #210a33;
+  border-radius: 999px;
+  background: #fff;
+  color: #210a33;
+  font: inherit;
+  font-weight: 600;
+  font-size: 15px;
+  cursor: pointer;
+}
+.chip[aria-pressed='true'] { background: #ffc203; }
+.chip:focus-visible { outline: 3px solid #210a33; outline-offset: 3px; }
+
+.status { margin: 20px 0 0; font-size: 16px; }
+
+.posts { list-style: none; margin: 20px 0 0; padding: 0; display: grid; gap: 22px; }
+
+.post {
+  position: relative;
+  border-radius: 24px;
+  padding: 22px;
+  color: #210a33;
+  box-shadow: 0 8px 16px rgba(33, 10, 51, 0.14);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.shape { margin: 0; font-size: 15px; font-weight: 600; }
+.title {
+  margin: 0;
+  font-family: var(--font-outfit), Outfit, sans-serif;
+  font-weight: 900;
+  font-size: 25px;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+.link { text-decoration: none; }
+/* the whole card is the target; the title is the link's name */
+.link::after { content: ''; position: absolute; inset: 0; border-radius: 24px; }
+.link:hover { text-decoration: underline; text-decoration-thickness: 3px; }
+.link:focus-visible { outline: none; }
+.link:focus-visible::after { outline: 3px solid #210a33; outline-offset: 3px; }
+.line { margin: 0; font-size: 17px; line-height: 1.5; text-wrap: pretty; }
+.meta { margin: 0; font-size: 15px; }
+
+.more { display: flex; justify-content: center; margin-top: 32px; }
+
+@media (min-width: 900px) {
+  .h1 { max-width: 900px; }
+  .posts { grid-template-columns: 1fr 1fr; gap: 28px; }
+}

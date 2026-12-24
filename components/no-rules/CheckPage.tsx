@@ -381,6 +381,27 @@ export function CheckPage() {
                           <Select name="respondentRole" label="And you are?" options={ROLES} />
                         </div>
                       )}
+                      {/* Approved by Nici, 24 Dec 2026: people won't tick until
+                          they know why. Closed until tapped. */}
+                      <details className={c.why}>
+                        <summary className={c.whySummary}>
+                          Why are we asking? <i aria-hidden="true">+</i>
+                        </summary>
+                        <ol className={c.whyList}>
+                          <li>Schools can count what they bought. It&rsquo;s much harder to know what reached the child.</li>
+                          <li>
+                            We think most schools are strong on provision, and need more help with belonging and trust.{' '}
+                            <strong>We might be wrong.</strong>
+                          </li>
+                          <li>Your answers, next to everyone else&rsquo;s, help us find out what schools really need.</li>
+                          <li>No school name, no email. It can&rsquo;t be traced back to you.</li>
+                        </ol>
+                        <p className={c.whyTalk}>
+                          <StickerLink href="mailto:nici@unbarrier.me?subject=The%20readiness%20check%20data" tone="ask">
+                            Talk to Nici
+                          </StickerLink>
+                        </p>
+                      </details>
                       <p className={c.small}>
                         Stored, if you tick it: your answers, the setting type, the size band, your role and the date.
                         No school name, no email, nothing that could be traced back to you or to a learner.
