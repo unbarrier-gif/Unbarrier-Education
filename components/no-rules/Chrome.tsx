@@ -52,7 +52,16 @@ export function NrNav({ sub, subColor, smallMovesHref = '/#small-moves' }: NavPr
 
 /** `photo={false}` drops the Baobao picture (Nici, 23 Dec 2026: not on
  *  /readiness-check). Every other page keeps it. */
-export function NrFooter({ route, photo = true }: { route: string; photo?: boolean }) {
+export function NrFooter({
+  route,
+  photo = true,
+  notice = true,
+}: {
+  route: string;
+  photo?: boolean;
+  /** `false` on /notice, which already carries the sign-up at the top. */
+  notice?: boolean;
+}) {
   return (
     <footer className={s.footer}>
       <div className={s.wrap}>
@@ -70,6 +79,7 @@ export function NrFooter({ route, photo = true }: { route: string; photo?: boole
           <span className={s.hlYellowDark}>did it reach the child?</span>
         </p>
         <div className={s.footerGrid}>
+          {notice && (
           <div className={s.noticeCard}>
             <NewsletterBand
               route={route}
@@ -86,6 +96,7 @@ export function NrFooter({ route, photo = true }: { route: string; photo?: boole
               privacyLinkLabel="Privacy notice"
             />
           </div>
+          )}
           <div className={s.footerCols}>
             <div>
               <p className={s.colHead}>Ways in</p>

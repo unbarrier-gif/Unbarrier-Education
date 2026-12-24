@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { Footer } from '@/components/Footer';
+import { NrFooter } from '@/components/no-rules/Chrome';
+import h from '@/components/no-rules/NoRulesHome.module.css';
 import { Nav } from '@/components/Nav';
 import { NewsletterBand } from '@/components/NewsletterBand';
 import styles from './page.module.css';
@@ -294,7 +295,9 @@ export default function NoticePage() {
         </div>
       </main>
 
-      <Footer variant="full" />
+      <div className={`${h.page} ${h.footerOnly}`}>
+          <NrFooter route="/notice" notice={false} />
+        </div>
     </>
   );
 }

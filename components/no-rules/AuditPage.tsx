@@ -274,9 +274,6 @@ export function AuditPage() {
           <Link href={READINESS_CHECK_HREF} className={h.pillDark}>
             Start Free <span className={h.pillArrowYellow} aria-hidden="true"><Arrow /></span>
           </Link>
-          <a href={BOOKING_URL} className={s.textLink}>
-            Or book the discovery day →
-          </a>
         </div>
         <TalkFirst href={BOOKING_URL} />
       </section>

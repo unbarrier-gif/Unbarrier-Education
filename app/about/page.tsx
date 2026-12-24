@@ -3,8 +3,8 @@ import type { Metadata } from 'next';
 import { Button } from '@/components/Button';
 import { CredentialStrip } from '@/components/CredentialStrip';
 import { Eyebrow } from '@/components/Eyebrow';
-import { Footer } from '@/components/Footer';
-import { NewsletterBand } from '@/components/NewsletterBand';
+import { NrFooter } from '@/components/no-rules/Chrome';
+import h from '@/components/no-rules/NoRulesHome.module.css';
 import { Glow } from '@/components/Glow';
 import { Nav } from '@/components/Nav';
 import { Section } from '@/components/Section';
@@ -238,10 +238,11 @@ export default function AboutPage() {
           </ul>
         </Section>
 
-        <NewsletterBand route="/about" weight="standard" />
 
 
-        <Footer variant="full" />
+        <div className={`${h.page} ${h.footerOnly}`}>
+          <NrFooter route="/about" />
+        </div>
       </main>
     </>
   );

@@ -125,7 +125,8 @@
 
 .tier {
   position: relative;
-  width: 150px;
+  flex: 0 1 150px;
+  min-width: 0;
   box-sizing: border-box;
   background: #fceddb;
   color: #210a33;
@@ -154,15 +155,15 @@
 
 .tierSticker {
   position: absolute;
-  right: -12px;
-  top: -16px;
+  right: 8px;
+  top: -18px;
   background: #38ff99;
   color: #210a33;
   font-size: 12px;
   font-weight: 600;
   border-radius: 999px;
   padding: 5px 10px;
-  transform: rotate(8deg);
+  transform: rotate(4deg);
   white-space: nowrap;
 }
 
@@ -665,7 +666,7 @@
 
 .deckLabel {
   font-size: 13px;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   font-weight: 600;
 }
@@ -677,7 +678,9 @@
   font-size: 15px;
 }
 
-.deckCount { font-size: 18px; }
+.deckTop { gap: 12px; }
+/* never let "1 / 5" break onto two lines beside the long front label */
+.deckCount { font-size: 18px; white-space: nowrap; flex: none; }
 .deckHint { font-size: 16px; text-transform: uppercase; }
 
 .deckQ {

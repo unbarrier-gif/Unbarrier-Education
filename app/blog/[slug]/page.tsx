@@ -1,8 +1,8 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { timingSafeEqual } from 'node:crypto';
-import { Footer } from '@/components/Footer';
-import { NewsletterBand } from '@/components/NewsletterBand';
+import { NrFooter } from '@/components/no-rules/Chrome';
+import h from '@/components/no-rules/NoRulesHome.module.css';
 import { Nav } from '@/components/Nav';
 import { ReadingControls } from '@/components/ReadingControls';
 import { NotionRenderer } from '@/components/blog/NotionRenderer';
@@ -179,9 +179,10 @@ export default async function BlogPostPage({
           <ReadingControls />
           <NotionRenderer blocks={blocks} />
           <PostFooter />
-          <NewsletterBand route={`/blog/${params.slug}`} weight="full" />
 
-          <Footer variant="full" />
+          <div className={`${h.page} ${h.footerOnly}`}>
+          <NrFooter route={`/blog/${params.slug}`} />
+        </div>
         </main>
       </>
     );

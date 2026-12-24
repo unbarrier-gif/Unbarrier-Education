@@ -1,8 +1,8 @@
 import type { Metadata } from 'next';
 import { Button } from '@/components/Button';
-import { Footer } from '@/components/Footer';
+import { NrFooter } from '@/components/no-rules/Chrome';
+import h from '@/components/no-rules/NoRulesHome.module.css';
 import { Nav } from '@/components/Nav';
-import { NewsletterBand } from '@/components/NewsletterBand';
 import { ReadingControls } from '@/components/ReadingControls';
 import { Section } from '@/components/Section';
 import { BLOG_HEADING, BLOG_LEDE, BlogHero } from '@/components/blog/BlogHero';
@@ -96,15 +96,11 @@ export default async function BlogIndexPage() {
         </Section>
 
         <div className={styles.newsletter}>
-          <NewsletterBand
-            route="/blog"
-            weight="standard"
-            heading="notice"
-            sub="one email when there is something worth saying. nothing when there isn’t. we don’t sell the list."
-          />
         </div>
 
-        <Footer variant="full" />
+        <div className={`${h.page} ${h.footerOnly}`}>
+          <NrFooter route="/blog" />
+        </div>
       </main>
     </>
   );

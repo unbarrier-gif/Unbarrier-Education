@@ -1413,3 +1413,19 @@
 @media (max-width: 359px) {
   .switchBtn { padding-left: 0; padding-right: 0; letter-spacing: 0; }
 }
+
+/* nav on phones: clear air between the wordmark and Free Check (24 Dec 2026) */
+@media (max-width: 899px) {
+  .nav { gap: 16px; padding-left: 16px; }
+  .wordmark { font-size: 17px; white-space: nowrap; min-width: 0; }
+  .navCta { padding: 0 12px; font-size: 13px; flex: none; white-space: nowrap; }
+}
+@media (max-width: 359px) {
+  .nav { gap: 10px; left: 10px; right: 10px; padding-left: 14px; }
+  .wordmark { font-size: 15px; }
+}
+
+/* The new footer standing under a page still in the old dark style
+   (/blog, /notice, /about): no cream behind the round corners, and room for
+   Baobao above it. Goes when those pages are rebuilt. */
+.footerOnly { background: transparent; padding-top: 136px; }
