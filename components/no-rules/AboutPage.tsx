@@ -30,7 +30,7 @@ export function AboutPage() {
   return (
     <div className={`${h.page} ${h.compact}`}>
       <header className={h.hero}>
-        <NrNav sub="me" subColor="#38ff99" />
+        <NrNav />
         <div className={h.wrap}>
           <div className={s.heroGrid}>
             <div className={s.heroText}>

@@ -54,7 +54,7 @@ export function BlogPage({ posts }: { posts: Post[] }) {
   return (
     <div className={`${h.page} ${h.compact}`}>
       <header className={h.hero}>
-        <NrNav sub="blog" subColor="#db7dcc" />
+        <NrNav />
         <div className={h.wrap}>
           <p className={`${s.heroEyebrow} ${h.rise}`} style={{ color: '#db7dcc' }}>The Blog</p>
           <h1 className={`${s.h1} ${b.h1} ${h.rise}`}>

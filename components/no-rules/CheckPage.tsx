@@ -138,7 +138,7 @@ export function CheckPage() {
     <div className={`${h.page} ${h.compact}`}>
       {/* ── hero ─────────────────────────────────────────────────────── */}
       <header className={h.hero}>
-        <NrNav sub="check" subColor="#ffc203" />
+        <NrNav />
         <div className={`${h.wrap} ${c.heroInner}`}>
           <p className={`${c.eyebrow} ${h.rise}`}>Step 1 · The Readiness Check</p>
           <h1 className={`${c.h1} ${h.rise}`}>

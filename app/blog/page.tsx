@@ -11,11 +11,11 @@ import { getAllPublishedPosts } from '@/lib/notion';
 export const revalidate = 60;
 
 export const metadata: Metadata = {
-  title: `unbarrier.blog — ${BLOG_HEADING} | unbarrier.me`,
+  title: `the blog · ${BLOG_HEADING} | unbarrier.me`,
   description: BLOG_LEDE,
   alternates: { canonical: '/blog' },
   openGraph: {
-    title: `unbarrier.blog — ${BLOG_HEADING}`,
+    title: `the blog · ${BLOG_HEADING}`,
     description: BLOG_LEDE,
     url: 'https://unbarrier.me/blog',
     type: 'website',

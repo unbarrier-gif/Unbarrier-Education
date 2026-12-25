@@ -7,9 +7,12 @@ type Size = 'sm' | 'md' | 'lg' | 'xl';
 
 const SIZES: Record<Size, number> = { sm: 16, md: 22, lg: 34, xl: 56 };
 
-// Canonical sub-brand dot colours: audit=pearl-aqua, access=princeton-orange,
+// The dot is always green; the ending takes its own colour (rule of 10 Sep,
+// applied everywhere 25 Dec 2026). On light grounds pass `inverse`: the ending
+// stays dark there, because green on white can't be read.
+// Ending colours: audit=pearl-aqua, access=princeton-orange,
 // voice=orchid-mist. Matches Nav.tsx LINKS and the /access + /voice pages.
-const DOT_COLOR: Record<Suffix, string> = {
+const SUFFIX_COLOR: Record<Suffix, string> = {
   '.me': 'var(--spring-green)',
   '.audit': 'var(--pearl-aqua)',
   '.access': 'var(--princeton-orange)',
@@ -34,7 +37,7 @@ export function Wordmark({
 }: Props) {
   const fontSize = SIZES[size];
   const textColor = inverse ? 'var(--amethyst)' : 'var(--text)';
-  const dotColor = DOT_COLOR[suffix];
+  const suffixColor = inverse ? 'inherit' : SUFFIX_COLOR[suffix];
 
   // Split the suffix: "." + "me"
   const dot = suffix[0];
@@ -48,8 +51,8 @@ export function Wordmark({
   const inner = (
     <span className={styles.wordmark} style={style}>
       unbarrier
-      <span style={{ color: dotColor }}>{dot}</span>
-      {suffixLetters}
+      <span style={{ color: 'var(--spring-green)' }}>{dot}</span>
+      <span style={{ color: suffixColor }}>{suffixLetters}</span>
     </span>
   );
 

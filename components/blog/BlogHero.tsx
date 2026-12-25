@@ -18,7 +18,7 @@ type Props = {
 };
 
 export function BlogHero({
-  eyebrow = 'unbarrier.blog',
+  eyebrow = 'the blog',
   heading = BLOG_HEADING,
   lede = BLOG_LEDE,
 }: Props) {

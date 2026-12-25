@@ -132,7 +132,13 @@ export function Nav({ active }: Props) {
       data-scrolled={scrolled ? 'true' : 'false'}
     >
       <div className={styles.inner}>
-        <Wordmark href="/" size="md" ariaLabel="unbarrier.me — home" />
+        {/* Only a service gets its own ending; every other page is unbarrier.me. */}
+        <Wordmark
+          href="/"
+          size="md"
+          suffix={active === 'voice' ? '.voice' : '.me'}
+          ariaLabel={active === 'voice' ? 'unbarrier.voice, home' : 'unbarrier.me, home'}
+        />
         <div className={styles.right}>
           <ul className={styles.links}>
             {VISIBLE_LINKS.map((link) => {

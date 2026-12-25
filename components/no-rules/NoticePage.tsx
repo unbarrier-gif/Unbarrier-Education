@@ -34,7 +34,7 @@ export function NoticePage({ copy }: { copy: NoticeCopy }) {
   return (
     <div className={`${h.page} ${h.compact}`}>
       <header className={h.hero}>
-        <NrNav sub="notice" subColor="#69d9d1" />
+        <NrNav />
         <div className={h.wrap}>
           <div className={n.heroInner}>
             <p className={`${s.heroEyebrow} ${h.rise}`} style={{ color: '#69d9d1' }}>

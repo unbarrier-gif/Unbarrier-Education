@@ -22,7 +22,9 @@ const NOTICE_PRIVACY =
   'Your address is used for notice and nothing else, ever. One-click unsubscribe on every email. It’s sent by unbarrier education ltd (company no. 16603630).';
 
 type NavProps = {
-  /** The sub-brand after the dot, e.g. "audit". Left out on home. */
+  /** The ending after the dot. ONLY the three services set it (audit, access,
+   *  voice), each in its own colour. Everything else is unbarrier.me with a
+   *  green ".me" (Nici, 25 Dec 2026). */
   sub?: string;
   /** Colour of the sub-brand. */
   subColor?: string;
@@ -30,12 +32,12 @@ type NavProps = {
   smallMovesHref?: string;
 };
 
-export function NrNav({ sub, subColor, smallMovesHref = '/#small-moves' }: NavProps) {
+export function NrNav({ sub = 'me', subColor = '#38ff99', smallMovesHref = '/#small-moves' }: NavProps) {
   return (
     <nav className={s.nav} aria-label="Main">
-      <Link href="/" className={s.wordmark} aria-label="unbarrier, home">
+      <Link href="/" className={s.wordmark} aria-label={`unbarrier.${sub}, home`}>
         unbarrier<span className={s.dot}>.</span>
-        {sub && <span style={{ color: subColor }}>{sub}</span>}
+        <span style={{ color: subColor }}>{sub}</span>
       </Link>
       <ul className={s.navLinks}>
         <li><Link href="/ndte">How it works</Link></li>
