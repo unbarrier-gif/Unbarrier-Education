@@ -3,7 +3,7 @@
 // /readiness-check in the "no rules" style (23 Dec 2026), the free first step
 // before /audit and /access. Same chrome, grounds and buttons as those pages.
 //
-//   hero      dark: what it is, free, five minutes
+//   hero      dark: what it is, free, ten minutes
 //   questions cream: nine cards, tap an answer chip on each
 //   result    dark: one band word per area · what's already working · your
 //             next step · copy as text. No numbers, no overall score.
@@ -145,12 +145,12 @@ export function CheckPage() {
             Where Are You <span className={c.markYellow}>Now</span>?
           </h1>
           <p className={c.heroLede}>
-            Nine questions, five minutes, free. One person&rsquo;s read on one day: what&rsquo;s already working, and
+            Nine questions, ten minutes, free. One person&rsquo;s read on one day: what&rsquo;s already working, and
             your next step.
           </p>
           <ul className={c.facts} aria-label="About the check">
             <li>Free</li>
-            <li>Five minutes</li>
+            <li>Ten minutes</li>
             <li>No email needed</li>
           </ul>
           <a href="#rc-questions" className={h.pillYellow}>
@@ -239,7 +239,7 @@ export function CheckPage() {
                 Seven Areas. One Next Step.
               </h2>
               <p className={`${h.lede} ${h.centerText} ${c.caveat}`}>
-                A five-minute snapshot from one person on one day. It&rsquo;s a starting point, not a finding about
+                A ten-minute snapshot from one person on one day. It&rsquo;s a starting point, not a finding about
                 your school.
               </p>
 

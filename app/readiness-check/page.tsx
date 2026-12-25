@@ -18,11 +18,11 @@ const CANONICAL = '/readiness-check';
 export const metadata: Metadata = {
   title: 'the free readiness check · unbarrier',
   description:
-    'nine questions, five minutes, free. one person’s read on one day: what’s already working in your setting, and your next step.',
+    'nine questions, ten minutes, free. one person’s read on one day: what’s already working in your setting, and your next step.',
   alternates: { canonical: CANONICAL },
   openGraph: {
     title: 'the free readiness check · unbarrier',
-    description: 'nine questions, five minutes, free. what’s already working, and your next step.',
+    description: 'nine questions, ten minutes, free. what’s already working, and your next step.',
     url: CANONICAL,
     type: 'website',
     images: [
