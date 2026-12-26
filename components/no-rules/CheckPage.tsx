@@ -278,6 +278,13 @@ export function CheckPage() {
                     <a
                       href={nextStepPdf(result.weakest.id)}
                       download={`${result.weakest.name} - your next step.pdf`}
+                      onClick={() => {
+                        // An anonymous count of which page people take. Only the
+                        // area name is sent, never anything about the person.
+                        if (typeof window.plausible === 'function') {
+                          window.plausible('next_step_page', { props: { area: result.weakest!.id } });
+                        }
+                      }}
                       className={h.pillDark}
                       aria-label={`Get the page: ${result.weakest.name}, a two-sided PDF`}
                     >
