@@ -15,9 +15,10 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useFormState, useFormStatus } from 'react-dom';
 import { BOOKING_URL } from '@/lib/booking';
+import { count } from '@/components/SiteCounts';
 import { CONSENT_WORDING } from '@/lib/consent';
 import { nextStepPdf } from '@/lib/documents';
 import type { ScoreValue } from '@/lib/isp-audit/types';
@@ -106,7 +107,15 @@ export function CheckPage() {
   const anything = research || (emailOn && (wantsEmail || notice));
   const submitted = state.status === 'ok';
 
+  // Counts only, no answers and no address (components/SiteCounts.tsx).
+  useEffect(() => {
+    if (state.status !== 'ok') return;
+    if (state.emailed) count('Result emailed');
+    if (state.subscribed) count('newsletter_signup');
+  }, [state]);
+
   function show() {
+    if (!shown) count('Check finished');
     setShown(true);
     requestAnimationFrame(() => {
       const el = resultRef.current;
@@ -117,6 +126,7 @@ export function CheckPage() {
   }
 
   function copy() {
+    count('Result copied');
     const text = plainText(answers, words);
     const done = () => {
       setCopied(true);
@@ -202,7 +212,10 @@ export function CheckPage() {
                             name={q.id}
                             className={c.radio}
                             checked={on}
-                            onChange={() => setAnswers((p) => ({ ...p, [q.id]: o.value }))}
+                            onChange={() => {
+                              if (responded === 0) count('Check started');
+                              setAnswers((p) => ({ ...p, [q.id]: o.value }));
+                            }}
                           />
                           {o.label}
                         </label>
@@ -278,13 +291,6 @@ export function CheckPage() {
                     <a
                       href={nextStepPdf(result.weakest.id)}
                       download={`${result.weakest.name} - your next step.pdf`}
-                      onClick={() => {
-                        // An anonymous count of which page people take. Only the
-                        // area name is sent, never anything about the person.
-                        if (typeof window.plausible === 'function') {
-                          window.plausible('next_step_page', { props: { area: result.weakest!.id } });
-                        }
-                      }}
                       className={h.pillDark}
                       aria-label={`Get the page: ${result.weakest.name}, a two-sided PDF`}
                     >

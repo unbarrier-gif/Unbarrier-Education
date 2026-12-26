@@ -119,7 +119,9 @@ export default function PrivacyPage() {
         </p>
         <ul>
           <li>
-            what: anonymised page views and referrers via Plausible Analytics
+            what: anonymised page views and referrers via Plausible Analytics,
+            and how many times a few buttons and downloads are used, never by
+            whom
           </li>
           <li>why: to understand which pages are useful</li>
           <li>lawful basis: legitimate interests · understanding site use</li>

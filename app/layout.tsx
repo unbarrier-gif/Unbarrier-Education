@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import { Outfit, Comfortaa, Lexend } from 'next/font/google';
+import { SiteCounts } from '@/components/SiteCounts';
 import Script from 'next/script';
 import { ORGANIZATION_SCHEMA } from '@/lib/schema/organization';
 import './globals.css';
@@ -65,7 +66,9 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
-const PLAUSIBLE_DOMAIN = process.env.NEXT_PUBLIC_PLAUSIBLE_DOMAIN;
+// Previews are left out, so checking a preview never adds to the real numbers.
+const PLAUSIBLE_DOMAIN =
+  process.env.VERCEL_ENV === 'preview' ? undefined : process.env.NEXT_PUBLIC_PLAUSIBLE_DOMAIN;
 
 // Pre-paint script: applies the .contrast-high class on <html> before
 // first paint so high-contrast users never see a flash of low-contrast
@@ -107,6 +110,7 @@ export default function RootLayout({
       </head>
       <body>
         {children}
+        <SiteCounts />
         {PLAUSIBLE_DOMAIN && (
           <Script
             defer
