@@ -877,6 +877,19 @@
   padding: 22px 20px;
   transform: rotate(0.5deg);
 }
+.voiceList {
+  margin: 10px 0 14px;
+  padding-left: 22px;
+  list-style: disc;
+  font-size: 17px;
+  line-height: 1.6;
+  font-weight: 700;
+}
+.voiceList li + li { margin-top: 6px; }
+.voiceList li { text-wrap: balance; }
+@media (max-width: 359px) {
+  .voiceCard .sticker { font-size: 15px; padding-left: 13px; padding-right: 13px; }
+}
 /* no single words left on a line of their own */
 .stepText,
 .deckA,

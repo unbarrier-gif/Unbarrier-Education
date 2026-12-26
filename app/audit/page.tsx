@@ -44,7 +44,7 @@ const SERVICE_SCHEMA = {
   name: 'unbarrier.audit — discovery day',
   serviceType: 'Accessibility and digital inclusion discovery day for schools',
   description:
-    'a day in your setting finding out whether the technology, the access and the communication you have already bought are reaching the learners they were bought for. a written baseline inside two weeks: what reached the child, what didn’t, and the three things to change before you spend anything else.',
+    'a day in your setting finding out whether the technology, the access and the communication you have already bought are reaching the learners they were bought for. a written baseline inside two weeks: the brilliant things you’re already doing, a map of where you’re heading, and your first next steps.',
   url: CANONICAL,
   provider: {
     '@type': 'Organization',
