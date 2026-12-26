@@ -1,5 +1,6 @@
 'use client';
 
+import { count } from '@/lib/count';
 import type { CSSProperties } from 'react';
 import type { HelloLink } from '@/lib/hello-links';
 import styles from './TodayBlock.module.css';
@@ -20,12 +21,7 @@ type Props = {
  */
 export function TodayBlock({ heading, links }: Props) {
   function handleClick(slug: string) {
-    if (
-      typeof window !== 'undefined' &&
-      typeof window.plausible === 'function'
-    ) {
-      window.plausible('cta_click', { props: { card: `today_${slug}` } });
-    }
+    count('cta_click', { card: `today_${slug}` });
   }
 
   return (

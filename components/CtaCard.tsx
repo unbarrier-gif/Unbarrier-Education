@@ -1,5 +1,6 @@
 'use client';
 
+import { count } from '@/lib/count';
 import { useState, type CSSProperties } from 'react';
 import Image from 'next/image';
 import styles from './CtaCard.module.css';
@@ -106,12 +107,7 @@ export function CtaCard({
   const [imageBroken, setImageBroken] = useState(false);
 
   function handleClick() {
-    if (
-      typeof window !== 'undefined' &&
-      typeof window.plausible === 'function'
-    ) {
-      window.plausible('cta_click', { props: { card } });
-    }
+    count('cta_click', { card });
   }
 
   const externalProps = external

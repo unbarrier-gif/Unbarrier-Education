@@ -1,5 +1,6 @@
 'use client';
 
+import { count } from '@/lib/count';
 import { useEffect, useRef } from 'react';
 import { useFormState, useFormStatus } from 'react-dom';
 import Link from 'next/link';
@@ -24,12 +25,7 @@ export function SayHiForm() {
   useEffect(() => {
     if (state.status === 'ok') {
       formRef.current?.reset();
-      if (
-        typeof window !== 'undefined' &&
-        typeof window.plausible === 'function'
-      ) {
-        window.plausible('say_hi_sent');
-      }
+      count('say_hi_sent');
     }
   }, [state]);
 

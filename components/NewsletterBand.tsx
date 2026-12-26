@@ -1,5 +1,6 @@
 'use client';
 
+import { count } from '@/lib/count';
 import { useEffect, useRef } from 'react';
 import Image from 'next/image';
 import { useFormState, useFormStatus } from 'react-dom';
@@ -163,12 +164,7 @@ export function NewsletterBand({
   useEffect(() => {
     if (state.status === 'ok') {
       formRef.current?.reset();
-      if (
-        typeof window !== 'undefined' &&
-        typeof window.plausible === 'function'
-      ) {
-        window.plausible('newsletter_signup');
-      }
+      count('newsletter_signup');
     }
   }, [state]);
 

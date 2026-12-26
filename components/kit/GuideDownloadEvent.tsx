@@ -1,12 +1,13 @@
 'use client';
 
 import { useEffect } from 'react';
+import { count, linkSource } from '@/lib/count';
 import { HUBSPOT } from '@/lib/kit';
 
-// Counts one `guide_download` in Plausible each time amber's HubSpot form is
-// submitted. Nothing about the person is sent - Plausible only ever sees the
-// event name. Reach lives in Plausible, people live in HubSpot. See the kit
-// data plan.
+// Counts one `guide_download` (lib/count.ts) each time amber's HubSpot form is
+// submitted. Nothing about the person is sent - only the event name and, if the
+// link they came by had one, its name (e.g. which sponsor shared it). Reach is
+// counted here, people live in HubSpot. See the kit data plan.
 //
 // The v4 embed (forms/embed/<portal>.js) does NOT post the legacy
 // `hsFormCallback` / `onFormSubmitted` window message - that is the v2 embed.
@@ -18,9 +19,9 @@ import { HUBSPOT } from '@/lib/kit';
 const V4_SUCCESS = 'hs-form-event:on-submission:success';
 
 function fire() {
-  if (typeof window.plausible === 'function') {
-    window.plausible('guide_download');
-  }
+  // Which link they came by, if it had a name on it. Never who they are.
+  const source = linkSource(window.location.search);
+  count('guide_download', source ? { source } : undefined);
 }
 
 function isOurForm(id: unknown) {

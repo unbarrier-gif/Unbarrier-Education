@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import { Outfit, Comfortaa, Lexend } from 'next/font/google';
 import { SiteCounts } from '@/components/SiteCounts';
+import { VercelCounts } from '@/components/VercelCounts';
 import Script from 'next/script';
 import { ORGANIZATION_SCHEMA } from '@/lib/schema/organization';
 import './globals.css';
@@ -66,6 +67,9 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
+// Vercel's own counting, on the live site only.
+const VERCEL_COUNTS = process.env.VERCEL_ENV === 'production';
+
 // Previews are left out, so checking a preview never adds to the real numbers.
 const PLAUSIBLE_DOMAIN =
   process.env.VERCEL_ENV === 'preview' ? undefined : process.env.NEXT_PUBLIC_PLAUSIBLE_DOMAIN;
@@ -111,6 +115,7 @@ export default function RootLayout({
       <body>
         {children}
         <SiteCounts />
+        {VERCEL_COUNTS && <VercelCounts />}
         {PLAUSIBLE_DOMAIN && (
           <Script
             defer

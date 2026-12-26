@@ -119,15 +119,16 @@ export default function PrivacyPage() {
         </p>
         <ul>
           <li>
-            what: anonymised page views and referrers via Plausible Analytics,
-            and how many times a few buttons and downloads are used, never by
-            whom
+            what: anonymised page views, where visitors came from, and the type
+            of device, browser and rough location, through Plausible Analytics
+            and Vercel Web Analytics. we also count how many times a few buttons
+            and downloads are used, and which shared link brought people here,
+            never by whom
           </li>
           <li>why: to understand which pages are useful</li>
           <li>lawful basis: legitimate interests · understanding site use</li>
           <li>
-            note: Plausible does not use cookies and does not track individuals
-            across sites
+            note: neither tool uses cookies or tracks individuals across sites
           </li>
         </ul>
 
@@ -356,8 +357,8 @@ export default function PrivacyPage() {
             terms of use, and applies from the date we accepted them
           </li>
           <li>
-            <strong>Vercel</strong> · website hosting, and the database behind
-            our assessment tools
+            <strong>Vercel</strong> · website hosting, anonymised analytics, and
+            the database behind our assessment tools
           </li>
           <li>
             <strong>HubSpot</strong> · form hosting, contact records and the
@@ -518,8 +519,8 @@ export default function PrivacyPage() {
         <h2 className={styles.h3}>11 · cookies</h2>
         <p>
           this site sets <strong>no non-essential cookies</strong>. we use
-          Plausible for analytics, which is cookie-free and does not identify you
-          — so there is no cookie banner, because there is nothing to consent to.
+          Plausible and Vercel Web Analytics to count visits. both are cookie-free
+          and neither identifies you, so there is no cookie banner.
         </p>
         <p>
           when you click &ldquo;book&rdquo; or &ldquo;pay&rdquo; and are taken to

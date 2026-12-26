@@ -1,13 +1,13 @@
 'use client';
 
 import { useEffect } from 'react';
+import { count as send } from '@/lib/count';
 
-// WHAT PLAUSIBLE COUNTS, IN ONE PLACE (26 Dec 2026).
+// WHAT GETS COUNTED, IN ONE PLACE (26 Dec 2026).
 //
-// Each count is a plain name and nothing else. Nici's Plausible plan (Starter)
-// can't show extra details on a count, so anything she needs to tell apart has
-// its own name. Every name must also be added once in Plausible, under
-// site settings > goals, spelled exactly as here, or it won't show.
+// Each count is a plain name and nothing else (sent by lib/count.ts). They show
+// up in Vercel by themselves. Plausible needs each name added once under site
+// settings > goals, spelled exactly as here.
 //
 // NEVER ADD THE READINESS CHECK'S AREA, SCORES OR ANSWERS TO A NAME. The
 // privacy page says "your answers stay in your browser". Which next step page
@@ -27,9 +27,7 @@ export type CountName =
   | 'newsletter_signup';
 
 export function count(name: CountName) {
-  if (typeof window !== 'undefined' && typeof window.plausible === 'function') {
-    window.plausible(name);
-  }
+  send(name);
 }
 
 /** The count a link belongs to, from where it goes. Null = not counted. */
