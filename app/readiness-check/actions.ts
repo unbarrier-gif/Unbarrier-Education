@@ -80,7 +80,8 @@ export async function finishAction(
   // The IP is used for rate limiting and, only if notice is ticked, for the
   // consent record. It is never stored on a research row.
   const ip = clientIp(headers());
-  if (!rateLimit(ip).ok) {
+  // Wide, because a whole staff room can share one address.
+  if (!rateLimit(`check:${ip}`, 60).ok) {
     return { status: 'error', message: 'That’s a few too many tries. Give it an hour.' };
   }
 

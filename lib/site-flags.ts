@@ -67,6 +67,10 @@ export const SITE_FLAGS = {
    *  it until lib/notice-signup.ts has a HubSpot path. Decision open in
    *  Notion: "decide: MailerLite or HubSpot for notice". */
   noticeProvider: 'mailerlite' as 'mailerlite' | 'hubspot',
+  /** The HubSpot form that next step page requests go to. Null until the form
+   *  exists: until then each request is emailed to Nici instead
+   *  (lib/hubspot.ts lists the fields it needs). */
+  nextStepFormId: null as string | null,
   /** OPEN. The six-character share code. Not built. */
   shareCode: false,
   /** The band words on the result. 'strengths' since 23 Dec 2026: In place ·

@@ -169,6 +169,16 @@ export default function PrivacyPage() {
             giving us anything.
           </li>
           <li>
+            if you ask for your next step page: we collect your name, your
+            school or trust, your role, your email address and which page you
+            asked for. that tells us the area your result put first, but not
+            your answers. we use it to send your page, and nici may get in
+            touch to see if she can help. we never share it, and you can ask us
+            to stop or delete it at any time. hubspot holds it. lawful basis:
+            legitimate interests · sending what you asked for and offering
+            help.
+          </li>
+          <li>
             if you tick &ldquo;email me my result&rdquo;: we use your email
             address once, to send it, through Resend. we don&rsquo;t keep it.
             lawful basis: consent. you asked us to send it.
@@ -437,7 +447,7 @@ export default function PrivacyPage() {
             <strong>newsletter</strong>: until you unsubscribe
           </li>
           <li>
-            <strong>guide download details</strong>: three years from your last
+            <strong>guide and next step page details</strong>: three years from your last
             contact, then deleted
           </li>
           <li>

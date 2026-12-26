@@ -12,8 +12,8 @@ import { useEffect } from 'react';
 // NEVER ADD THE READINESS CHECK'S AREA, SCORES OR ANSWERS TO A NAME. The
 // privacy page says "your answers stay in your browser". Which next step page
 // a person takes IS their weakest area, so we count that a page was taken and
-// not which one. The area picture comes only from people who tick "help build
-// the picture" (lib/readiness-check/store.ts).
+// not which one. Who asked, and for which page, is in HubSpot, where the person
+// was told it would be (components/no-rules/PageRequest.tsx).
 export type CountName =
   | 'Book a call'
   | 'Ask about voice'
@@ -39,7 +39,6 @@ export function countForLink(href: string): CountName | null {
   }
   const path = href.replace(/^https?:\/\/(www\.)?unbarrier\.me/i, '').split(/[?#]/)[0];
   if (path === '/book') return 'Book a call';
-  if (/^\/next-step\/[a-z]+\.pdf$/.test(path)) return 'Next step page taken';
   // The seven questions paper is a page to print, not a pdf.
   if (path === '/the-takeaway.html' || /^\/[^/].*\.pdf$/.test(path)) return 'Paper downloaded';
   return null;

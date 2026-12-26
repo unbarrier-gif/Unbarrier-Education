@@ -9,7 +9,7 @@ type Entry = { hits: number; resetAt: number };
 const store: Map<string, Entry> = (globalThis as any).__sayHiRateLimit__ ??
   ((globalThis as any).__sayHiRateLimit__ = new Map<string, Entry>());
 
-export function rateLimit(key: string): { ok: boolean; retryAfter?: number } {
+export function rateLimit(key: string, max = MAX_HITS): { ok: boolean; retryAfter?: number } {
   const now = Date.now();
   const entry = store.get(key);
 
@@ -18,7 +18,7 @@ export function rateLimit(key: string): { ok: boolean; retryAfter?: number } {
     return { ok: true };
   }
 
-  if (entry.hits >= MAX_HITS) {
+  if (entry.hits >= max) {
     return { ok: false, retryAfter: Math.ceil((entry.resetAt - now) / 1000) };
   }
 

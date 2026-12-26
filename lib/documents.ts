@@ -18,7 +18,8 @@ export const VOICE_BASELINE_PDF = '/voice-baseline.pdf';
 
 /** The seven "your next step" pages, one per readiness area: two A4 sides, the
  *  walk and the plan. Words and layout approved by Nici, 26 Dec 2026.
- *  Sources in docs/print/next-step/. Linked from the readiness check result. */
+ *  Sources in docs/print/next-step/. Sent by email when someone asks
+ *  for their page (app/readiness-check/page-request.ts), so not linked anywhere. */
 export function nextStepPdf(area: string): string {
   return `/next-step/${area}.pdf`;
 }

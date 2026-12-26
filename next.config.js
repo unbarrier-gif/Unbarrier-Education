@@ -1,6 +1,10 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
+  // The readiness check attaches these to an email, so they ship with it.
+  experimental: {
+    outputFileTracingIncludes: { '/readiness-check': ['./public/next-step/*.pdf'] },
+  },
   images: {
     remotePatterns: [
       { protocol: 'https', hostname: 'prod-files-secure.s3.us-west-2.amazonaws.com' },

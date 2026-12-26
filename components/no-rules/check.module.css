@@ -564,3 +564,12 @@
 @media (prefers-reduced-motion: reduce) {
   .whySummary i { transition: none; }
 }
+
+/* asking for the next step page (26 Dec 2026) */
+.pageForm { width: 100%; display: grid; gap: 16px; justify-items: start; }
+.pageForm .field { width: 100%; max-width: 420px; }
+.pageForm .input { width: 100%; box-sizing: border-box; }
+.small a { color: inherit; text-underline-offset: 3px; }
+.pageError { margin: 0; font-weight: 600; color: #9b1b6e; }
+/* the card sits straight while someone is typing in it */
+.next:has(.pageForm) { transform: none; }
