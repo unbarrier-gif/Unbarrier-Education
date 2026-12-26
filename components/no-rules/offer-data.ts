@@ -59,10 +59,10 @@ export const AUDIT_STEPS = [
   },
   {
     num: '03',
-    title: 'A written baseline inside two weeks.',
+    title: 'You’ll have it in writing, inside two weeks.',
     // "What reached the child" needs the learners' own answers, so it moved to
     // the voice card (Nici, 26 Dec 2026).
-    text: 'The brilliant things you’re already doing, a map of where you’re heading, and your first next steps.',
+    text: 'What you’re already brilliant at. Where you’re heading. What to do first, before you buy anything else. And a short report your governors can sign off.',
     tone: 'dark',
   },
 ] as Array<{ num: string; title: string; text: string; tone: string; ask?: string; extra?: string }>;

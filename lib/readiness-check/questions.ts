@@ -64,7 +64,7 @@ export type ReadinessQuestionSet = {
 export const readinessQuestionSet: ReadinessQuestionSet = {
   id: READINESS_QUESTION_SET_ID,
   title: 'the readiness check',
-  estimatedMinutes: 5,
+  estimatedMinutes: 10,
   domains: [
     {
       id: 'provision',
