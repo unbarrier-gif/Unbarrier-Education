@@ -40,7 +40,8 @@ export function countForLink(href: string): CountName | null {
   const path = href.replace(/^https?:\/\/(www\.)?unbarrier\.me/i, '').split(/[?#]/)[0];
   if (path === '/book') return 'Book a call';
   if (/^\/next-step\/[a-z]+\.pdf$/.test(path)) return 'Next step page taken';
-  if (/^\/[^/].*\.pdf$/.test(path)) return 'Paper downloaded';
+  // The seven questions paper is a page to print, not a pdf.
+  if (path === '/the-takeaway.html' || /^\/[^/].*\.pdf$/.test(path)) return 'Paper downloaded';
   return null;
 }
 
